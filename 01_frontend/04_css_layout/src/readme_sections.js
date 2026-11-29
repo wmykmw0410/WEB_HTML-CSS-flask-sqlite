@@ -1,4 +1,4 @@
-/* README.md から自動生成（_shared/build_chapter_page.py）。直接は編集しない */
+/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
 const README_TITLE = "04 ボックスモデルとレイアウト";
 const README_NAV = "フロントエンド編 ／ 前の章：<a href=\"../../03_css_basics/src/index.html\">03_css_basics</a> ／ 次の章：<a href=\"../../05_js_basics/src/index.html\">05_js_basics</a>";
 const README_LEAD = "<p>この章のゴールは、<b>レイアウトを自力で組めるようになる</b>ことです。まず、すべてのレイアウトの土台になるボックスモデルとdisplayを学び、要素を1列に並べるFlexbox・格子状に並べるGrid・画面幅に合わせて切り替えるレスポンシブ対応、配色をまとめて管理するCSS変数、フォームの装飾の順に進みます。</p><p>章の最後の制作課題では、<a href=\"../../02_html_semantic_form/src/index.html\">02_html_semantic_form</a>で書いたオリジナルHPのHTMLに<code>style.css</code>を書いて、見た目を付けます。</p>";

@@ -1,4 +1,4 @@
-/* README.md から自動生成（_shared/build_chapter_page.py）。直接は編集しない */
+/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
 const README_TITLE = "08 フォーム：送信を止めて、入力をチェックする";
 const README_NAV = "フロントエンド編 ／ 前の章：<a href=\"../../07_js_events/src/index.html\">07_js_events</a> ／ 次の章：<a href=\"../../09_js_dom/src/index.html\">09_js_dom</a>";
 const README_LEAD = "<p><a href=\"../../07_js_events/src/index.html\">07_js_events</a>で学んだ「イベントに反応して書き換える」方法を、<b>フォーム</b>に使います。フォームの<b>送信（<code>submit</code>）</b>を止めて、入力が正しいかをJavaScriptでチェックし、問題があればエラーを表示します。</p><p>| 節 | 学ぶこと | 練習問題 |</p><p>|---|---|---|</p><p>| 1 | <code>submit</code>：フォームの送信を止める（<code>preventDefault()</code>） | 練習問題1・2 |</p><p>| 2 | 入力をチェックする（<code>trim()</code>・<code>if</code>・<code>return</code>） | 練習問題3〜6 |</p><p>| 3 | 発展：条件の組み合わせ・三項演算子・<code>confirm()</code>・<code>reset</code>・<code>mouseover</code> | 練習問題7・8 |</p><p>1〜2節で、基本の入力チェックまで作れます。<b>3節は発展</b>で、短く書く方法や、少し難しい話をまとめています。</p>";

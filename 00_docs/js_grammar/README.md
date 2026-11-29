@@ -1,10 +1,10 @@
 # JavaScript 文法・メソッド リファレンス
 
-フロントエンド編（[05_js_basics](../../01_frontend/05_js_basics/)〜[12_js_data](../../01_frontend/12_js_data/)）で出てくる、JavaScriptの**文法・メソッド・プロパティ・イベント**を、種類別にまとめた一覧です。章のように順番に読む必要はなく、書き方を忘れたときに辞書的に引く使い方を想定しています。
+フロントエンド編（[05_js_basics](../../01_frontend/05_js_basics/src/index.html)〜[12_js_data](../../01_frontend/12_js_data/src/index.html)）で出てくる、JavaScriptの**文法・メソッド・プロパティ・イベント**を、種類別にまとめた一覧です。章のように順番に読む必要はなく、書き方を忘れたときに辞書的に引く使い方を想定しています。
 
 ## 使い方
 
-- 表の「初出」は、その書き方を**最初に学ぶ章と節**です。例：`06-2`は、[06_js_dom_basics](../../01_frontend/06_js_dom_basics/)の2節。詳しい説明・例・練習問題は、その章を見ます。
+- 表の「初出」は、その書き方を**最初に学ぶ章と節**です。例：`06-2`は、[06_js_dom_basics](../../01_frontend/06_js_dom_basics/src/index.html)の2節。詳しい説明・例・練習問題は、その章を見ます。
 - 各章は、**学んだ文法だけで問題が解ける順番**になっています。表の初出より前の章では、その書き方を使いません。
 - Pythonとの違いは、末尾の[Pythonとの対応表](#9-pythonとの対応表)にまとめています。
 
@@ -12,14 +12,14 @@
 
 | 章 | 内容 | 主な文法・API |
 |---|---|---|
-| [05_js_basics](../../01_frontend/05_js_basics/) | 基本文法 | 変数・型・関数・`if`・`for`・配列・コールバック・`null`と真偽の判定 |
-| [06_js_dom_basics](../../01_frontend/06_js_dom_basics/) | DOMの最小限 | 要素の取得（`getElementById`・`querySelector`など）・`textContent` |
-| [07_js_events](../../01_frontend/07_js_events/) | イベント | `addEventListener`・`click`・`input`・イベントオブジェクト・ホバー・フォーカス |
-| [08_js_forms](../../01_frontend/08_js_forms/) | フォーム | `submit`・`preventDefault()`・`trim()`・入力チェック・`confirm()` |
-| [09_js_dom](../../01_frontend/09_js_dom/) | DOMの応用 | 属性・要素の作成と削除・イベント委譲・`innerHTML`とXSS・道具箱 |
-| [10_js_render](../../01_frontend/10_js_render/) | 配列メソッドと一覧の画面 | `map`・`filter`・`find`・`includes`・`render()` |
-| [11_js_ui](../../01_frontend/11_js_ui/) | UI | タブ・`popover`・`<dialog>`・スライドショー・スクロール |
-| [12_js_data](../../01_frontend/12_js_data/) | データ | JSON・`fetch()`・`async`/`await`・`try`/`catch`・`localStorage` |
+| [05_js_basics](../../01_frontend/05_js_basics/src/index.html) | 基本文法 | 変数・型・関数・`if`・`for`・配列・コールバック・`null`と真偽の判定 |
+| [06_js_dom_basics](../../01_frontend/06_js_dom_basics/src/index.html) | DOMの最小限 | 要素の取得（`getElementById`・`querySelector`など）・`textContent` |
+| [07_js_events](../../01_frontend/07_js_events/src/index.html) | イベント | `addEventListener`・`click`・`input`・イベントオブジェクト・ホバー・フォーカス |
+| [08_js_forms](../../01_frontend/08_js_forms/src/index.html) | フォーム | `submit`・`preventDefault()`・`trim()`・入力チェック・`confirm()` |
+| [09_js_dom](../../01_frontend/09_js_dom/src/index.html) | DOMの応用 | 属性・要素の作成と削除・イベント委譲・`innerHTML`とXSS・道具箱 |
+| [10_js_render](../../01_frontend/10_js_render/src/index.html) | 配列メソッドと一覧の画面 | `map`・`filter`・`find`・`includes`・`render()` |
+| [11_js_ui](../../01_frontend/11_js_ui/src/index.html) | UI | タブ・`popover`・`<dialog>`・スライドショー・スクロール |
+| [12_js_data](../../01_frontend/12_js_data/src/index.html) | データ | JSON・`fetch()`・`async`/`await`・`try`/`catch`・`localStorage` |
 
 ## 目次
 
@@ -415,6 +415,6 @@ JSONは、JavaScriptのオブジェクトよりルールが厳しく、**キー�
 | エラーは出ないのに画面が変わらない | `textcontent`のようにプロパティ名の**大文字小文字**が違う／取得した要素が別の要素になっている |
 | 表示が`undefined`になる | `lenght`のようにプロパティ名を打ち間違えている |
 | 合計が`NaN`・連結された文字になる | `textContent`・`value`・`dataset`で読んだ値は文字列。`Number()`で数値にしていない |
-| `fetch`が失敗する（Consoleに`Fetch API cannot load file:///...`など） | HTMLを`file://`で直接開いている。簡易サーバー（`python -m http.server`）で開く（[12_js_dataの0節](../../01_frontend/12_js_data/)） |
+| `fetch`が失敗する（Consoleに`Fetch API cannot load file:///...`など） | HTMLを`file://`で直接開いている。簡易サーバー（`python -m http.server`）で開く（[12_js_dataの0節](../../01_frontend/12_js_data/src/index.html)） |
 
-調べる順番：①Consoleの赤字のエラーと、右端のファイル名・行番号を見る → ②エラーが出ないときは`console.log(変数)`かSourcesパネルのブレークポイントで、途中の値を確かめる（[05_js_basicsの0節](../../01_frontend/05_js_basics/#0-javascriptの読み込み方とデバッグ)）。
+調べる順番：①Consoleの赤字のエラーと、右端のファイル名・行番号を見る → ②エラーが出ないときは`console.log(変数)`かSourcesパネルのブレークポイントで、途中の値を確かめる（[05_js_basicsの0節](../../01_frontend/05_js_basics/src/index.html#0-javascriptの読み込み方とデバッグ)）。

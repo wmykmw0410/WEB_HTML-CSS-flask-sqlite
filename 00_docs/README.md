@@ -29,4 +29,4 @@
 | [glossary/](glossary/) | 章の中で、意味を忘れた用語が出てきたとき |
 | [js_grammar/](js_grammar/) | フロントエンド編で、JavaScriptの書き方・メソッド・イベントを忘れたとき（章ごとの初出つき） |
 | [python_grammar/](python_grammar/) | バックエンド編で、わからないPythonの文法が出てきたとき |
-| [github/](github/) | 作ったものをGitHubに置きたくなったとき、GitHub上のリポジトリを手元に取得したいとき（フロントエンド編の[13_homepage](../01_frontend/13_homepage/)でHPを公開するときなど） |
+| [github/](github/) | 作ったものをGitHubに置きたくなったとき、GitHub上のリポジトリを手元に取得したいとき（フロントエンド編の[13_homepage](../01_frontend/13_homepage/src/index.html)でHPを公開するときなど） |

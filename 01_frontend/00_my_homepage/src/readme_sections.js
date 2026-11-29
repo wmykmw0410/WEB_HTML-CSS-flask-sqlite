@@ -1,4 +1,4 @@
-/* README.md から自動生成（_shared/build_chapter_page.py）。直接は編集しない */
+/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
 const README_TITLE = "00 自分だけのオリジナルHP";
 const README_NAV = "";
 const README_LEAD = "<p>フロントエンド編のゴールは、<b>自分のことを紹介するオリジナルのホームページ（HP）を完成させる</b>ことです。このフォルダは、そのHPを作っていく自分専用の作業場所です（バックエンド編の<a href=\"../../../02_backend/00_my_app/\">02_backend/00_my_app</a>と同じ考え方です）。</p><p>各章の最後にある「制作課題：オリジナルHP」では、まずその章の<code>challenge/</code>で、架空の人物「山田 太郎」のサイトを題材にTODOを埋めて練習します。そのあと、同じことをこのフォルダの自分のサイトに反映して、少しずつ育てていきます（バックエンド編で、各章の<code>challenge/</code>のあとに<code>00_my_app</code>へ反映するのと同じ流れです）。<code>challenge/answer/</code>の完成例は参考にして構いませんが、文章・配色・レイアウトは<b>自分で考えて</b>作りましょう。</p>";

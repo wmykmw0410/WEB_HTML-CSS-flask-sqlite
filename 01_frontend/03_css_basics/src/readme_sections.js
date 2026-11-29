@@ -1,4 +1,4 @@
-/* README.md から自動生成（_shared/build_chapter_page.py）。直接は編集しない */
+/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
 const README_TITLE = "03 CSSの基礎";
 const README_NAV = "フロントエンド編 ／ 前の章：<a href=\"../../02_html_semantic_form/src/index.html\">02_html_semantic_form</a> ／ 次の章：<a href=\"../../04_css_layout/src/index.html\">04_css_layout</a>";
 const README_LEAD = "<p>CSS（Cascading Style Sheets）は、HTMLの要素に<b>見た目</b>を指定する言語です。</p><p>```css</p><p>セレクタ {</p><p>プロパティ: 値;</p><p>プロパティ: 値;</p><p>}</p><p>```</p><p>「<b>どの要素に</b>（セレクタ）」「<b>何を</b>（プロパティ）」「<b>どうする</b>（値）」の3つで1つのルールになります。</p><p>この章では、CSSの書き方・文字と色と単位・セレクタ（基本とclass/id）・背景の装飾を学びます。「どのルールが勝つか」を決めるカスケード・詳細度・継承は、章の最後の補足にまとめています。要素の大きさと余白を決めるボックスモデル、そして要素を横に並べる・格子状に並べる・画面幅に合わせるレイアウトは、次の<a href=\"../../04_css_layout/src/index.html\">04_css_layout</a>で扱います。</p>";

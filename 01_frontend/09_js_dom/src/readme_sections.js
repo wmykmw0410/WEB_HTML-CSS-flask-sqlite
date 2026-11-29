@@ -1,4 +1,4 @@
-/* README.md から自動生成（_shared/build_chapter_page.py）。直接は編集しない */
+/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
 const README_TITLE = "09 DOM操作";
 const README_NAV = "フロントエンド編 ／ 前の章：<a href=\"../../08_js_forms/src/index.html\">08_js_forms</a> ／ 次の章：<a href=\"../../10_js_render/src/index.html\">10_js_render</a>";
 const README_LEAD = "<p><a href=\"../../06_js_dom_basics/src/index.html\">06_js_dom_basics</a>では、<code>getElementById</code>・<code>querySelector</code>などで要素を取得し、<code>textContent</code>で書き換える「DOMの最小限」を学び、<a href=\"../../07_js_events/src/index.html\">07_js_events</a>・<a href=\"../../08_js_forms/src/index.html\">08_js_forms</a>では、それをクリックや入力・送信などの<b>イベント</b>で動かしました。この章では、その土台になっている<b>DOM</b>を整理して、属性の読み書き・要素の作成と削除・親要素でまとめてイベントを受け取る方法（イベント委譲）・ユーザーの入力を安全に表示する方法を学びます。</p><p>この先の<a href=\"../../10_js_render/src/index.html\">10_js_render</a>では、ここで学ぶ要素の作成を使って、配列のデータから一覧の画面を作ります。</p>";

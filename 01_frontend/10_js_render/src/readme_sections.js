@@ -1,4 +1,4 @@
-/* README.md から自動生成（_shared/build_chapter_page.py）。直接は編集しない */
+/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
 const README_TITLE = "10 配列メソッドと一覧の画面";
 const README_NAV = "フロントエンド編 ／ 前の章：<a href=\"../../09_js_dom/src/index.html\">09_js_dom</a> ／ 次の章：<a href=\"../../11_js_ui/src/index.html\">11_js_ui</a>";
 const README_LEAD = "<p>実際のWebページの多くは、<b>配列のデータから一覧の画面を作ります</b>（メモ一覧・作品一覧など）。この章では、配列を扱う<code>map</code>・<code>filter</code>・<code>find</code>・<code>includes</code>と、「<b>データ（配列）を正しい状態として持ち、画面は毎回データから作り直す</b>」という考え方（<code>render()</code>）を学びます。最後に、一覧をボタンや検索欄で絞り込み、オリジナルHPに動き（ハンバーガーメニュー・一覧の絞り込み・お問い合わせの入力チェック）を付けます。</p><p>この考え方は、<a href=\"../../12_js_data/src/index.html\">12_js_data</a>の<code>localStorage</code>や<code>fetch()</code>、バックエンド編のメモ帳アプリ（<code>02_backend/02_memo_app_frontend</code>・<code>02_backend/100_memo_api</code>）でもそのまま使います。</p>";

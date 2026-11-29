@@ -1,4 +1,4 @@
-/* README.md から自動生成（_shared/build_chapter_page.py）。直接は編集しない */
+/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
 const README_TITLE = "11 JavaScriptでよく使うUIを作る";
 const README_NAV = "フロントエンド編 ／ 前の章：<a href=\"../../10_js_render/src/index.html\">10_js_render</a> ／ 次の章：<a href=\"../../12_js_data/src/index.html\">12_js_data</a>";
 const README_LEAD = "<p><a href=\"../../07_js_events/src/index.html\">07_js_events</a>・<a href=\"../../09_js_dom/src/index.html\">09_js_dom</a>で学んだイベントとDOM操作を組み合わせて、Webサイトでよく見かけるUI（タブ切り替え・ポップアップ・モーダルウィンドウ・スライドショー・スクロールに合わせた動き）を作ります。どれも「状態を変数やクラスで持ち、変わったら表示を切り替える」という同じ考え方でできています。</p><p>ここで作るUIは、オリジナルHPの自由課題（<a href=\"../../10_js_render/src/index.html#制作課題オリジナルhpステップ3\">10_js_renderの制作課題</a>）や、フロントエンド編の機能をすべて盛り込んだ作例（<a href=\"../../13_homepage/sample/\">13_homepage/sample</a>）で使っています。</p>";

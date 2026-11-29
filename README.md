@@ -85,11 +85,11 @@ Webアプリを基礎から作れるようになるための、番号付きチ�
 
 ## 進め方
 
-1. [00_docs/setup/frontend.md](00_docs/setup/frontend.md)の手順で、ブラウザ・VS Code・拡張機能を用意してから、[フロントエンド編](01_frontend/)を`01_html_basics`から順に進める。URLやリクエストなど、Webサイトがどう動いているかは、必要に応じて[00_docs/web_basic](00_docs/web_basic/)で確かめる。各章の最後にある「制作課題」で、[01_frontend/00_my_homepage](01_frontend/00_my_homepage/)に自分のオリジナルHPを少しずつ作っていく
+1. [00_docs/setup/frontend.md](00_docs/setup/frontend.md)の手順で、ブラウザ・VS Code・拡張機能を用意してから、[フロントエンド編](01_frontend/src/index.html)を`01_html_basics`から順に進める。URLやリクエストなど、Webサイトがどう動いているかは、必要に応じて[00_docs/web_basic](00_docs/web_basic/)で確かめる。各章の最後にある「制作課題」で、[01_frontend/00_my_homepage](01_frontend/00_my_homepage/src/index.html)に自分のオリジナルHPを少しずつ作っていく
 2. [02_backend/100_memo_api](02_backend/100_memo_api/)を実行し（[00_docs/setup/backend.md](00_docs/setup/backend.md)の環境が必要）、バックエンド編で最終的にどんなアプリができあがるのかを体験する
 3. [00_docs/setup/backend.md](00_docs/setup/backend.md)の手順で、Python・仮想環境・ライブラリ・VS Codeの拡張機能を用意してから、[バックエンド編](02_backend/)を`01_intro`から`17_blueprint`まで順に進める。学んだ内容は[02_backend/00_my_app](02_backend/00_my_app/)という**自分だけの統合アプリ**に少しずつ積み上げていく（詳細は後述）
 
-各チャプターは`README.md`（学習内容）・`example/`（サンプルコード）・`question/`（練習問題）・`challenge/`（演習）で構成されています（章によって一部が無い場合があります）。
+各チャプターは`README.md`（学習内容。フロントエンド編は`src/index.html`のページ）・`example/`（サンプルコード）・`question/`（練習問題）・`challenge/`（演習）で構成されています（章によって一部が無い場合があります）。
 
 ## 動作確認済みのライブラリバージョン
 
@@ -112,25 +112,25 @@ pip install -r 00_docs/setup/requirements.txt
 
 ## チャプター一覧
 
-### フロントエンド編（[01_frontend/](01_frontend/)）
+### フロントエンド編（[01_frontend/](01_frontend/src/index.html)）
 
 Webページが表示されるしくみ（リクエストとレスポンス・URL・ステータスコード・HTTPS・IPアドレス・開発者ツールのNetworkタブ）は、補足資料の[00_docs/web_basic](00_docs/web_basic/)にまとめています。
 
 | # | チャプター | 学ぶ内容 | オリジナルHP（制作課題） |
 |---|---|---|---|
-| 01 | [html_basics](01_frontend/01_html_basics/) | 開発環境と開発者ツール・HTML文書の骨組み・テキストと基本タグ・表 | — |
-| 02 | [html_semantic_form](01_frontend/02_html_semantic_form/) | セマンティックHTMLとアクセシビリティ・フォーム | ステップ1：4ページのHTML |
-| 03 | [css_basics](01_frontend/03_css_basics/) | CSSの書き方・文字と色と単位・基本のセレクタ・classとid・背景と装飾・（補足）カスケードと詳細度 | — |
-| 04 | [css_layout](01_frontend/04_css_layout/) | ボックスモデルとdisplay・Flexbox・Grid・レスポンシブ対応・CSS変数・フォームの装飾 | ステップ2：`style.css` |
-| 05 | [js_basics](01_frontend/05_js_basics/) | JavaScriptの読み込みとデバッグ・最小限の基本文法・関数とコールバック・（発展）nullと真偽の判定 | — |
-| 06 | [js_dom_basics](01_frontend/06_js_dom_basics/) | DOMの最小限（`getElementById`・`getElementsBy…`・`querySelector`で取得し、`textContent`で書き換える）・書き換わらないときの調べ方 | — |
-| 07 | [js_events](01_frontend/07_js_events/) | イベント（クリック・入力・ホバー・フォーカス） | — |
-| 08 | [js_forms](01_frontend/08_js_forms/) | フォームの送信（`submit`・`preventDefault()`）・入力チェック（`trim()`・`confirm()`） | — |
-| 09 | [js_dom](01_frontend/09_js_dom/) | DOM操作（属性・要素の作成・イベント委譲・XSS） | — |
-| 10 | [js_render](01_frontend/10_js_render/) | 配列メソッド（`map`・`filter`・`find`・`includes`）・データから画面を作る（`render()`）・クライアント側での絞り込み | ステップ3：`script.js` |
-| 11 | [js_ui](01_frontend/11_js_ui/) | タブ切り替え・ポップアップ（`popover`）・モーダルウィンドウ（`<dialog>`）・スライドショー・スクロール動作 | （自由課題で使う） |
-| 12 | [js_data](01_frontend/12_js_data/) | JSON・`fetch()`・`async`/`await`・エラー処理・`localStorage`・データから画面を作る・HTTPメソッドの体験（JSONPlaceholder。発展・任意） | ステップ4：データの分離 |
-| 13 | [homepage](01_frontend/13_homepage/) | ファビコン・OGP・画像の最適化・品質チェック・GitHub Pagesでの公開（補足）・全機能を盛り込んだ完成版の作例（`sample/`） | ステップ5：**完成** |
+| 01 | [html_basics](01_frontend/01_html_basics/src/index.html) | 開発環境と開発者ツール・HTML文書の骨組み・テキストと基本タグ・表 | — |
+| 02 | [html_semantic_form](01_frontend/02_html_semantic_form/src/index.html) | セマンティックHTMLとアクセシビリティ・フォーム | ステップ1：4ページのHTML |
+| 03 | [css_basics](01_frontend/03_css_basics/src/index.html) | CSSの書き方・文字と色と単位・基本のセレクタ・classとid・背景と装飾・（補足）カスケードと詳細度 | — |
+| 04 | [css_layout](01_frontend/04_css_layout/src/index.html) | ボックスモデルとdisplay・Flexbox・Grid・レスポンシブ対応・CSS変数・フォームの装飾 | ステップ2：`style.css` |
+| 05 | [js_basics](01_frontend/05_js_basics/src/index.html) | JavaScriptの読み込みとデバッグ・最小限の基本文法・関数とコールバック・（発展）nullと真偽の判定 | — |
+| 06 | [js_dom_basics](01_frontend/06_js_dom_basics/src/index.html) | DOMの最小限（`getElementById`・`getElementsBy…`・`querySelector`で取得し、`textContent`で書き換える）・書き換わらないときの調べ方 | — |
+| 07 | [js_events](01_frontend/07_js_events/src/index.html) | イベント（クリック・入力・ホバー・フォーカス） | — |
+| 08 | [js_forms](01_frontend/08_js_forms/src/index.html) | フォームの送信（`submit`・`preventDefault()`）・入力チェック（`trim()`・`confirm()`） | — |
+| 09 | [js_dom](01_frontend/09_js_dom/src/index.html) | DOM操作（属性・要素の作成・イベント委譲・XSS） | — |
+| 10 | [js_render](01_frontend/10_js_render/src/index.html) | 配列メソッド（`map`・`filter`・`find`・`includes`）・データから画面を作る（`render()`）・クライアント側での絞り込み | ステップ3：`script.js` |
+| 11 | [js_ui](01_frontend/11_js_ui/src/index.html) | タブ切り替え・ポップアップ（`popover`）・モーダルウィンドウ（`<dialog>`）・スライドショー・スクロール動作 | （自由課題で使う） |
+| 12 | [js_data](01_frontend/12_js_data/src/index.html) | JSON・`fetch()`・`async`/`await`・エラー処理・`localStorage`・データから画面を作る・HTTPメソッドの体験（JSONPlaceholder。発展・任意） | ステップ4：データの分離 |
+| 13 | [homepage](01_frontend/13_homepage/src/index.html) | ファビコン・OGP・画像の最適化・品質チェック・GitHub Pagesでの公開（補足）・全機能を盛り込んだ完成版の作例（`sample/`） | ステップ5：**完成** |
 
 ### バックエンド編（[02_backend/](02_backend/)）
 
@@ -162,7 +162,7 @@ Webページが表示されるしくみ（リクエストとレスポンス・UR
 
 ## 02_backend/00_my_app について
 
-バックエンド編で学んだ内容を自分のアプリに積み上げていく専用チャプターです。`02_backend/02_memo_app_frontend`で完成させたブラウザ版のメモアプリを出発点に、一貫して1つの**メモ帳アプリ**を育てていきます。フロントエンド編のオリジナルHPは[01_frontend/00_my_homepage](01_frontend/00_my_homepage/)で育てます。使い方・進捗チェックリストは[02_backend/00_my_app/README.md](02_backend/00_my_app/)を参照してください。
+バックエンド編で学んだ内容を自分のアプリに積み上げていく専用チャプターです。`02_backend/02_memo_app_frontend`で完成させたブラウザ版のメモアプリを出発点に、一貫して1つの**メモ帳アプリ**を育てていきます。フロントエンド編のオリジナルHPは[01_frontend/00_my_homepage](01_frontend/00_my_homepage/src/index.html)で育てます。使い方・進捗チェックリストは[02_backend/00_my_app/README.md](02_backend/00_my_app/)を参照してください。
 
 ## 補足資料
 

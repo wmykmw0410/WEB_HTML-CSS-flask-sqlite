@@ -1,4 +1,4 @@
-/* README.md から自動生成（_shared/build_chapter_page.py）。直接は編集しない */
+/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
 const README_TITLE = "01 HTMLの基礎";
 const README_NAV = "フロントエンド編（最初の章） ／ 次の章：<a href=\"../../02_html_semantic_form/src/index.html\">02_html_semantic_form</a>";
 const README_LEAD = "<p>HTML（HyperText Markup Language）は、文章に<b>タグで意味付け</b>をする言語です。「ここは見出し」「ここはリンク」「ここは表」といった<b>構造と意味</b>を表し、見た目（色・大きさ・配置）は<a href=\"../../03_css_basics/src/index.html\">03_css_basics</a>で扱います。</p><p>この章では、学習環境を確認したうえで、HTML文書の骨組み・文章で使う基本のタグ・表の書き方を学びます（開発者ツールの紹介は任意）。URL・リクエストとレスポンスなど、Webページが表示されるしくみは<a href=\"../../../00_docs/web_basic/\">00_docs/web_basic</a>にまとめています。</p>";

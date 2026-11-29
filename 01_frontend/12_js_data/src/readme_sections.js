@@ -1,4 +1,4 @@
-/* README.md から自動生成（_shared/build_chapter_page.py）。直接は編集しない */
+/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
 const README_TITLE = "12 JavaScriptでデータを扱う";
 const README_NAV = "フロントエンド編 ／ 前の章：<a href=\"../../11_js_ui/src/index.html\">11_js_ui</a> ／ 次の章：<a href=\"../../13_homepage/src/index.html\">13_homepage</a>";
 const README_LEAD = "<p>これまでは、表示する内容（制作実績の一覧など）をHTMLに直接書いていました。実際のアプリでは、<b>データ</b>（メモの一覧）と<b>画面</b>（HTML）を分けて扱います。データはJSONという形式でファイルやサーバーから受け取り、JavaScriptがそのデータから画面を作ります。</p><p>この章では、データを<b>読み込む</b>（<code>fetch()</code>）、データを<b>保存する</b>（<code>localStorage</code>）、データから<b>画面を作る</b>（描画）の3つを学びます。ここで学ぶことが、<a href=\"../../../02_backend/02_memo_app_frontend/\">02_backend/02_memo_app_frontend</a>で作るメモアプリの土台になり、バックエンド編でサーバーとやり取りするときにもそのまま使います。</p>";

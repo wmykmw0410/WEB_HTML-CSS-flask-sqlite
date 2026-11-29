@@ -1,4 +1,6 @@
-"""フロントエンド編の章の README.md を、ブラウザで読むページ（src/index.html）にする。
+"""【注意】01_frontend の README.md は削除済み。各章の src/readme_sections.js が原本なので、直接編集する。このスクリプトは、README.md がある章にだけ使える（残してあるだけ）。
+注意：README の、字下げした（リストの中の）コードブロックは、変換できない。
+フロントエンド編の章の README.md を、ブラウザで読むページ（src/index.html）にする。
 使い方: python3 _shared/build_chapter_page.py 01_frontend/01_html_basics     （章のフォルダ。複数並べてもよい）
         python3 _shared/build_chapter_page.py all                           （01_frontend の、README.md がある章を、すべて）
 作るもの: <章>/src/index.html と <章>/src/readme_sections.js。どちらも README.md から自動生成する。直接は編集しない。
@@ -373,6 +375,6 @@ def build(chapter_dir):
 if __name__ == "__main__":
     args = sys.argv[1:] or ["all"]
     if args == ["all"]:
-        args = [str(p) for p in sorted(FRONTEND.iterdir()) if p.is_dir() and re.match(r"\d\d_", p.name)]
+        args = [str(p) for p in sorted(FRONTEND.iterdir()) if p.is_dir() and re.match(r"\d\d_", p.name)] + [str(FRONTEND)]   # 01_frontend 自身の README も
     for a in args:
         build(a)
