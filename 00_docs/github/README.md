@@ -1,6 +1,6 @@
-# GitHubにリポジトリをpushする手順（Git・GitHub初学者向け）
+# GitHubへのpush・cloneの手順（Git・GitHub初学者向け）
 
-クラウドサービスへのデプロイは、多くの場合「GitHubのリポジトリと連携する」形で行います。ここでは、Git・GitHubを初めて使う人向けに、基本の考え方からローカルのプロジェクトをGitHubにpushするまでを説明します。後半では、複数人での共同作業や個人開発でも役立つ**ブランチ運用・Pull Request・変更の取り消し・SSH鍵認証**にも触れます。
+クラウドサービスへのデプロイは、多くの場合「GitHubのリポジトリと連携する」形で行います。ここでは、Git・GitHubを初めて使う人向けに、基本の考え方から、ローカルのプロジェクトをGitHubにpushする手順と、GitHub上のリポジトリを手元にcloneする手順までを説明します。後半では、複数人での共同作業や個人開発でも役立つ**ブランチ運用・Pull Request・変更の取り消し・SSH鍵認証**にも触れます。
 
 ## 目次
 
@@ -12,11 +12,12 @@
 6. [GitHubでアカウントを作り、空のリポジトリを作成する](#6-githubでアカウントを作り空のリポジトリを作成する)
 7. [ローカルのリポジトリとGitHubを繋いでpushする](#7-ローカルのリポジトリとgithubを繋いでpushする)
 8. [2回目以降：変更を反映する](#8-2回目以降変更を反映する)
-9. [ブランチを使った作業](#9-ブランチを使った作業)
-10. [Pull Requestを出す](#10-pull-requestを出す)
-11. [変更を取り消す](#11-変更を取り消す)
-12. [SSH鍵で認証する](#12-ssh鍵で認証する)
-13. [ghコマンド（GitHub CLI）を使う](#13-ghコマンドgithub-cliを使う)
+9. [既存のリポジトリを手元に取得する（git clone）](#9-既存のリポジトリを手元に取得するgit-clone)
+10. [ブランチを使った作業](#10-ブランチを使った作業)
+11. [Pull Requestを出す](#11-pull-requestを出す)
+12. [変更を取り消す](#12-変更を取り消す)
+13. [SSH鍵で認証する](#13-ssh鍵で認証する)
+14. [ghコマンド（GitHub CLI）を使う](#14-ghコマンドgithub-cliを使う)
 
 ---
 
@@ -200,7 +201,87 @@ git push
 
 ---
 
-## 9. ブランチを使った作業
+## 9. 既存のリポジトリを手元に取得する（git clone）
+
+ここまでは、手元のプロジェクトをGitHubに**送る**（push）手順でした。反対に、GitHub上にすでにあるリポジトリを、自分のパソコンに**丸ごと取得する**のが`git clone`です。次のような場面で使います。
+
+- 別のパソコンで、同じプロジェクトの続きを作業する
+- 他の人が公開しているリポジトリ（このカリキュラムのリポジトリなど）を、手元に持ってくる
+- 手元のフォルダを壊してしまったので、GitHub上の状態から作り直す
+
+### 手順
+
+1. 取得したいリポジトリのGitHubのページを開く
+2. 緑色の **Code** ボタンを押す
+3. **HTTPS**（または**SSH**）のタブを選び、表示されたURLをコピーする（右側のコピーボタンを押す）
+4. ターミナルで、取得先にしたいフォルダ（例：`~/programing`）に移動し、`git clone`を実行する
+
+```bash
+cd ~/programing
+git clone https://github.com/<ユーザー名>/<リポジトリ名>.git
+cd <リポジトリ名>
+```
+
+`git clone`を実行した場所に、**リポジトリ名と同じ名前のフォルダ**が作られ、その中にファイルと変更履歴がすべてコピーされます。最後の`cd`で、そのフォルダの中に入ります。
+
+フォルダ名を変えたいときは、URLの後ろに名前を付けます。
+
+```bash
+git clone https://github.com/<ユーザー名>/<リポジトリ名>.git my-folder
+```
+
+| コマンド | 説明 |
+|---|---|
+| `git clone <URL>` | リポジトリを、変更履歴ごと新しいフォルダにコピーする。`origin`というリモートも自動で設定される |
+| `git clone <URL> <フォルダ名>` | 指定した名前のフォルダにコピーする |
+| `git clone -b <ブランチ名> <URL>` | 最初から、指定したブランチに切り替えた状態でコピーする |
+| `git clone --depth 1 <URL>` | 最新のコミットだけを取得する（履歴が長く、サイズが大きいリポジトリで、取得を速くしたいとき） |
+
+SSH方式でcloneするときは、URLが`git@github.com:<ユーザー名>/<リポジトリ名>.git`の形になります（事前に[13. SSH鍵で認証する](#13-ssh鍵で認証する)の設定が必要です）。
+
+### cloneしたあとにすること
+
+```bash
+git status            # On branch main ... と表示される
+git remote -v         # origin が設定済みになっている
+git log --oneline -3  # 変更履歴（直近3件）が見られる
+```
+
+`git init`や`git remote add`は、**cloneでは不要**です（cloneが自動で済ませています）。作業の流れは、これまでと同じです。
+
+```bash
+# ファイルを編集したら
+git add .
+git commit -m "変更内容の説明"
+git push
+
+# GitHub側に新しいコミットがあるか確認し、手元に取り込むとき
+git pull
+```
+
+| 手元の状態 | 使うコマンド |
+|---|---|
+| まだ何も無く、GitHubのリポジトリを取得したい | `git clone` |
+| すでにcloneしてあり、GitHub側の最新の内容を取り込みたい | `git pull`（何度でも実行してよい） |
+| 手元にあるプロジェクトを、GitHubに初めて送りたい | `git init` → [7. ローカルのリポジトリとGitHubを繋いでpushする](#7-ローカルのリポジトリとgithubを繋いでpushする) |
+
+### 注意すること
+
+- **すでにGitのリポジトリになっているフォルダの中では、cloneしない**。リポジトリの中に別のリポジトリができてしまい、混乱の原因になります。cloneは、何も無い場所（例：`~/programing`）で行います。
+- **Privateリポジトリ**は、認証が必要です。HTTPS方式ではPersonal Access Token、SSH方式では[SSH鍵](#13-ssh鍵で認証する)が要ります。
+- **コピーされるのは、リポジトリに入っているファイルだけ**です。`.gitignore`で除外されているファイル（仮想環境の`venv/`・`.env`・データベースファイルなど）は含まれないので、cloneしたあとに、環境構築（仮想環境の作成とライブラリのインストール）をやり直します。
+- ghコマンドを使う場合は、`gh repo clone <ユーザー名>/<リポジトリ名>`でもcloneできます（[14. ghコマンド](#14-ghコマンドgithub-cliを使う)）。
+
+### 動作確認
+
+| 確認する操作 | 確認したいこと |
+|---|---|
+| `git clone <URL>`を実行する | `Cloning into '<リポジトリ名>'...`と表示され、エラーなく終わる |
+| `ls`（Windowsは`dir`）でフォルダを確認する | リポジトリ名のフォルダができている |
+| フォルダの中で`git remote -v`を実行する | `origin`が、cloneしたURLになっている |
+| フォルダの中で`git log --oneline -3`を実行する | GitHub上と同じコミットが表示される |
+
+## 10. ブランチを使った作業
 
 ここまでは`main`ブランチに直接コミットしてきましたが、新機能の開発や実験的な変更は**別のブランチ**で行い、完成してから`main`に取り込むのが一般的です。`main`を常に「動く状態」に保てるのが利点です。
 
@@ -228,7 +309,7 @@ git push -u origin feature/add-search   # このブランチをGitHubにも送�
 | `git switch -c feature/example`の直後に`git branch` | `main`と`feature/example`の両方が表示され、`feature/example`の方に`*`が付いている |
 | `git switch main`で`main`に戻る | ブランチで行った編集内容が（コミットしていなければ）見えなくなる。`git switch feature/example`で戻ると再び見える |
 
-## 10. Pull Requestを出す
+## 11. Pull Requestを出す
 
 ブランチをGitHubにpushしただけでは、まだ`main`には反映されません。**Pull Request（PR）**を作成し、「この変更をmainに取り込んでほしい」と提案する形を取ります。1人で開発している場合でも、変更内容を見直す・記録に残すという点でPRを使う価値があります。
 
@@ -260,7 +341,7 @@ git pull
 | PRを作成する | 差分（Files changedタブ）に、そのブランチで変更したファイルだけが表示される |
 | マージ後に手元で`git switch main && git pull` | PRで加えた変更が手元の`main`にも反映されている |
 
-## 11. 変更を取り消す
+## 12. 変更を取り消す
 
 作業中に「間違えた」「やっぱり元に戻したい」という場面はよくあります。状況に応じて使うコマンドが変わります。
 
@@ -278,7 +359,7 @@ git revert a1b2c3d          # そのコミットの変更を打ち消す新し�
 
 **注意（`git reset --hard`について）**：Web検索すると`git reset --hard`というコマンドもよく紹介されますが、これは**コミット自体を消してしまう**強力なコマンドです。一度実行すると元に戻すのが難しく、特にpush済みの履歴に対して使うと事故につながりやすいため、このカリキュラムでは扱いません。「元に戻したい」ときは、まず`git restore`（コミット前）か`git revert`（コミット後）を検討してください。
 
-## 12. SSH鍵で認証する
+## 13. SSH鍵で認証する
 
 GitHubへの`push`では、ユーザー名とパスワードの代わりに[Personal Access Token](https://docs.github.com/ja/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)を使う方法（HTTPS方式）が基本ですが、毎回入力するのは手間です。**SSH鍵**を使うと、一度設定するだけでパスワード入力なしに`push`/`pull`できるようになります。
 
@@ -325,9 +406,9 @@ git remote -v
 | `git remote -v` | `origin`のURLが`git@github.com:...`（SSH形式）に変わっている |
 | `git push` | パスワードやトークンの入力を求められずにpushできる |
 
-## 13. ghコマンド（GitHub CLI）を使う
+## 14. ghコマンド（GitHub CLI）を使う
 
-ここまでの「6. リポジトリ作成」「10. Pull Request」はブラウザ操作で行ってきましたが、GitHub公式のCLIツール**`gh`**を使うと、ターミナルを離れずに同じ操作ができます。慣れてくると、ブラウザとターミナルを行き来する手間が減って作業が速くなります。
+ここまでの「6. リポジトリ作成」「11. Pull Request」はブラウザ操作で行ってきましたが、GitHub公式のCLIツール**`gh`**を使うと、ターミナルを離れずに同じ操作ができます。慣れてくると、ブラウザとターミナルを行き来する手間が減って作業が速くなります。
 
 ```bash
 # Mac（Homebrew）の場合
@@ -340,7 +421,7 @@ Windows/Linuxの場合は[公式のインストール手順](https://github.com/
 gh auth login
 ```
 
-対話形式で「GitHub.com」「HTTPS or SSH」「ブラウザで認証 or トークンを貼り付け」を選んでいくと、ブラウザが自動で開いて認証コードの入力を求められます。これだけで、「6. GitHubでアカウントを作り〜」以降で必要だったPersonal Access TokenやSSH鍵の手動設定（[12. SSH鍵で認証する](#12-ssh鍵で認証する)）を`gh`に任せることもできます。
+対話形式で「GitHub.com」「HTTPS or SSH」「ブラウザで認証 or トークンを貼り付け」を選んでいくと、ブラウザが自動で開いて認証コードの入力を求められます。これだけで、「6. GitHubでアカウントを作り〜」以降で必要だったPersonal Access TokenやSSH鍵の手動設定（[12. SSH鍵で認証する](#13-ssh鍵で認証する)）を`gh`に任せることもできます。
 
 ### リポジトリ作成からpushまでを1コマンドで
 
@@ -356,7 +437,7 @@ gh repo create my-flask-app --public --source=. --remote=origin --push
 gh pr create --fill
 ```
 
-現在のブランチから、直前のコミットメッセージを使ってPRを作成します（`--fill`を付けない場合はタイトル・本文を対話形式で入力する）。「10. Pull Requestを出す」の手順1〜3をこのコマンド1つで済ませられます。
+現在のブランチから、直前のコミットメッセージを使ってPRを作成します（`--fill`を付けない場合はタイトル・本文を対話形式で入力する）。「11. Pull Requestを出す」の手順1〜3をこのコマンド1つで済ませられます。
 
 ```bash
 gh pr view --web    # 作成したPRをブラウザで開いて確認する
@@ -370,6 +451,7 @@ gh pr merge          # PRをマージする（対話形式でMerge/Squash/Rebase
 |---|---|
 | `gh auth login` | GitHubへの認証をまとめて行う。以降のコマンドはこの認証情報を使う |
 | `gh repo create <名前> --source=. --push` | 今いるフォルダをそのままGitHub上の新規リポジトリにし、pushまで行う |
+| `gh repo clone <ユーザー名>/<リポジトリ名>` | GitHub上のリポジトリを手元にcloneする（URLを入力しなくてよい。[9. git clone](#9-既存のリポジトリを手元に取得するgit-clone)と同じ結果になる） |
 | `gh pr create` | 現在のブランチから、そのブランチとの差分でPRを作成する |
 | `gh pr checkout <番号>` | 他の人（または自分の別のブランチ）が作ったPRを、ローカルのブランチとしてチェックアウトする。動作確認やレビューに便利 |
 | `gh pr merge` | PRをマージする。ブラウザを開かずに完結できる |
@@ -391,11 +473,14 @@ gh pr merge          # PRをマージする（対話形式でMerge/Squash/Rebase
 | 症状 | 原因・対処 |
 |---|---|
 | `git: command not found` | Gitがインストールされていない。[公式サイト](https://git-scm.com/)からインストールする |
+| `fatal: destination path '...' already exists and is not an empty directory` | `git clone`の取得先に、同じ名前のフォルダがすでにある。別の場所でcloneするか、`git clone <URL> <別のフォルダ名>`で名前を変える |
+| `fatal: repository '...' not found`（`Repository not found`） | URLの綴り（ユーザー名・リポジトリ名）が違う、またはPrivateリポジトリで認証できていない。GitHubの**Code**ボタンのURLを、そのままコピーし直す |
+| `Permission denied (publickey)`（SSH方式でcloneしたとき） | SSH鍵がGitHubに登録されていない。[13. SSH鍵で認証する](#13-ssh鍵で認証する)を行うか、HTTPS方式のURLでcloneする |
 | `fatal: not a git repository` | `git init`していないフォルダでコマンドを実行している。プロジェクトのフォルダに移動してから`git init`する |
 | `fatal: remote origin already exists` | すでに`origin`という名前でリモートが設定されている。`git remote -v`で確認し、URLを変更したい場合は`git remote set-url origin <新しいURL>`を使う |
 | `Updates were rejected because the remote contains work that you do not have locally` | GitHub側にローカルに無いコミット（README生成など）がある。`git pull origin main --allow-unrelated-histories`で取り込んでからpushし直す |
 | pushしたのに`instance/`や`*.sqlite`がGitHub上に見える | `.gitignore`を追加する前にコミットしてしまっている。「5. コミットしてはいけないファイルを除外する」の`git rm -r --cached`で追跡を外してから再度コミット・pushする |
-| GitHubへのpushでユーザー名・パスワードを求められて失敗する | GitHubはパスワード認証を廃止済み。[Personal Access Token](https://docs.github.com/ja/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)を発行してパスワード欄に使うか、[SSH鍵での認証](#12-ssh鍵で認証する)に切り替える |
+| GitHubへのpushでユーザー名・パスワードを求められて失敗する | GitHubはパスワード認証を廃止済み。[Personal Access Token](https://docs.github.com/ja/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)を発行してパスワード欄に使うか、[SSH鍵での認証](#13-ssh鍵で認証する)に切り替える |
 | PRの「Merge」ボタンが押せない（グレーアウトしている） | `main`側で先に加えられた変更とコンフリクト（衝突）している可能性がある。GitHub上の案内、または手元で`git switch main && git pull && git switch feature/xxx && git merge main`でコンフリクトを解消してからpushし直す |
 | `git revert`したのにファイルの中身が変わらない | `git revert`は新しいコミットを作るだけなので、`git pull`していない・違うブランチで確認しているなど、実際に見ているファイルが最新の状態になっているか確認する |
 | `gh: command not found` | GitHub CLIがインストールされていない。`brew install gh`（Mac）または[公式のインストール手順](https://github.com/cli/cli#installation)を参照する |

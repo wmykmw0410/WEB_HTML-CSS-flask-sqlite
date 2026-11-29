@@ -174,7 +174,7 @@ Webページが表示されるしくみ（リクエストとレスポンス・UR
 | [glossary/](00_docs/glossary/) | 用語集（章をまたいで出てくる用語） |
 | [js_grammar/](00_docs/js_grammar/) | JavaScriptの文法・メソッドリファレンス（フロントエンド編05〜12章の一覧） |
 | [python_grammar/](00_docs/python_grammar/) | Pythonの文法リファレンス（基礎・中級・発展） |
-| [github/](00_docs/github/) | GitHubにリポジトリをpushする手順 |
+| [github/](00_docs/github/) | GitHubへのpush・cloneの手順 |
 
 ## 参考リンク（公式ドキュメント）
 

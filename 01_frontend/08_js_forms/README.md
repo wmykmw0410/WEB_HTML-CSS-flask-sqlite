@@ -473,7 +473,7 @@ form.addEventListener('reset', (event) => {
 
 | # | ヒント |
 |---|---|
-| 1 | 入力があるかは`titleInput.value !== '' || bodyInput.value !== ''`。`reset`イベントでも`event.preventDefault()`で入力を消す動作を止められる |
+| 1 | 入力があるかは`titleInput.value !== '' \|\| bodyInput.value !== ''`。`reset`イベントでも`event.preventDefault()`で入力を消す動作を止められる |
 | 2 | `showError(titleInput, titleError, '')`のように、空文字を渡すとエラーが消える |
 
 </details>
