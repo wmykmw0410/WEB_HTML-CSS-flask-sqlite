@@ -1,162 +1,96 @@
-"""各章のフォルダから、サンプル（ex）・練習（practice）・問題（question）の一覧を調べて、readme/progress.js を作る。
-ルートの readme/index.html の「進捗」のツリー（チェックボックス）に使う。
-使い方: python3 _shared/progress_data.py"""
+"""各章のフォルダから、サンプル（example）・確認問題（question）・演習（challenge）の一覧を調べて、readme/progress.js を作る。
+readme/index.html の「進捗」のツリー（チェックボックス）に使う。
+使い方: python3 _shared/progress_data.py   （readme/ 全体を作り直すときは、python3 _shared/build_readme_page.py）"""
 import json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {"src", "__pycache__", "bk", "images", "sounds", "fonts"}
+HIDDEN = {"templates", "__pycache__", "instance", "answer", "src"}
+ENTRY_FILES = ["index.html", "app.py", "solution.py", "query.sql", "wsgi.py", "challenge.py", "challenge.sql"]
 
-# 章の一覧と題名（以前は、ルートの README.md の「進捗」から読んでいた。README を削除したので、ここに持つ）
-CHAPTERS = [
- [
-  "準備",
-  [
-   [
-    "00_setup",
-    "環境構築"
-   ]
-  ]
- ],
- [
-  "pygame 入門",
-  [
-   [
-    "01_window",
-    "ウィンドウ作成・ゲームループ"
-   ],
-   [
-    "02_draw_shapes",
-    "図形・テキスト描画・アニメーション"
-   ],
-   [
-    "03_linux_command",
-    "ターミナル操作・Python ファイル実行"
-   ],
-   [
-    "04_draw_images",
-    "画像の読み込みと表示"
-   ],
-   [
-    "05_event_process",
-    "キーボード・マウスイベント"
-   ],
-   [
-    "06_function",
-    "関数（定義・引数・スコープ）"
-   ],
-   [
-    "07_switch_screen",
-    "画面切り替え・ボタン処理"
-   ],
-   [
-    "08_pathlib_module",
-    "pathlib によるパス管理"
-   ]
-  ]
- ],
- [
-  "ゲーム制作",
-  [
-   [
-    "09_actiongame",
-    "アクションゲーム"
-   ],
-   [
-    "10_exception",
-    "例外処理"
-   ],
-   [
-    "11_multidimensional_list",
-    "リスト・タプル・辞書・二次元リスト"
-   ],
-   [
-    "12_TicTocToe",
-    "マルバツゲーム（CLI → pygame）"
-   ],
-   [
-    "13_BreakoutClone",
-    "ブロック崩し"
-   ],
-   [
-    "14_shooting_game",
-    "シューティングゲーム"
-   ]
-  ]
- ],
- [
-  "Python 応用",
-  [
-   [
-    "15_class",
-    "オブジェクト指向（基礎）"
-   ],
-   [
-    "16_battle_game",
-    "バトルゲーム（段階的実装）"
-   ],
-   [
-    "17_BreakoutClone_class_ver",
-    "クラス化練習（ブロック崩し）"
-   ],
-   [
-    "18_module",
-    "モジュール・パッケージ"
-   ],
-   [
-    "19_shooting_game_class_ver",
-    "クラス化練習・ファイル分割（シューティング）"
-   ],
-   [
-    "20_sprite",
-    "Sprite / Group によるオブジェクト管理"
-   ]
-  ]
- ]
+
+def chapter_dirs(parent, pattern):
+    """番号つきの章（00_ で始まる、自分用のフォルダは除く）"""
+    return sorted(p for p in (ROOT / parent).glob(pattern) if p.is_dir() and not p.name.startswith("00_"))
+
+
+# 並びは、readme/ のページの「進捗」と同じ（完成例を先に、自分用のフォルダは最後に）
+SECTIONS = [
+    ("準備・資料", [ROOT / "00_docs/web_basic"]),
+    ("フロントエンド編", chapter_dirs("01_frontend", "[01][0-9]_*") + [ROOT / "01_frontend/00_my_homepage"]),
+    # api・deploy は、00_docs/ に移動した（バックエンド編の続きとして、ここに並べる）
+    ("バックエンド編", [ROOT / "02_backend/100_my_site"] + chapter_dirs("02_backend", "0[1-9]_*") + [ROOT / "00_docs/api", ROOT / "00_docs/deploy", ROOT / "02_backend/00_my_app"]),
 ]
 
-def files(chapter):
-    for p in sorted(chapter.rglob("*")):
-        if p.is_file() and not (set(p.relative_to(chapter).parts) & SKIP) and p.suffix in (".py", ".md"):
-            yield p
 
-def collect(chapter):
-    fs = list(files(chapter)); rel = lambda p: str(p.relative_to(chapter)); ex, pr, qu = {}, {}, {}
-    for p in fs:
-        n, parts = p.name, p.relative_to(chapter).parts
-        if "answer" in parts and not re.fullmatch(r"answer\d+\.md", n): continue   # 解答のファイルは、問題の一部として数える
-        if re.fullmatch(r"ex\d+\.py|ex_\w+\.py", n): ex.setdefault(p.stem, rel(p))
-        elif re.fullmatch(r"practice\d+\.(py|md)|practice_\w+\.py", n): pr.setdefault(p.stem, rel(p))
-        elif (m := re.fullmatch(r"practice(\d+)_\w+\.py", n)): pr.setdefault(f"practice{m.group(1)}", rel(p))
-        elif re.fullmatch(r"question\d+\.py", n): qu.setdefault(p.stem, rel(p))
-    for p in fs:   # ex ファイルが無いフォルダ（18章）は、exNN フォルダを1つの単位にする
-        m = re.fullmatch(r"ex(\d+)", p.parent.name)
-        if m and p.suffix == ".py" and not p.name.startswith("practice") and f"ex{m.group(1)}" not in ex and "answer" not in p.parts: ex[f"ex{m.group(1)}"] = rel(p)
-    if not ex:   # ex という名前のファイルが無い章（12章など）は、example/ の .py を、サンプルにする
-        for p in fs:
-            if p.parent.name == "example" and p.suffix == ".py": ex.setdefault(p.stem, rel(p))
-    if (chapter / "package" / "main.py").exists(): ex.setdefault("package", "package/main.py")   # ファイル分割の完成形（19章）
-    if not qu:   # question ファイルが無い章は、answer（解答）を問題の単位にする
-        for p in fs:
-            m = re.fullmatch(r"answer(\d+)\.md", p.name)
-            if m: qu.setdefault("演習" + m.group(1), rel(p))
-    key = lambda d: sorted(d.items(), key=lambda kv: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", kv[0])])
+def title_of(d):
+    """章の題名。README.md の最初の「# 」、無ければ src/readme_sections.js の README_TITLE。先頭の番号や「名前：」は除く"""
+    t = ""
+    readme = d / "README.md"
+    if readme.exists():
+        m = re.search(r"^# (.+)$", readme.read_text(encoding="utf-8"), re.M)
+        t = m.group(1) if m else ""
+    if not t and (d / "src/readme_sections.js").exists():
+        m = re.search(r"const README_TITLE = (\".*?\");", (d / "src/readme_sections.js").read_text(encoding="utf-8"))
+        t = json.loads(m.group(1)) if m else ""
+    t = re.sub(r"^[\w]+：", "", t)          # 「100_my_site：…」の、名前の部分
+    return re.sub(r"^\d+\s+", "", t).strip() or d.name   # 「13 オリジナルHP…」の、番号の部分
+
+
+def entry(p):
+    """ファイルならそのファイル、フォルダなら、開くべきファイル（index.html・app.py など）を、章のフォルダからの相対パスで返す"""
+    if p.is_file():
+        return p
+    for name in ENTRY_FILES:
+        if (p / name).exists():
+            return p / name
+    tpl = sorted((p / "templates").glob("*.html")) if (p / "templates").is_dir() else []
+    if tpl:
+        return tpl[0]
+    files = sorted(f for f in p.iterdir() if f.is_file() and not f.name.startswith("."))
+    return files[0] if files else p
+
+
+def items_of(base, d):
+    if not base.is_dir():
+        return []
+    out = []
+    for p in sorted(base.iterdir()):
+        if p.name.startswith(".") or p.name in HIDDEN:
+            continue
+        if p.is_file() and p.suffix not in {".py", ".sql", ".html", ".js", ".md"}:
+            continue
+        out.append({"name": p.stem if p.is_file() else p.name, "path": str(entry(p).relative_to(d))})
+    return out
+
+
+def groups_of(d):
     groups = []
-    for kind, label, d in (("ex", "サンプル（ex）", ex), ("practice", "練習（practice）", pr), ("question", "問題（question）", qu)):
-        if d: groups.append({"kind": kind, "label": label, "items": [{"name": k, "path": v} for k, v in key(d)]})
+    ex = items_of(d / "example", d)
+    if ex:
+        groups.append({"kind": "example", "label": "サンプル（example）", "items": ex})
+    if (d / "sample").is_dir():
+        groups.append({"kind": "sample", "label": "完成例（sample）", "items": [{"name": "sample", "path": str(entry(d / "sample").relative_to(d))}]})
+    q = items_of(d / "question", d)
+    if q:
+        groups.append({"kind": "question", "label": "確認問題（question）", "items": q})
+    if (d / "challenge").is_dir():
+        groups.append({"kind": "challenge", "label": "演習（challenge）", "items": [{"name": "challenge", "path": str(entry(d / "challenge").relative_to(d))}]})
+    if not groups and (d / "src/index.html").exists():   # サンプルも問題も無い章は、「読んだ」をチェックできるようにする
+        groups.append({"kind": "read", "label": "読む", "items": [{"name": "ページ", "path": "src/index.html"}]})
     return groups
 
-def main():
-    out = []
-    for name, chapters in CHAPTERS:
-        cs = []
-        for c, title in chapters:
-            d = ROOT / c
-            if d.is_dir(): cs.append({"id": c, "title": title, "page": (d / "src" / "index.html").exists(), "groups": collect(d)})
-        if cs: out.append({"name": name, "chapters": cs})
-    (ROOT / "readme").mkdir(exist_ok=True)
-    (ROOT / "readme" / "progress.js").write_text("/* 各章のフォルダから自動生成（_shared/progress_data.py）。直接は編集しない */\nconst PROGRESS = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
-    n = sum(len(g["items"]) for s in out for c in s["chapters"] for g in c["groups"])
-    print(sum(len(s["chapters"]) for s in out), "chapters,", n, "items")
 
-main()
+def main():
+    data = []
+    for name, dirs in SECTIONS:
+        chapters = [{"id": d.name, "dir": str(d.relative_to(ROOT)), "title": title_of(d), "page": (d / "src/index.html").exists(), "groups": groups_of(d)} for d in dirs if d.is_dir()]
+        data.append({"name": name, "chapters": chapters})
+    (ROOT / "readme").mkdir(exist_ok=True)
+    (ROOT / "readme/progress.js").write_text("/* 各章のフォルダから自動生成（_shared/progress_data.py）。直接は編集しない */\nconst PROGRESS = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    n = sum(len(g["items"]) for s in data for c in s["chapters"] for g in c["groups"])
+    print("readme/progress.js:", sum(len(s["chapters"]) for s in data), "章,", n, "項目")
+
+
+if __name__ == "__main__":
+    main()

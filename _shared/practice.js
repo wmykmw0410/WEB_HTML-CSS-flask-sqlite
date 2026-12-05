@@ -10,7 +10,7 @@ function practiceHtml(n, opt) {
   const isMd = p.kind === "md", cmd = isMd ? "" : `python ${opt.dir}/${p.file}`;
   const steps = [];
   if (p.ex) steps.push(`先に、サンプル <a href="${PBASE}${p.ex}">${p.ex}</a> を実行して、動きを見る`);
-  steps.push(`練習ファイル <a href="${PBASE}${p.file}"><b>${p.file}</b></a> を VSCode で開く`);
+  steps.push(`練習ファイル <a href="${PBASE}${p.file}"><b>${p.file}</b></a> を VS Code で開く`);
   if (p.prep) steps.push(`準備（ターミナル）<pre class="snippet">${escP(p.prep)}</pre>`);
   steps.push(isMd ? `「# ★」の下のコマンドを、README を見ながら、ターミナルに自分で打ち込む（コピーせず、自分で打つ）<ul>${li(p.stars)}</ul>`
     : `「# ★」の下に、サンプルを見ながらコードを打ち込む（コピーせず、自分で打つ）<ul>${li(p.stars)}</ul>`);

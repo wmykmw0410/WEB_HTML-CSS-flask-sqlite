@@ -1,4 +1,5 @@
-"""【注意】01_frontend の README.md は削除済み。各章の src/readme_sections.js が原本なので、直接編集する。このスクリプトは、README.md がある章にだけ使える（残してあるだけ）。
+"""【注意】01_frontend と 02_backend の各章の README.md は、削除済み。各章の src/readme_sections.js が原本なので、直接編集する（ルートの README.md と、00_docs/ の md も削除済み。ルートのページは readme/readme_sections.js、00_docs のページは各 src/*sections.js が原本）。このスクリプトは、README.md がある章にだけ使える（残してあるだけ）。
+削除した 02_backend の README.md（各章と、02_backend/ 自身）は、bk/02_backend_readmes/ に退避してある（ローカルだけ。Git の対象外）。
 注意：README の、字下げした（リストの中の）コードブロックは、変換できない。
 フロントエンド編の章の README.md を、ブラウザで読むページ（src/index.html）にする。
 使い方: python3 _shared/build_chapter_page.py 01_frontend/01_html_basics     （章のフォルダ。複数並べてもよい）
@@ -21,7 +22,7 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <link rel="stylesheet" href="{shared}/chapter.css?v={v}">
-</head>
+{extra_css}</head>
 <body>
 <main id="app"></main>
 <script src="{shared}/chapter.js?v={v}"></script>
@@ -31,7 +32,7 @@ PAGE = """<!DOCTYPE html>
 renderChapter({{ title: README_TITLE, docTitle: README_TITLE, nav: README_NAV, leadHtml: README_LEAD, sections: README_SECTIONS.map((s) => ({{ type: "text", ...s }})) }});
 highlightCode();
 </script>
-</body>
+{extra_js}</body>
 </html>
 """
 
@@ -49,6 +50,8 @@ FIT_SCRIPT = "<script>addEventListener('load',()=>{const p=()=>{const h=document
 RESULT_STYLE = "<style>body{font-family:sans-serif;margin:6px;display:flow-root}table{border-collapse:collapse}th,td{border:1px solid #999;padding:4px 10px}</style>"
 
 class Converter:
+    page_map = {}   # md ファイル（絶対パス）→ そのページ（絶対パス）。00_docs の md どうしのリンクに使う（_shared/build_docs_pages.py）
+
     def __init__(self, md_dir, html_dir):
         self.md_dir = md_dir.resolve()
         self.html_dir = html_dir.resolve()
@@ -62,6 +65,12 @@ class Converter:
         path, _, frag = url.partition("#")
         tail = ("#" + frag) if frag else ""
         target = (self.md_dir / path).resolve()
+        if target in self.page_map:                          # ページになっている md は、そのページへ
+            return os.path.relpath(self.page_map[target], self.html_dir) + tail
+        if target.suffix == ".md" and target.name != "README.md":   # README 以外の md は、同じフォルダの src/<名前>.html が作ってあれば、そこへ（00_docs の資料）
+            page = target.parent / "src" / (target.stem + ".html")
+            if page.exists():
+                return os.path.relpath(page, self.html_dir) + tail
         chapter = target if target.is_dir() else (target.parent if target.name == "README.md" else None)
         if chapter is not None and (chapter / "src" / "index.html").exists():
             target = chapter / "src" / "index.html"          # ページがある章は、そのページへ
@@ -171,6 +180,9 @@ class Converter:
     # ---------- コードと実行結果 ----------
     def demo(self, lang, code, pre, state):
         """html は、そのまま実行結果を横に出す。css / js は、直前の html と組み合わせて出す（html が無ければコードだけ）"""
+        if lang == "html" and ("{{" in code or "{%" in code):
+            state["html"] = ""   # Jinja2 のテンプレートは、そのままでは表示できないので、実行結果は付けない
+            return pre
         if lang == "html":
             state["html"], state["css"], state["js"] = code, [], []
         elif lang == "css" and state.get("html"):
@@ -298,7 +310,7 @@ class Converter:
                     i += 1
                 i -= 1
                 text = "<br>".join(self.inline(q) for q in quote if q)
-                if cur is None and not sections and title and not nav and quote[0].startswith("フロントエンド編"):
+                if cur is None and not sections and title and not nav:
                     nav = text            # 章の先頭の「前の章・次の章」の行
                 else:
                     (out if cur is not None else lead_parts).append(f'<div class="callout">{text}</div>')
@@ -357,9 +369,18 @@ def build(chapter_dir):
     md = readme.read_text(encoding="utf-8")
     # 最初の「## 」より前の文章を、導入文にする（変換は、まとめて行い、導入文だけ取り出す）
     head, _, _ = md.partition("\n## ")
+    # 導入文は、本文と同じ変換にする（コードブロック・表・注記もそのまま出す）。ナビの行（> ...）は除く
+    head_body = [ln for ln in head.splitlines() if not ln.startswith("# ")]
+    nav_done = False
+    kept = []
+    for ln in head_body:
+        if not nav_done and ln.startswith(">"):
+            nav_done = True          # 最初の「> 」の行は、ナビ（前後の章）として別に出す
+            continue
+        kept.append(ln)
     lead_conv = Converter(chapter_dir, src)
-    lead_lines = [ln for ln in head.splitlines() if not ln.startswith("# ") and not ln.startswith(">") and ln.strip()]
-    lead_html = "".join("<p>" + lead_conv.inline(ln.strip()) + "</p>" for ln in lead_lines)
+    _, _, _, lead_secs = lead_conv.convert("# T\n\n## 先頭\n" + "\n".join(kept) + "\n")
+    lead_html = re.sub(r'^<a class="anchor"[^>]*></a>', "", lead_secs[0]["html"]) if lead_secs else ""
     title, nav, _, sections = conv.convert(md)
     (src / "readme_sections.js").write_text(
         "/* README.md から自動生成（_shared/build_chapter_page.py）。直接は編集しない */\n"
@@ -368,13 +389,18 @@ def build(chapter_dir):
         f"const README_LEAD = {json.dumps(lead_html, ensure_ascii=False)};\n"
         f"const README_SECTIONS = {json.dumps(sections, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
     depth = len(src.relative_to(ROOT).parts)
-    (src / "index.html").write_text(PAGE.format(title=html.escape(title), shared="/".join([".."] * depth) + "/_shared", v=int(max((Path(__file__).parent / f).stat().st_mtime for f in ("chapter.css", "chapter.js", "highlight.js")))), encoding="utf-8")
+    shared_rel = "/".join([".."] * depth) + "/_shared"
+    ver = int(max((Path(__file__).parent / f).stat().st_mtime for f in ("chapter.css", "chapter.js", "highlight.js", "widgets.js", "widgets.css")))
+    (src / "index.html").write_text(PAGE.format(extra_css=((f'<link rel="stylesheet" href="{shared_rel}/widgets.css?v={ver}">\n' + ('<link rel="stylesheet" href="extras.css">\n' if (src / "extras.css").exists() else "")) if (src / "extras.js").exists() else ""), extra_js=((f'<script src="{shared_rel}/widgets.js?v={ver}"></script>\n<script src="extras.js"></script>\n') if (src / "extras.js").exists() else ""), title=html.escape(title), shared="/".join([".."] * depth) + "/_shared", v=int(max((Path(__file__).parent / f).stat().st_mtime for f in ("chapter.css", "chapter.js", "highlight.js")))), encoding="utf-8")
     print(f"{chapter_dir.name}: {len(sections)} sections →", (src / "index.html").relative_to(ROOT))
 
 
 if __name__ == "__main__":
     args = sys.argv[1:] or ["all"]
     if args == ["all"]:
+        BACKEND = ROOT / "02_backend"
         args = [str(p) for p in sorted(FRONTEND.iterdir()) if p.is_dir() and re.match(r"\d\d_", p.name)] + [str(FRONTEND)]   # 01_frontend 自身の README も
+        args += [str(p) for p in sorted(BACKEND.iterdir()) if p.is_dir() and (p / "README.md").exists()] + [str(BACKEND)]
+        args += [str(p.parent) for p in sorted(BACKEND.glob("*/*/README.md")) if p.parent.name in ("basic", "advanced")]   # 10_sql/basic など、章の中の章
     for a in args:
         build(a)

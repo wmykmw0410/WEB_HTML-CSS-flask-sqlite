@@ -24,4 +24,3 @@ const keyWatcher = (host) => {
 };
 const every60 = (fn) => { const t = setInterval(fn, 1000 / 60); return { destroy() { clearInterval(t); } }; };
 const cb = (cls, label, on) => `<label style="margin-right:14px"><input type="checkbox" class="${cls}"${on ? " checked" : ""}> ${label}</label>`;
-
