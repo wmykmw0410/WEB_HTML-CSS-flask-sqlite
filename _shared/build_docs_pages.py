@@ -1,5 +1,5 @@
 """00_docs/ の md を、ブラウザで読むページ（<フォルダ>/src/*.html）にする。
-【注意】00_docs/ の md は削除済み（退避：bk/00_docs_md/）。各ページの <フォルダ>/src/*sections.js が文章の原本なので、直接編集する。00_docs の目次は、ルートのページ（readme/）の「補足資料」に統合した。
+【注意】00_docs/ の md は削除済み（退避：bk/00_docs_md/）。各ページの <フォルダ>/src/*sections.js が文章の原本なので、直接編集する。00_docs の目次は、ルートのページ（roadmap/）の「補足資料」に統合した。
         このスクリプトは、md が残っているページだけを作り直す（md を置き直したときのため）。setup/ の一覧ページだけは、このスクリプトの中の SETUP_INDEX から作る。
 使い方: python3 _shared/build_docs_pages.py     （00_docs/ の、残っている md。2回、変換して、md どうしのリンクを、ページに向ける）
 作るもの（README.md は <フォルダ>/src/index.html、そのほかの md は <フォルダ>/src/<名前>.html）と、その文章データ（readme_sections.js / <名前>_sections.js）。
@@ -104,7 +104,7 @@ def main():
     Converter.page_map[(D / "setup/requirements.txt").resolve()] = (D / "setup/requirements.txt").resolve()
     setup_md = D / "setup" / "README.md"   # 実在しない（一覧のページだけを作る）
     Converter.page_map[setup_md.resolve()] = page_path("setup", "index").resolve()
-    Converter.page_map[(D / "README.md").resolve()] = (ROOT / "readme" / "index.html").resolve()   # 00_docs の目次は、ルートのページ（readme/）に統合した
+    Converter.page_map[(D / "README.md").resolve()] = (ROOT / "roadmap" / "index.html").resolve()   # 00_docs の目次は、ルートのページ（roadmap/）に統合した
     for round_ in (1, 2):   # 1回目は、ページが無いフォルダへのリンクが、まだ向かない。2回目で、すべて向ける
         for md, folder, name in items:
             if not md.exists():

@@ -1,6 +1,6 @@
 /* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
 const README_TITLE = "09 公開する（デプロイ）";
-const README_NAV = "バックエンド編 ／ 前の章：<a href=\"../../api/src/index.html\">api</a> ／ 次の章：<a href=\"../../../02_backend/100_my_site/src/index.html\">100_my_site（完成例）</a>";
+const README_NAV = "バックエンド編 ／ 前の章：<a href=\"../../api/src/index.html\">api</a> ／ 次の章：<a href=\"../../../02_backend/08_sample_site/src/index.html\">08_sample_site（完成例）</a>";
 const README_LEAD = "<p>ここまで作ったサイトは、自分のパソコンの中でしか見られません。この章では、<b>インターネットに公開</b>して、URLを人に見せられるようにするための準備を学びます。公開することを、<b>デプロイ</b>といいます。</p>";
 const README_SECTIONS = [
  {
@@ -31,7 +31,7 @@ const README_SECTIONS = [
  {
   "title": "必要なライブラリを、書き出す",
   "label": "4. ",
-  "html": "<a class=\"anchor\" id=\"4-必要なライブラリを書き出す\"></a><p>本番のサーバーは、まっさらな環境です。必要なライブラリを、<code>requirements.txt</code>に書いておくと、<code>pip install -r requirements.txt</code>で、同じ環境を作れます。</p>\n<pre class=\"snippet\">Flask==2.3.3\nFlask-WTF==1.2.2\nFlask-Login==0.6.3\nFlask-SQLAlchemy==3.0.3\nSQLAlchemy==2.0.48\nemail-validator&gt;=2.0\ngunicorn==23.0.0\npsycopg2-binary          # PostgreSQL を使うとき</pre>\n<p><a href=\"../../../02_backend/100_my_site/app/requirements.txt\">100_my_site/app/requirements.txt</a>が、この形です。<code>pip freeze</code>で、いま入っているものを書き出すこともできます。</p>",
+  "html": "<a class=\"anchor\" id=\"4-必要なライブラリを書き出す\"></a><p>本番のサーバーは、まっさらな環境です。必要なライブラリを、<code>requirements.txt</code>に書いておくと、<code>pip install -r requirements.txt</code>で、同じ環境を作れます。</p>\n<pre class=\"snippet\">Flask==2.3.3\nFlask-WTF==1.2.2\nFlask-Login==0.6.3\nFlask-SQLAlchemy==3.0.3\nSQLAlchemy==2.0.48\nemail-validator&gt;=2.0\ngunicorn==23.0.0\npsycopg2-binary          # PostgreSQL を使うとき</pre>\n<p><a href=\"../../../02_backend/08_sample_site/app/requirements.txt\">08_sample_site/app/requirements.txt</a>が、この形です。<code>pip freeze</code>で、いま入っているものを書き出すこともできます。</p>",
   "subs": []
  },
  {
@@ -73,13 +73,13 @@ const README_SECTIONS = [
  {
   "title": "00_my_appを、公開できる形にする",
   "label": "10. ",
-  "html": "<a class=\"anchor\" id=\"10-00_my_appを公開できる形にする\"></a><p><a href=\"../../../02_backend/00_my_app/src/index.html\">00_my_app</a>を、公開できる形に直します。</p>\n<ul>\n<li><code>app.py</code>を、<code>create_app()</code>を作る形にして、設定を環境変数から読む\n</li>\n<li><code>wsgi.py</code>・<code>requirements.txt</code>・<code>Procfile</code>・<code>.env.example</code>・<code>.gitignore</code>を用意する\n</li>\n<li>管理者のパスワードを、環境変数で渡せるようにする（<a href=\"../../../02_backend/100_my_site/app/seed.py\">100_my_site/app/seed.py</a>）\n</li>\n<li>公開する前に、確認の表を、1つずつ試す\n</li></ul>",
+  "html": "<a class=\"anchor\" id=\"10-00_my_appを公開できる形にする\"></a><p><a href=\"../../../02_backend/00_my_app/src/index.html\">00_my_app</a>を、公開できる形に直します。</p>\n<ul>\n<li><code>app.py</code>を、<code>create_app()</code>を作る形にして、設定を環境変数から読む\n</li>\n<li><code>wsgi.py</code>・<code>requirements.txt</code>・<code>Procfile</code>・<code>.env.example</code>・<code>.gitignore</code>を用意する\n</li>\n<li>管理者のパスワードを、環境変数で渡せるようにする（<a href=\"../../../02_backend/08_sample_site/app/seed.py\">08_sample_site/app/seed.py</a>）\n</li>\n<li>公開する前に、確認の表を、1つずつ試す\n</li></ul>",
   "subs": []
  },
  {
   "title": "次のステップ",
   "label": "11. ",
-  "html": "<a class=\"anchor\" id=\"11-次のステップ\"></a><p>ここまでで、<b>HTML・CSS・JavaScriptのページを、Flaskのサーバーで動かし、データベースに保存して、管理者だけが更新でき、APIでデータを渡す、サイト</b>が作れました。完成例は、<a href=\"../../../02_backend/100_my_site/src/index.html\">100_my_site</a>です。</p>\n<p>さらに学ぶなら、次のような内容があります。</p>\n<ul>\n<li><b>アプリの構造化</b>：ルートが増えたときの、Blueprintでの分け方\n</li>\n<li><b>テスト</b>：<code>pytest</code>と、Flaskの<code>test_client</code>で、動作を確認するコードを書く\n</li>\n<li><b>型ヒント</b>：関数の引数や戻り値に、型を書いて、読みやすく・間違えにくくする\n</li>\n<li><b>JOINなどの、SQLの応用</b>：複数のテーブルを、使いこなす\n</li></ul>",
+  "html": "<a class=\"anchor\" id=\"11-次のステップ\"></a><p>ここまでで、<b>HTML・CSS・JavaScriptのページを、Flaskのサーバーで動かし、データベースに保存して、管理者だけが更新でき、APIでデータを渡す、サイト</b>が作れました。完成例は、<a href=\"../../../02_backend/08_sample_site/src/index.html\">08_sample_site</a>です。</p>\n<p>さらに学ぶなら、次のような内容があります。</p>\n<ul>\n<li><b>アプリの構造化</b>：ルートが増えたときの、Blueprintでの分け方\n</li>\n<li><b>テスト</b>：<code>pytest</code>と、Flaskの<code>test_client</code>で、動作を確認するコードを書く\n</li>\n<li><b>型ヒント</b>：関数の引数や戻り値に、型を書いて、読みやすく・間違えにくくする\n</li>\n<li><b>JOINなどの、SQLの応用</b>：複数のテーブルを、使いこなす\n</li></ul>",
   "subs": []
  }
 ];

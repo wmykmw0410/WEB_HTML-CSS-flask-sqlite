@@ -1,4 +1,4 @@
-"""【注意】01_frontend と 02_backend の各章の README.md は、削除済み。各章の src/readme_sections.js が原本なので、直接編集する（ルートの README.md と、00_docs/ の md も削除済み。ルートのページは readme/readme_sections.js、00_docs のページは各 src/*sections.js が原本）。このスクリプトは、README.md がある章にだけ使える（残してあるだけ）。
+"""【注意】01_frontend と 02_backend の各章の README.md は、削除済み。各章の src/readme_sections.js が原本なので、直接編集する（ルートの README.md と、00_docs/ の md も削除済み。ルートのページは roadmap/roadmap_sections.js、00_docs のページは各 src/*sections.js が原本）。このスクリプトは、README.md がある章にだけ使える（残してあるだけ）。
 削除した 02_backend の README.md（各章と、02_backend/ 自身）は、bk/02_backend_readmes/ に退避してある（ローカルだけ。Git の対象外）。
 注意：README の、字下げした（リストの中の）コードブロックは、変換できない。
 フロントエンド編の章の README.md を、ブラウザで読むページ（src/index.html）にする。

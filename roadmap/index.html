@@ -1,31 +1,16 @@
-"""ルートのページ（readme/index.html）を作る。進捗のチェック・次回メモも付く。
-【注意】ルートの README.md は削除済み（退避：bk/02_backend_readmes/README_root.md）。readme/readme_sections.js が文章の原本なので、直接編集する。
-        ルートに README.md を置いたときだけ、そこから readme_sections.js を作り直す（置いてなければ、いまの readme_sections.js を使う）。
-作るもの: readme/progress.js（各章のフォルダから）・readme/index.html（・README.md があるときは、readme/readme_sections.js も）
-使い方: python3 _shared/build_readme_page.py
-章・サンプル・問題のフォルダを増やしたときに、実行する（進捗のチェック項目が、作り直される）。"""
-import html, json, re, sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_chapter_page import Converter, ROOT   # noqa: E402
-import progress_data   # noqa: E402
-
-OUT = ROOT / "readme"
-
-PAGE = """<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__TITLE__</title>
-<link rel="stylesheet" href="../_shared/chapter.css?v=__V__">
+<title>Webアプリ開発カリキュラム（フロントエンド ＋ バックエンド）</title>
+<link rel="stylesheet" href="../_shared/chapter.css?v=1795934215">
 </head>
 <body>
 <main id="app"></main>
-<script src="../_shared/chapter.js?v=__V__"></script>
-<script src="../_shared/highlight.js?v=__V__"></script>
-<script src="readme_sections.js"></script>
+<script src="../_shared/chapter.js?v=1795934215"></script>
+<script src="../_shared/highlight.js?v=1795934215"></script>
+<script src="roadmap_sections.js"></script>
 <script src="progress.js"></script>
 <script>
 renderChapter({ title: README_TITLE, docTitle: README_TITLE, leadHtml: README_LEAD, sections: README_SECTIONS.map((s) => ({ type: "text", title: s.title, html: s.html })) });
@@ -100,36 +85,3 @@ buildTree();
 </script>
 </body>
 </html>
-"""
-
-
-def main():
-    readme = ROOT / "README.md"
-    OUT.mkdir(exist_ok=True)
-    if readme.exists():
-        md = readme.read_text(encoding="utf-8")
-        # 最初の「## 」より前の文章が、導入文。「次回:／メモ:」のコードブロックは、ページの記入欄に置き換わるので除く
-        head, _, _ = md.partition("\n## ")
-        head = re.sub(r"```[^\n]*\n次回:.*?```\n?", "", head, flags=re.S)
-        kept = [ln for ln in head.splitlines() if not ln.startswith("# ") and "readme/index.html" not in ln]   # 「ブラウザで見る」の案内は、このページ自身なので除く
-        _, _, _, lead_secs = Converter(ROOT, OUT).convert("# T\n\n## 先頭\n" + "\n".join(kept) + "\n")
-        lead_html = re.sub(r'^<a class="anchor"[^>]*></a>', "", lead_secs[0]["html"]) if lead_secs else ""
-        title, _, _, sections = Converter(ROOT, OUT).convert(md)
-        (OUT / "readme_sections.js").write_text(
-            "/* ルートの README.md から自動生成（_shared/build_readme_page.py）。直接は編集しない */\n"
-            f"const README_TITLE = {json.dumps(title, ensure_ascii=False)};\n"
-            f"const README_LEAD = {json.dumps(lead_html, ensure_ascii=False)};\n"
-            f"const README_SECTIONS = {json.dumps(sections, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
-        n = len(sections)
-    else:
-        text = (OUT / "readme_sections.js").read_text(encoding="utf-8")   # README.md が無い：いまの readme_sections.js が原本
-        title = json.loads(re.search(r"const README_TITLE = (\".*?\");", text).group(1))
-        n = text.count('"title":')
-    v = int(max((Path(__file__).parent / f).stat().st_mtime for f in ("chapter.css", "chapter.js", "highlight.js")))
-    (OUT / "index.html").write_text(PAGE.replace("__TITLE__", html.escape(title)).replace("__V__", str(v)), encoding="utf-8")
-    progress_data.main()
-    print(f"readme/: {n} sections →", (OUT / "index.html").relative_to(ROOT))
-
-
-if __name__ == "__main__":
-    main()

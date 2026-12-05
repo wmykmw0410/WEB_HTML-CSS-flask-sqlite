@@ -1,6 +1,6 @@
-"""各章のフォルダから、サンプル（example）・確認問題（question）・演習（challenge）の一覧を調べて、readme/progress.js を作る。
-readme/index.html の「進捗」のツリー（チェックボックス）に使う。
-使い方: python3 _shared/progress_data.py   （readme/ 全体を作り直すときは、python3 _shared/build_readme_page.py）"""
+"""各章のフォルダから、サンプル（example）・確認問題（question）・演習（challenge）の一覧を調べて、roadmap/progress.js を作る。
+roadmap/index.html の「進捗」のツリー（チェックボックス）に使う。
+使い方: python3 _shared/progress_data.py   （roadmap/ 全体を作り直すときは、python3 _shared/build_roadmap_page.py）"""
 import json, re
 from pathlib import Path
 
@@ -14,12 +14,12 @@ def chapter_dirs(parent, pattern):
     return sorted(p for p in (ROOT / parent).glob(pattern) if p.is_dir() and not p.name.startswith("00_"))
 
 
-# 並びは、readme/ のページの「進捗」と同じ（完成例を先に、自分用のフォルダは最後に）
+# 並びは、roadmap/ のページの「進捗」と同じ（完成例を先に、自分用のフォルダは最後に）
 SECTIONS = [
     ("準備・資料", [ROOT / "00_docs/web_basic"]),
     ("フロントエンド編", chapter_dirs("01_frontend", "[01][0-9]_*") + [ROOT / "01_frontend/00_my_homepage"]),
     # api・deploy は、00_docs/ に移動した（バックエンド編の続きとして、ここに並べる）
-    ("バックエンド編", [ROOT / "02_backend/100_my_site"] + chapter_dirs("02_backend", "0[1-9]_*") + [ROOT / "00_docs/api", ROOT / "00_docs/deploy", ROOT / "02_backend/00_my_app"]),
+    ("バックエンド編", [ROOT / "02_backend/08_sample_site"] + chapter_dirs("02_backend", "0[1-7]_*") + [ROOT / "00_docs/api", ROOT / "00_docs/deploy", ROOT / "02_backend/00_my_app"]),
 ]
 
 
@@ -33,7 +33,7 @@ def title_of(d):
     if not t and (d / "src/readme_sections.js").exists():
         m = re.search(r"const README_TITLE = (\".*?\");", (d / "src/readme_sections.js").read_text(encoding="utf-8"))
         t = json.loads(m.group(1)) if m else ""
-    t = re.sub(r"^[\w]+：", "", t)          # 「100_my_site：…」の、名前の部分
+    t = re.sub(r"^[\w]+：", "", t)          # 「08_sample_site：…」の、名前の部分
     return re.sub(r"^\d+\s+", "", t).strip() or d.name   # 「13 オリジナルHP…」の、番号の部分
 
 
@@ -87,9 +87,9 @@ def main():
         chapters = [{"id": d.name, "dir": str(d.relative_to(ROOT)), "title": title_of(d), "page": (d / "src/index.html").exists(), "groups": groups_of(d)} for d in dirs if d.is_dir()]
         data.append({"name": name, "chapters": chapters})
     (ROOT / "readme").mkdir(exist_ok=True)
-    (ROOT / "readme/progress.js").write_text("/* 各章のフォルダから自動生成（_shared/progress_data.py）。直接は編集しない */\nconst PROGRESS = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    (ROOT / "roadmap/progress.js").write_text("/* 各章のフォルダから自動生成（_shared/progress_data.py）。直接は編集しない */\nconst PROGRESS = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     n = sum(len(g["items"]) for s in data for c in s["chapters"] for g in c["groups"])
-    print("readme/progress.js:", sum(len(s["chapters"]) for s in data), "章,", n, "項目")
+    print("roadmap/progress.js:", sum(len(s["chapters"]) for s in data), "章,", n, "項目")
 
 
 if __name__ == "__main__":

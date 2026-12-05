@@ -12,7 +12,7 @@ const README_SECTIONS = [
  {
   "title": "使い方",
   "label": "",
-  "html": "<a class=\"anchor\" id=\"使い方\"></a><ul>\n<li>コード中に知らない書き方が出てきたら、目次から探して該当セクションを読む。\n</li>\n<li>発展編の内容（<code>with</code> など）は、実際にこのリポジトリのコード（例: <code>02_backend/100_my_site/app/seed.py</code> の <code>with open(...)</code>）ですでに使われている。「動いているコードで見た書き方を、ここで概念として理解し直す」という読み方もできる。\n</li></ul>",
+  "html": "<a class=\"anchor\" id=\"使い方\"></a><ul>\n<li>コード中に知らない書き方が出てきたら、目次から探して該当セクションを読む。\n</li>\n<li>発展編の内容（<code>with</code> など）は、実際にこのリポジトリのコード（例: <code>02_backend/08_sample_site/app/seed.py</code> の <code>with open(...)</code>）ですでに使われている。「動いているコードで見た書き方を、ここで概念として理解し直す」という読み方もできる。\n</li></ul>",
   "subs": []
  }
 ];

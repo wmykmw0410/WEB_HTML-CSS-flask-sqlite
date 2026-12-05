@@ -750,8 +750,8 @@ const PROGRESS = [
   "name": "バックエンド編",
   "chapters": [
    {
-    "id": "100_my_site",
-    "dir": "02_backend/100_my_site",
+    "id": "08_sample_site",
+    "dir": "02_backend/08_sample_site",
     "title": "自分で更新できるポートフォリオサイト（完成例）",
     "page": true,
     "groups": [

@@ -1,6 +1,6 @@
 /* このページの文章データ。以前は md から自動生成していたが、md は削除したので、このファイルを直接編集する（_shared/build_docs_pages.py の注意を参照） */
 const README_TITLE = "Webページが表示されるしくみ";
-const README_NAV = "補足資料（<a href=\"../../../readme/index.html\">00_docs</a>）";
+const README_NAV = "補足資料（<a href=\"../../../roadmap/index.html\">00_docs</a>）";
 const README_LEAD = "<p>「URLを入力してから、ページが画面に表示されるまで」に何が起きているのかをまとめた資料です。ここで扱う言葉（リクエスト・レスポンス・URL・ステータスコードなど）は、フロントエンド編・バックエンド編のあちこちで出てきます。章のように順番に読む必要はありません。わからない言葉が出てきたときに、該当する節を読んでください。</p>\n<p>バックエンド編を始めるのに必要な最低限の内容は、<a href=\"../../../02_backend/01_server/src/index.html\">02_backend/01_server</a>の冒頭にも、短くまとめています。</p>\n<p>コードは書きません。最後の節で、ブラウザの開発者ツールを使って、実際の通信を目で見て確かめます。</p>\n<p>サーバーの内部の仕組み（Webサーバー・APサーバー・データベース、Cookieとセッションなど）はバックエンド編で扱います。</p>";
 const README_SECTIONS = [
  {

@@ -1,16 +1,29 @@
-<!DOCTYPE html>
+"""ロードマップのページ（roadmap/index.html）を作る。進捗のチェック・次回メモも付く。
+文章の原本は roadmap/roadmap_sections.js なので、直接編集する。
+作るもの: roadmap/progress.js（各章のフォルダから）・roadmap/index.html
+使い方: python3 _shared/build_roadmap_page.py"""
+import html, json, re, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_chapter_page import ROOT   # noqa: E402
+import progress_data   # noqa: E402
+
+OUT = ROOT / "roadmap"
+
+PAGE = """<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Webアプリ開発カリキュラム（フロントエンド ＋ バックエンド）</title>
-<link rel="stylesheet" href="../_shared/chapter.css?v=1795934215">
+<title>__TITLE__</title>
+<link rel="stylesheet" href="../_shared/chapter.css?v=__V__">
 </head>
 <body>
 <main id="app"></main>
-<script src="../_shared/chapter.js?v=1795934215"></script>
-<script src="../_shared/highlight.js?v=1795934215"></script>
-<script src="readme_sections.js"></script>
+<script src="../_shared/chapter.js?v=__V__"></script>
+<script src="../_shared/highlight.js?v=__V__"></script>
+<script src="roadmap_sections.js"></script>
 <script src="progress.js"></script>
 <script>
 renderChapter({ title: README_TITLE, docTitle: README_TITLE, leadHtml: README_LEAD, sections: README_SECTIONS.map((s) => ({ type: "text", title: s.title, html: s.html })) });
@@ -85,3 +98,19 @@ buildTree();
 </script>
 </body>
 </html>
+"""
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    text = (OUT / "roadmap_sections.js").read_text(encoding="utf-8")   # 文章の原本（直接編集する）
+    title = json.loads(re.search(r"const README_TITLE = (\".*?\");", text).group(1))
+    n = text.count('"title":')
+    v = int(max((Path(__file__).parent / f).stat().st_mtime for f in ("chapter.css", "chapter.js", "highlight.js")))
+    (OUT / "index.html").write_text(PAGE.replace("__TITLE__", html.escape(title)).replace("__V__", str(v)), encoding="utf-8")
+    progress_data.main()
+    print(f"roadmap/: {n} sections →", (OUT / "index.html").relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

@@ -23,7 +23,7 @@ const README_SECTIONS = [
  {
   "title": "フィルター",
   "label": "3. ",
-  "html": "<a class=\"anchor\" id=\"3-フィルター\"></a><p><code>{{ 値|フィルター }}</code>の形で、表示する前に値を加工できます。</p>\n<table><tr><th>フィルター</th><th>例</th><th>結果</th></tr><tr><td><code>length</code></td><td>`{{ works</td><td>length }}`</td><td>要素の数</td></tr><tr><td><code>join</code></td><td>`{{ tags</td><td>join(' / ') }}`</td><td><code>HTML/CSS / JavaScript</code></td></tr><tr><td><code>upper</code>・<code>lower</code></td><td>`{{ 'abc'</td><td>upper }}`</td><td><code>ABC</code></td></tr><tr><td><code>default</code></td><td>`{{ nickname</td><td>default('名無し') }}`</td><td>値が渡されていないときの、代わりの値。<code>None</code>や空文字のときも代わりにするには、<code>default('名無し', true)</code>と、2つ目の引数に<code>true</code>を付ける</td></tr><tr><td><code>truncate</code></td><td>`{{ text</td><td>truncate(20) }}`</td><td>20文字で切って<code>...</code>を付ける</td></tr></table>\n<p>自分でフィルターを作ることもできます（<a href=\"../../100_my_site/app/app.py\">100_my_site/app/app.py</a>の<code>jpdate</code>）。</p>\n<a class=\"anchor\" id=\"確認問題3節\"></a><h3>確認問題（3節）</h3>\n<ul>\n<li><a href=\"../question/04_filter/templates/profile.html\">04_filter</a>：<code>upper</code>・<code>length</code>・<code>join</code>・<code>default</code>のフィルターを使う（解答：<a href=\"../question/answer/04_filter/templates/profile.html\">answer</a>）\n</li></ul>",
+  "html": "<a class=\"anchor\" id=\"3-フィルター\"></a><p><code>{{ 値|フィルター }}</code>の形で、表示する前に値を加工できます。</p>\n<table><tr><th>フィルター</th><th>例</th><th>結果</th></tr><tr><td><code>length</code></td><td>`{{ works</td><td>length }}`</td><td>要素の数</td></tr><tr><td><code>join</code></td><td>`{{ tags</td><td>join(' / ') }}`</td><td><code>HTML/CSS / JavaScript</code></td></tr><tr><td><code>upper</code>・<code>lower</code></td><td>`{{ 'abc'</td><td>upper }}`</td><td><code>ABC</code></td></tr><tr><td><code>default</code></td><td>`{{ nickname</td><td>default('名無し') }}`</td><td>値が渡されていないときの、代わりの値。<code>None</code>や空文字のときも代わりにするには、<code>default('名無し', true)</code>と、2つ目の引数に<code>true</code>を付ける</td></tr><tr><td><code>truncate</code></td><td>`{{ text</td><td>truncate(20) }}`</td><td>20文字で切って<code>...</code>を付ける</td></tr></table>\n<p>自分でフィルターを作ることもできます（<a href=\"../../08_sample_site/app/app.py\">08_sample_site/app/app.py</a>の<code>jpdate</code>）。</p>\n<a class=\"anchor\" id=\"確認問題3節\"></a><h3>確認問題（3節）</h3>\n<ul>\n<li><a href=\"../question/04_filter/templates/profile.html\">04_filter</a>：<code>upper</code>・<code>length</code>・<code>join</code>・<code>default</code>のフィルターを使う（解答：<a href=\"../question/answer/04_filter/templates/profile.html\">answer</a>）\n</li></ul>",
   "subs": [
    "確認問題（3節）"
   ]
@@ -57,7 +57,7 @@ const README_SECTIONS = [
  {
   "title": "00_my_appに組み込む",
   "label": "8. ",
-  "html": "<a class=\"anchor\" id=\"8-00_my_appに組み込む\"></a><p>13_homepageの4ページ（ホーム・プロフィール・制作実績・お問い合わせ）を、テンプレートにします。</p>\n<ul>\n<li><code>00_my_app/app/templates/base.html</code>に、ヘッダーとフッターをまとめる\n</li>\n<li>4ページを、<code>base.html</code>を継承したテンプレートにして、ルートを書く\n</li>\n<li>完成した形は、<a href=\"../../100_my_site/app/templates/\">100_my_site/app/templates</a>です\n</li></ul>",
+  "html": "<a class=\"anchor\" id=\"8-00_my_appに組み込む\"></a><p>13_homepageの4ページ（ホーム・プロフィール・制作実績・お問い合わせ）を、テンプレートにします。</p>\n<ul>\n<li><code>00_my_app/app/templates/base.html</code>に、ヘッダーとフッターをまとめる\n</li>\n<li>4ページを、<code>base.html</code>を継承したテンプレートにして、ルートを書く\n</li>\n<li>完成した形は、<a href=\"../../08_sample_site/app/templates/\">08_sample_site/app/templates</a>です\n</li></ul>",
   "subs": []
  }
 ];

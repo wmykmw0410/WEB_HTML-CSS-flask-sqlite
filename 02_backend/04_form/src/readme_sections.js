@@ -46,7 +46,7 @@ const README_SECTIONS = [
  {
   "title": "00_my_appに組み込む",
   "label": "6. ",
-  "html": "<a class=\"anchor\" id=\"6-00_my_appに組み込む\"></a><p>お問い合わせフォームを、<a href=\"../../00_my_app/src/index.html\">00_my_app</a>に組み込みます。</p>\n<ul>\n<li><code>ContactForm</code>を作り、<code>/contact</code>のルートと、<code>contact.html</code>のテンプレートを書く\n</li>\n<li>送信後は、<code>flash</code>のお礼を出して、リダイレクトする（保存は、<a href=\"../../06_flask_sqlalchemy/src/index.html\">06_flask_sqlalchemy</a>で行います）\n</li>\n<li>13_homepageの<code>contact.js</code>は、入力に問題があるときだけ送信を止めるように、直します（<a href=\"../../100_my_site/app/static/js/contact.js\">100_my_site/app/static/js/contact.js</a>）\n</li></ul>",
+  "html": "<a class=\"anchor\" id=\"6-00_my_appに組み込む\"></a><p>お問い合わせフォームを、<a href=\"../../00_my_app/src/index.html\">00_my_app</a>に組み込みます。</p>\n<ul>\n<li><code>ContactForm</code>を作り、<code>/contact</code>のルートと、<code>contact.html</code>のテンプレートを書く\n</li>\n<li>送信後は、<code>flash</code>のお礼を出して、リダイレクトする（保存は、<a href=\"../../06_flask_sqlalchemy/src/index.html\">06_flask_sqlalchemy</a>で行います）\n</li>\n<li>13_homepageの<code>contact.js</code>は、入力に問題があるときだけ送信を止めるように、直します（<a href=\"../../08_sample_site/app/static/js/contact.js\">08_sample_site/app/static/js/contact.js</a>）\n</li></ul>",
   "subs": []
  }
 ];

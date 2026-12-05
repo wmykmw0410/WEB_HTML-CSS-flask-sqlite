@@ -1,4 +1,4 @@
-# バックエンド編（02_backend/01〜09・100_my_site）で使うライブラリ
+# バックエンド編（02_backend/01〜08・00_docs/api・00_docs/deploy）で使うライブラリ
 # 使い方：仮想環境を有効にしてから、リポジトリのルートで
 #   pip install -r 00_docs/setup/requirements.txt
 # バージョンは、このカリキュラムで動作確認したもの

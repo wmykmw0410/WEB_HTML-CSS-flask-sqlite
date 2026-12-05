@@ -1,4 +1,4 @@
--- ポートフォリオサイトのデータベース（100_my_site と同じ項目）
+-- ポートフォリオサイトのデータベース（08_sample_site と同じ項目）
 -- 実行：sqlite3 site.db < create_site.sql
 
 DROP TABLE IF EXISTS contacts;
