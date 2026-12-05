@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>お知らせのフォーム</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>お知らせ</h1>
+        <form class="contact-form" method="post" novalidate>
+            {{ form.csrf_token }}
+            <div class="field">
+                {{ form.date.label }}
+                {{ form.date }}
+                {% for error in form.date.errors %}<p class="error">{{ error }}</p>{% endfor %}
+            </div>
+            <div class="field">
+                {{ form.text.label }}
+                {{ form.text }}
+                {% for error in form.text.errors %}<p class="error">{{ error }}</p>{% endfor %}
+            </div>
+            <button type="submit" class="button">保存する</button>
+            <a href="{{ url_for('news_list') }}">戻る</a>
+        </form>
+    </main>
+</body>
+</html>

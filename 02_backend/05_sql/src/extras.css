@@ -1,0 +1,16 @@
+/* 05_sql 専用の図（表の部分の名前・外部キー）のスタイル。共通の部品は、_shared/widgets.css */
+/* 05_sql：用語の図（extras.js）のスタイル */
+/* 表の部分の名前 */
+.anat { transition:box-shadow .3s; }
+.anat th, .anat td { transition:background .3s, box-shadow .3s; }
+.anat tr.types td { font-size:12px; color:#7048e8; background:#f3f0ff; display:none; font-family:monospace; }
+.anat caption { padding-bottom:2px; }
+.anat-wrap[data-mode="table"] .anat { box-shadow:0 0 0 4px #fcc419; }
+.anat-wrap[data-mode="row"] tr[data-r="2"] td { background:#ffe066; }
+.anat-wrap[data-mode="col"] [data-c="title"] { background:#ffe066; }
+.anat-wrap[data-mode="cell"] tr[data-r="2"] [data-c="title"] { background:#ff922b; color:#fff; font-weight:bold; }
+.anat-wrap[data-mode="pk"] [data-c="id"] { background:#ffe066; font-weight:bold; }
+.anat-wrap[data-mode="pk"] th[data-c="id"]::before { content:"🔑 "; }
+.anat-wrap[data-mode="schema"] tr.types td { display:table-cell; }
+.anat-wrap[data-mode="schema"] th { background:#d0bfff; }
+/* 外部キー */

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}制作実績 | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container">
+        <h1>制作実績</h1>
+        <p>これまでに作った作品です。カードを押すと、詳しい説明が表示されます。</p>
+
+        <section>
+            <div class="filters" id="filters">
+                <button type="button" data-tag="all" class="active">すべて</button>
+                <button type="button" data-tag="HTML/CSS">HTML/CSS</button>
+                <button type="button" data-tag="JavaScript">JavaScript</button>
+                <button type="button" data-tag="Python">Python</button>
+            </div>
+            <!-- カードは data/works.json を読み込んで JavaScript で作る -->
+            <p class="status" id="works-status">読み込み中…</p>
+            <ul class="works-grid" id="works-list"></ul>
+        </section>
+    </main>
+
+    <!-- 作品の詳細（モーダルウィンドウ） -->
+    <dialog class="work-dialog" id="work-dialog">
+        <div class="dialog-body">
+            <p class="work-date" id="dialog-date"></p>
+            <h2 id="dialog-title"></h2>
+            <ul class="tag-list" id="dialog-tags"></ul>
+            <p id="dialog-detail"></p>
+            <h3>工夫した点</h3>
+            <ul id="dialog-points"></ul>
+            <div class="dialog-actions">
+                <button type="button" class="button" id="dialog-close">閉じる</button>
+            </div>
+        </div>
+    </dialog>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/works.js') }}"></script>
+{% endblock %}

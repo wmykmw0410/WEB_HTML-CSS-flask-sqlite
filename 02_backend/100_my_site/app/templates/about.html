@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}プロフィール | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container">
+        <h1>プロフィール</h1>
+
+        <!-- タブ切り替え：選ばれていないパネルは hidden で隠す -->
+        <div class="tabs" id="profile-tabs">
+            <div class="tab-list" role="tablist">
+                <button type="button" role="tab" id="tab-basic" data-panel="panel-basic" class="active">基本情報</button>
+                <button type="button" role="tab" id="tab-skills" data-panel="panel-skills" tabindex="-1">スキル</button>
+                <button type="button" role="tab" id="tab-history" data-panel="panel-history" tabindex="-1">経歴</button>
+            </div>
+
+            <section class="tab-panel" role="tabpanel" id="panel-basic">
+                <h2>基本情報</h2>
+                <dl class="profile">
+                    <dt>名前</dt>
+                    <dd>山田 太郎（やまだ たろう）</dd>
+                    <dt>住まい</dt>
+                    <dd>東京都</dd>
+                    <dt>趣味</dt>
+                    <dd>読書・散歩・カフェめぐり</dd>
+                </dl>
+            </section>
+
+            <section class="tab-panel" role="tabpanel" id="panel-skills" hidden>
+                <h2>スキル</h2>
+                <p class="hint">技術名にマウスを乗せる（またはTabキーで選ぶ）と、説明が表示されます。</p>
+                <table class="skills">
+                    <caption>使える技術と学習期間</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">技術</th>
+                            <th scope="col">レベル</th>
+                            <th scope="col">学習期間</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row"><button type="button" class="term" data-tip="ページの構造と見た目を作る言語">HTML / CSS</button></th>
+                            <td>ひとりでページを作れる</td>
+                            <td>6か月</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><button type="button" class="term" data-tip="ブラウザの中でページに動きを付ける言語">JavaScript</button></th>
+                            <td>DOM操作・イベント処理・fetch() ができる</td>
+                            <td>4か月</td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><button type="button" class="term" data-tip="サーバー側のプログラムに使う言語。Flaskで使う">Python</button></th>
+                            <td>基本文法・Flaskの基礎</td>
+                            <td>2か月</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="tab-panel" role="tabpanel" id="panel-history" hidden>
+                <h2>経歴</h2>
+                <ol class="timeline">
+                    <li><time datetime="2026-03">2026年3月</time> プログラミングの学習を始める</li>
+                    <li><time datetime="2026-06">2026年6月</time> 初めての作品（タイピング練習ゲーム）を完成</li>
+                    <li><time datetime="2026-08">2026年8月</time> このポートフォリオサイトを公開</li>
+                    <li><time datetime="2026-10">2026年10月</time> サイトにタブ・モーダル・スライドショーを追加</li>
+                </ol>
+            </section>
+        </div>
+    </main>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/about.js') }}"></script>
+{% endblock %}

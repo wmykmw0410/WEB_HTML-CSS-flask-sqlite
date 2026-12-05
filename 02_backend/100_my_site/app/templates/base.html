@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}Taro Yamada{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ self.title() }}">
+    <meta property="og:image" content="{{ url_for('static', filename='img/avatar.png', _external=True) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- ヘッダー（全ページ共通）：上に固定し、スクロールすると影が付く。下端に読んだ量のバー -->
+    <header class="site-header" id="site-header">
+        <div class="container header-inner">
+            <a href="{{ url_for('main.index') }}" class="site-name">Taro Yamada</a>
+            <!-- 表示設定のポップアップを開くボタン（popover） -->
+            <button type="button" class="icon-button settings-button" popovertarget="settings" data-tip="表示設定">⚙</button>
+            <!-- 狭い画面でメニューを開閉するボタン -->
+            <button type="button" class="nav-toggle" id="nav-toggle">☰</button>
+            <nav>
+                <ul class="nav-links" id="nav-links">
+                    {% macro nav_link(endpoint, label) -%}
+                    <li><a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} class="current"{% endif %}>{{ label }}</a></li>
+                    {%- endmacro %}
+                    {{ nav_link('main.index', 'ホーム') }}
+                    {{ nav_link('main.about', 'プロフィール') }}
+                    {{ nav_link('main.works', '制作実績') }}
+                    {{ nav_link('main.contact', 'お問い合わせ') }}
+                    {% if current_user.is_authenticated %}
+                    {{ nav_link('admin.index', '管理') }}
+                    <li><a href="{{ url_for('auth.logout') }}">ログアウト</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+        <div class="progress" id="progress"></div>
+    </header>
+
+    <!-- 表示設定（ポップアップ）：選んだテーマは localStorage に保存する -->
+    <div id="settings" class="settings-popup" popover>
+        <p class="settings-title">表示設定</p>
+        <label><input type="radio" name="theme" value="auto"> OSの設定に合わせる</label>
+        <label><input type="radio" name="theme" value="light"> ライト</label>
+        <label><input type="radio" name="theme" value="dark"> ダーク</label>
+    </div>
+
+
+    {# flash() のメッセージ（保存した・ログインした、などの知らせ） #}
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="container">
+        <ul class="flash" role="status">
+            {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+    <!-- トップへ戻るボタン：300px スクロールしたら表示する -->
+    <button type="button" class="to-top" id="to-top" hidden>↑</button>
+
+    <footer class="site-footer">
+        <div class="container">
+            <small>&copy; 2026 Taro Yamada</small>
+        </div>
+    </footer>
+
+    <!-- common.js：全ページ共通の動き ／ ページごとのファイル：そのページだけの動き -->
+    <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>for と if</title></head>
+<body>
+    {% if user %}
+    <p>こんにちは、{{ user }} さん</p>
+    {% else %}
+    <p>ログインしていません。</p>
+    {% endif %}
+
+    <h1>制作実績（{{ works|length }}件）</h1>
+    <ul>
+        {% for work in works %}
+        <li>{{ loop.index }}. {{ work.title }}（{{ work.date }}）</li>
+        {% else %}
+        <li>作品はまだありません。</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

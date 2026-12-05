@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+{# 手書きのチェック版。errors（項目名 → メッセージ）と values（入力した内容）を受け取る #}
+<form class="contact-form" method="post" novalidate>
+    <div class="field">
+        <label for="name">お名前（必須）</label>
+        <input id="name" type="text" name="name" value="{{ values.get('name', '') }}">
+        <p class="error">{{ errors.get('name', '') }}</p>
+    </div>
+    <div class="field">
+        <label for="email">メールアドレス（必須）</label>
+        <input id="email" type="text" name="email" value="{{ values.get('email', '') }}">
+        <p class="error">{{ errors.get('email', '') }}</p>
+    </div>
+    <div class="field">
+        <label for="message">メッセージ（必須・10文字以上）</label>
+        <textarea id="message" name="message" rows="6">{{ values.get('message', '') }}</textarea>
+        <p class="error">{{ errors.get('message', '') }}</p>
+    </div>
+    <button type="submit" class="button">送信する</button>
+</form>
+{% endblock %}

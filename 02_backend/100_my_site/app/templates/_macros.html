@@ -1,0 +1,8 @@
+{# フォームの1項目（ラベル・入力欄・エラー）を出す。ほかのテンプレートから import して使う #}
+{% macro field(f) %}
+<div class="field">
+    {{ f.label }}
+    {{ f(**kwargs) }}
+    {% for error in f.errors %}<p class="error">{{ error }}</p>{% endfor %}
+</div>
+{% endmacro %}

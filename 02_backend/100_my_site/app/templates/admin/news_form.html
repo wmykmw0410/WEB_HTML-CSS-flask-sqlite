@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+
+{% block title %}{{ title }} | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container narrow">
+    <h1>{{ title }}</h1>
+    <form method="post" class="contact-form">
+        {{ form.csrf_token }}
+        {{ field(form.date, type="date") }}
+        {{ field(form.text, maxlength=200) }}
+        <button type="submit" class="button">保存する</button>
+        <a href="{{ url_for('admin.news') }}">キャンセル</a>
+    </form>
+</main>
+{% endblock %}

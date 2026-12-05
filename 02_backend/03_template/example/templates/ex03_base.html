@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}山田 太郎{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('index') }}"{% if request.endpoint == 'index' %} style="font-weight:bold"{% endif %}>ホーム</a> |
+        <a href="{{ url_for('works') }}"{% if request.endpoint == 'works' %} style="font-weight:bold"{% endif %}>制作実績</a>
+    </header>
+    <hr>
+
+    {% block content %}{% endblock %}
+
+    <hr>
+    <footer><small>&copy; 2026 Taro Yamada</small></footer>
+</body>
+</html>

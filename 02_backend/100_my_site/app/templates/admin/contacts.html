@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}お問い合わせ | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container">
+    <h1>お問い合わせ</h1>
+    <p class="toolbar"><a href="{{ url_for('admin.index') }}">管理画面へ戻る</a></p>
+    {% set kinds = {'work': 'お仕事のご相談', 'feedback': '作品へのご感想', 'other': 'その他'} %}
+    <ul class="contact-list">
+        {% for item in items %}
+        <li class="contact-item{% if not item.is_read %} unread{% endif %}">
+            <p class="contact-head">
+                {% if not item.is_read %}<span class="badge">未読</span>{% endif %}
+                <strong>{{ item.name }}</strong>（{{ item.email }}）
+                <span class="muted">{{ kinds.get(item.category, item.category) }} ／ {{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+            </p>
+            <p class="contact-message">{{ item.message }}</p>
+            <div class="actions">
+                <form method="post" action="{{ url_for('admin.contact_read', contact_id=item.id) }}">
+                    {{ action_form.csrf_token }}
+                    <button type="submit" class="button-secondary">{{ '未読に戻す' if item.is_read else '既読にする' }}</button>
+                </form>
+                <form method="post" action="{{ url_for('admin.contact_delete', contact_id=item.id) }}" onsubmit="return confirm('削除しますか？')">
+                    {{ action_form.csrf_token }}
+                    <button type="submit" class="button-danger">削除</button>
+                </form>
+            </div>
+        </li>
+        {% else %}
+        <li>お問い合わせはまだありません。</li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

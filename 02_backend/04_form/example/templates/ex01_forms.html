@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>GET と POST</title></head>
+<body>
+    <h2>GET（検索）</h2>
+    <form action="/search" method="get">
+        <input type="text" name="q">
+        <button type="submit">検索</button>
+    </form>
+
+    <h2>POST（あいさつ）</h2>
+    <form action="/greet" method="post">
+        <input type="text" name="name">
+        <button type="submit">送信</button>
+    </form>
+</body>
+</html>

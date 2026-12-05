@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>ログイン</title></head>
+<body>
+    {% for message in get_flashed_messages() %}<p style="color:red">{{ message }}</p>{% endfor %}
+    <h1>ログイン</h1>
+    <form method="post">
+        {{ form.csrf_token }}
+        <p>{{ form.username.label }}：{{ form.username }}</p>
+        <p>{{ form.password.label }}：{{ form.password }}</p>
+        <button type="submit">ログイン</button>
+    </form>
+</body>
+</html>

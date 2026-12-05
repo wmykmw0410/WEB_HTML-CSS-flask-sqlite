@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>プロフィール</title></head>
+<body>
+    <p>{{ code|upper }}</p>
+    <p>技術は{{ tags|length }}つ</p>
+    <p>{{ tags|join(' / ') }}</p>
+    <p>{{ nickname|default('未設定', true) }}</p>
+</body>
+</html>

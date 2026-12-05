@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>ホーム</title></head>
+<body>
+    <h1>ホーム</h1>
+    {% if current_user.is_authenticated %}
+    <p>{{ current_user.username }} さんでログイン中。<a href="{{ url_for('admin') }}">管理画面へ</a></p>
+    {% else %}
+    <p>ログインしていません。<a href="{{ url_for('login') }}">ログイン</a></p>
+    {% endif %}
+</body>
+</html>

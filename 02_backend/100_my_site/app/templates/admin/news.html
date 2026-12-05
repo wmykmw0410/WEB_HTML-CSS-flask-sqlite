@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}お知らせの管理 | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container">
+    <h1>お知らせの管理</h1>
+    <p class="toolbar"><a class="button" href="{{ url_for('admin.news_new') }}">お知らせを追加</a>　<a href="{{ url_for('admin.index') }}">管理画面へ戻る</a></p>
+    <table class="admin-table">
+        <thead><tr><th>日付</th><th>内容</th><th>操作</th></tr></thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.date|jpdate }}</td>
+                <td>{{ item.text }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('admin.news_edit', news_id=item.id) }}">編集</a>
+                    <form method="post" action="{{ url_for('admin.news_delete', news_id=item.id) }}" onsubmit="return confirm('このお知らせを削除しますか？')">
+                        {{ action_form.csrf_token }}
+                        <button type="submit" class="button-danger">削除</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3">お知らせはまだありません。</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+{% endblock %}

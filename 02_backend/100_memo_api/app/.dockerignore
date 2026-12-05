@@ -1,5 +1,0 @@
-__pycache__/
-*.pyc
-instance/
-migrations/
-.pytest_cache/

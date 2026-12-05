@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ログイン</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        {% for message in get_flashed_messages() %}<p class="error">{{ message }}</p>{% endfor %}
+        <h1>管理者ログイン</h1>
+        <form class="contact-form" method="post" novalidate>
+            {{ form.csrf_token }}
+            <div class="field">{{ form.username.label }}{{ form.username }}</div>
+            <div class="field">{{ form.password.label }}{{ form.password }}</div>
+            <button type="submit" class="button">ログイン</button>
+        </form>
+    </main>
+</body>
+</html>

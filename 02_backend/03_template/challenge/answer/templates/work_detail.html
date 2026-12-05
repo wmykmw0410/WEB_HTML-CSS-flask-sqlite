@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ work.title }} | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container">
+    <h1>{{ work.title }}</h1>
+    <p class="work-date">{{ work.date }}</p>
+    <ul class="tag-list">
+        {% for tag in work.tags %}<li>{{ tag }}</li>{% endfor %}
+    </ul>
+    <p>{{ work.detail }}</p>
+    <h2>工夫した点</h2>
+    <ul>
+        {% for point in work.points %}<li>{{ point }}</li>{% endfor %}
+    </ul>
+    <p><a href="{{ url_for('works') }}">制作実績の一覧へ戻る</a></p>
+</main>
+{% endblock %}

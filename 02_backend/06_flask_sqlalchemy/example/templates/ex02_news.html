@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>お知らせ</title></head>
+<body>
+    {% for message in get_flashed_messages() %}<p style="color:green">{{ message }}</p>{% endfor %}
+    <h1>お知らせ（{{ items|length }}件）</h1>
+    <p><a href="{{ url_for('news_new') }}">追加する</a></p>
+    <ul>
+        {% for item in items %}
+        <li>
+            {{ item.date }}　{{ item.text }}
+            <form method="post" action="{{ url_for('news_delete', news_id=item.id) }}" style="display:inline">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">削除</button>
+            </form>
+        </li>
+        {% else %}
+        <li>お知らせはまだありません。</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% extends "ex03_base.html" %}
+
+{% block title %}制作実績 | 山田 太郎{% endblock %}
+
+{% block content %}
+<h1>制作実績</h1>
+<ul>
+    {% for work in works %}<li>{{ work }}</li>{% endfor %}
+</ul>
+{% endblock %}

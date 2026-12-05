@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}制作実績の管理 | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container">
+    <h1>制作実績の管理</h1>
+    <p class="toolbar"><a class="button" href="{{ url_for('admin.work_new') }}">作品を追加</a>　<a href="{{ url_for('admin.index') }}">管理画面へ戻る</a></p>
+    <table class="admin-table">
+        <thead><tr><th>制作年月</th><th>タイトル</th><th>タグ</th><th>操作</th></tr></thead>
+        <tbody>
+            {% for work in works %}
+            <tr>
+                <td>{{ work.date }}</td>
+                <td>{{ work.title }}</td>
+                <td>{{ work.tag_list|join(' / ') }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('admin.work_edit', work_id=work.id) }}">編集</a>
+                    <form method="post" action="{{ url_for('admin.work_delete', work_id=work.id) }}" onsubmit="return confirm('この作品を削除しますか？')">
+                        {{ action_form.csrf_token }}
+                        <button type="submit" class="button-danger">削除</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4">作品はまだありません。</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</main>
+{% endblock %}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>お知らせ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        {% for message in get_flashed_messages() %}<p class="success">{{ message }}</p>{% endfor %}
+        <h1>お知らせ</h1>
+        <p>
+            {% if current_user.is_authenticated %}
+            {{ current_user.username }} さん　<a class="button" href="{{ url_for('news_new') }}">追加</a>　<a href="{{ url_for('logout') }}">ログアウト</a>
+            {% else %}
+            <a href="{{ url_for('login') }}">管理者ログイン</a>
+            {% endif %}
+        </p>
+        <ul class="news">
+            {% for item in items %}
+            <li>
+                <time>{{ item.date }}</time> {{ item.text }}
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('news_edit', news_id=item.id) }}">編集</a>
+                <form method="post" action="{{ url_for('news_delete', news_id=item.id) }}" style="display:inline">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit">削除</button>
+                </form>
+                {% endif %}
+            </li>
+            {% else %}
+            <li>お知らせはまだありません。</li>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}制作実績 | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container">
+    <h1>制作実績</h1>
+    <ul class="works-grid">
+        {% for work in works %}
+        <li class="work-card">
+            <h2><a href="{{ url_for('work_detail', work_id=work.id) }}">{{ work.title }}</a></h2>
+            <p class="work-date">{{ work.date }}</p>
+            <p>{{ work.description }}</p>
+            <ul class="tag-list">
+                {% for tag in work.tags %}<li>{{ tag }}</li>{% endfor %}
+            </ul>
+        </li>
+        {% endfor %}
+    </ul>
+</main>
+{% endblock %}

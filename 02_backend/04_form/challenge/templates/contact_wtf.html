@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+{# Flask-WTF 版。form を受け取る。csrf_token を忘れると、送信が拒否される #}
+<form class="contact-form" method="post" novalidate>
+    {{ form.csrf_token }}
+    <div class="field">
+        {{ form.name.label }}
+        {{ form.name }}
+        {% for error in form.name.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="field">
+        {{ form.email.label }}
+        {{ form.email }}
+        {% for error in form.email.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+    <div class="field">
+        {{ form.message.label }}
+        {{ form.message(rows=6) }}
+        {% for error in form.message.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    </div>
+    <button type="submit" class="button">送信する</button>
+</form>
+{% endblock %}

@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>制作実績</title></head>
+<body>
+    <ul>
+        {% for work in works %}
+        <li>{{ work.title }}（{{ work.date }}）</li>
+        {% else %}
+        <li>作品はまだありません</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

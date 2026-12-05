@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}管理 | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container">
+    <h1>管理画面</h1>
+    <ul class="skill-cards">
+        <li class="skill-card">
+            <h3>制作実績</h3>
+            <p>{{ work_count }} 件</p>
+            <a href="{{ url_for('admin.works') }}">管理する</a>
+        </li>
+        <li class="skill-card">
+            <h3>お知らせ</h3>
+            <p>{{ news_count }} 件</p>
+            <a href="{{ url_for('admin.news') }}">管理する</a>
+        </li>
+        <li class="skill-card">
+            <h3>お問い合わせ</h3>
+            <p>{{ contact_count }} 件（未読 {{ unread }} 件）</p>
+            <a href="{{ url_for('admin.contacts') }}">確認する</a>
+        </li>
+    </ul>
+</main>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+
+{% block title %}{{ title }} | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container narrow">
+    <h1>{{ title }}</h1>
+    <form method="post" class="contact-form">
+        {{ form.csrf_token }}
+        {{ field(form.title, maxlength=100) }}
+        {{ field(form.date, placeholder="2026-09", maxlength=7) }}
+        {{ field(form.tags, placeholder="HTML/CSS, JavaScript") }}
+        {{ field(form.description, maxlength=200) }}
+        {{ field(form.detail, rows=5) }}
+        {{ field(form.points, rows=4) }}
+        <button type="submit" class="button">保存する</button>
+        <a href="{{ url_for('admin.works') }}">キャンセル</a>
+    </form>
+</main>
+{% endblock %}

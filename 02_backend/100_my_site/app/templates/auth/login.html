@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field %}
+
+{% block title %}ログイン | 山田 太郎{% endblock %}
+
+{% block content %}
+<main class="container narrow">
+    <h1>管理者ログイン</h1>
+    <p>作品・お知らせ・お問い合わせを管理する、サイトの持ち主用のページです。</p>
+    <form method="post" class="contact-form">
+        {{ form.csrf_token }}
+        {{ field(form.username, autocomplete="username") }}
+        {{ field(form.password, autocomplete="current-password") }}
+        <button type="submit" class="button">ログイン</button>
+    </form>
+</main>
+{% endblock %}
