@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>fetch で API を使う</title></head>
+<body>
+    <h1>制作実績</h1>
+    <ul id="list"></ul>
+    <form id="form">
+        <input type="text" id="title" placeholder="作品のタイトル" required>
+        <button type="submit">追加</button>
+    </form>
+    <p id="message" style="color:red"></p>
+
+    <script>
+        const list = document.getElementById('list');
+        const message = document.getElementById('message');
+
+        // 取得して、一覧を作り直す
+        const load = async () => {
+            const response = await fetch('/api/works');
+            const works = await response.json();
+            list.replaceChildren(...works.map((work) => {
+                const li = document.createElement('li');
+                li.textContent = work.title + ' ';
+                const button = document.createElement('button');
+                button.textContent = '削除';
+                button.addEventListener('click', async () => {
+                    await fetch(`/api/works/${work.id}`, { method: 'DELETE' });
+                    load();   // 削除したら、一覧を取り直す
+                });
+                li.append(button);
+                return li;
+            }));
+        };
+
+        // 追加
+        document.getElementById('form').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            const input = document.getElementById('title');
+            const response = await fetch('/api/works', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title: input.value }),
+            });
+            if (response.ok) {
+                input.value = '';
+                message.textContent = '';
+                load();
+            } else {
+                message.textContent = (await response.json()).error;   // サーバーが返したエラーの理由
+            }
+        });
+
+        load();
+    </script>
+</body>
+</html>

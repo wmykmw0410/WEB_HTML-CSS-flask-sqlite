@@ -1,4 +1,4 @@
-# バックエンド編（02_backend/01〜17・100_memo_api）で使うライブラリ
+# バックエンド編（02_backend/01〜09・100_my_site）で使うライブラリ
 # 使い方：仮想環境を有効にしてから、リポジトリのルートで
 #   pip install -r 00_docs/setup/requirements.txt
 # バージョンは、このカリキュラムで動作確認したもの
@@ -8,3 +8,5 @@ Flask-SQLAlchemy==3.0.3
 Flask-Migrate==4.0.4
 Flask-Login==0.6.3
 SQLAlchemy==2.0.48
+email-validator>=2.0
+gunicorn==23.0.0
