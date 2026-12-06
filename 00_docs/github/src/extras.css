@@ -1,0 +1,16 @@
+/* GitHubの章：図とアニメーション用の追加スタイル */
+.gh-cmp { display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center; }
+.gh-cmp .arrow { font-size:13px; text-align:center; color:#555; line-height:1.6; }
+.gh-graph { width:100%; height:auto; background:linear-gradient(#f8fbff,#fff); border-radius:10px; }
+.gh-graph [data-s] { opacity:0; transition:opacity .5s; }
+.gh-graph [data-s].on { opacity:1; }
+.gh-graph text { font-size:13px; fill:#333; }
+.gh-graph .lbl { font-size:12px; fill:#555; }
+.gh-graph .cm { stroke:#fff; stroke-width:3; }
+@media (max-width:640px) { .gh-cmp { grid-template-columns:1fr; } }
+.gh-flow { display:flex; align-items:center; justify-content:space-between; gap:4px; padding:12px 2%; background:linear-gradient(#f8fbff,#fff); border-radius:10px; }
+.gh-node { text-align:center; width:130px; flex:none; }
+.gh-arrow { flex:1; min-width:60px; text-align:center; font-size:12px; color:#555; display:flex; flex-direction:column; align-items:center; gap:2px; }
+.gh-arrow i { display:block; width:100%; height:2px; background:#1971c2; position:relative; }
+.gh-arrow i::after { content:""; position:absolute; right:0; top:-4px; border:5px solid transparent; border-left:8px solid #1971c2; border-right:0; }
+@media (max-width:640px) { .gh-flow { flex-direction:column; } .gh-arrow { width:100%; } .gh-arrow i { width:2px; height:24px; } .gh-arrow i::after { right:-4px; top:auto; bottom:0; border:5px solid transparent; border-top:8px solid #1971c2; border-bottom:0; } }
