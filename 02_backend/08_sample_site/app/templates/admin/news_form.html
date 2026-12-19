@@ -4,14 +4,14 @@
 {% block title %}{{ title }} | 山田 太郎{% endblock %}
 
 {% block content %}
-<main class="container narrow">
-    <h1>{{ title }}</h1>
-    <form method="post" class="contact-form">
+<main class="mx-auto max-w-xl px-4">
+    <h1 class="my-6 text-2xl font-bold">{{ title }}</h1>
+    <form method="post">
         {{ form.csrf_token }}
         {{ field(form.date, type="date") }}
         {{ field(form.text, maxlength=200) }}
-        <button type="submit" class="button">保存する</button>
-        <a href="{{ url_for('admin.news') }}">キャンセル</a>
+        <button type="submit" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">保存する</button>
+        <a class="text-blue-600 hover:underline" href="{{ url_for('admin.news') }}">キャンセル</a>
     </form>
 </main>
 {% endblock %}

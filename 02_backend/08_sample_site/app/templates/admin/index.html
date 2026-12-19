@@ -3,24 +3,24 @@
 {% block title %}管理 | 山田 太郎{% endblock %}
 
 {% block content %}
-<main class="container">
-    <h1>管理画面</h1>
-    <ul class="skill-cards">
-        <li class="skill-card">
-            <h3>制作実績</h3>
-            <p>{{ work_count }} 件</p>
-            <a href="{{ url_for('admin.works') }}">管理する</a>
-        </li>
-        <li class="skill-card">
-            <h3>お知らせ</h3>
-            <p>{{ news_count }} 件</p>
-            <a href="{{ url_for('admin.news') }}">管理する</a>
-        </li>
-        <li class="skill-card">
-            <h3>お問い合わせ</h3>
-            <p>{{ contact_count }} 件（未読 {{ unread }} 件）</p>
-            <a href="{{ url_for('admin.contacts') }}">確認する</a>
-        </li>
-    </ul>
+<main class="mx-auto max-w-4xl px-4">
+    <h1 class="my-6 text-2xl font-bold">管理画面</h1>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+            <h3 class="mb-1 font-bold">制作実績</h3>
+            <p class="mb-2">{{ work_count }} 件</p>
+            <a class="text-blue-600 hover:underline" href="{{ url_for('admin.works') }}">管理する</a>
+        </div>
+        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+            <h3 class="mb-1 font-bold">お知らせ</h3>
+            <p class="mb-2">{{ news_count }} 件</p>
+            <a class="text-blue-600 hover:underline" href="{{ url_for('admin.news') }}">管理する</a>
+        </div>
+        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+            <h3 class="mb-1 font-bold">お問い合わせ</h3>
+            <p class="mb-2">{{ contact_count }} 件（未読 {{ unread }} 件）</p>
+            <a class="text-blue-600 hover:underline" href="{{ url_for('admin.contacts') }}">確認する</a>
+        </div>
+    </div>
 </main>
 {% endblock %}

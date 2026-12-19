@@ -1,7 +1,7 @@
-/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
+/* この章のページの文章データ。Tailwind版のドラフト。このファイルを直接編集する */
 const README_TITLE = "00_my_app：自分のサイトを積み上げる";
 const README_NAV = "バックエンド編 ／ 完成例：<a href=\"../../08_sample_site/src/index.html\">08_sample_site</a>";
-const README_LEAD = "<p>各章で学んだことを、<b>自分のポートフォリオサイト</b>に積み上げていくフォルダです。練習問題で書いたコードを、章ごとにここへ組み込んでいくと、最後には<a href=\"../../08_sample_site/src/index.html\">08_sample_site</a>と同じ機能を持つサイトになります。</p>\n<p><code>app/static/</code>には、フロントエンド編の<a href=\"../../../01_frontend/13_homepage/src/index.html\">13_homepage</a>のCSS・JavaScript・画像が入っています（HTMLは、03章でテンプレートにします）。</p>";
+const README_LEAD = "<p>各章で学んだことを、<b>自分のポートフォリオサイト</b>に積み上げていくフォルダです。練習問題で書いたコードを、章ごとにここへ組み込んでいくと、最後には<a href=\"../../08_sample_site/src/index.html\">08_sample_site</a>と同じ機能を持つサイトになります。</p>\n<p><code>app/static/</code>には、フロントエンド編の<a href=\"../../../01_frontend/13_homepage/src/index.html\">13_homepage</a>のJavaScript・画像・データが入っています。<b>CSSのファイルはありません</b>（見た目はTailwindのクラスで書き、<code>script</code>1行で読み込みます）。HTMLは、03章でテンプレートにします。</p>";
 const README_SECTIONS = [
  {
   "title": "組み込む内容",

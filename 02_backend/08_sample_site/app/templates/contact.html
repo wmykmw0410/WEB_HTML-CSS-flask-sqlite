@@ -3,44 +3,39 @@
 {% block title %}お問い合わせ | 山田 太郎{% endblock %}
 
 {% block content %}
-<main class="container">
-        <h1>お問い合わせ</h1>
-        <p>お仕事のご相談や作品へのご感想は、こちらからお送りください。</p>
+<main class="mx-auto max-w-4xl px-4">
+        <h1 class="my-6 text-2xl font-bold">お問い合わせ</h1>
+        <p class="mb-4">お仕事のご相談や作品へのご感想は、こちらからお送りください。</p>
 
-        <form class="contact-form fade-in" id="contact-form" action="{{ url_for('main.contact') }}" method="post" novalidate>
+        <form data-fade class="translate-y-3 opacity-0 transition duration-700 max-w-xl" id="contact-form" action="{{ url_for('main.contact') }}" method="post" novalidate>
             {{ form.csrf_token }}
-            <div class="field">
-                <label for="name">お名前（必須）</label>
-                <input id="name" type="text" name="name" required maxlength="50" autocomplete="name" value="{{ form.name.data or '' }}">
-                <p class="error" id="name-error">{{ form.name.errors[0] if form.name.errors else '' }}</p>
+            <div class="mb-4">
+                <label class="block" for="name">お名前（必須）</label>
+                <input class="mt-1 block w-full rounded border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-800" id="name" type="text" name="name" required maxlength="50" autocomplete="name" value="{{ form.name.data or '' }}">
+                <p class="mt-1 text-sm text-red-600" id="name-error">{{ form.name.errors[0] if form.name.errors else '' }}</p>
             </div>
-
-            <div class="field">
-                <label for="email">メールアドレス（必須）</label>
-                <input id="email" type="email" name="email" required autocomplete="email" value="{{ form.email.data or '' }}">
-                <p class="error" id="email-error">{{ form.email.errors[0] if form.email.errors else '' }}</p>
+            <div class="mb-4">
+                <label class="block" for="email">メールアドレス（必須）</label>
+                <input class="mt-1 block w-full rounded border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-800" id="email" type="email" name="email" required autocomplete="email" value="{{ form.email.data or '' }}">
+                <p class="mt-1 text-sm text-red-600" id="email-error">{{ form.email.errors[0] if form.email.errors else '' }}</p>
             </div>
-
-            <div class="field">
-                <label for="category">お問い合わせ種別</label>
-                <select id="category" name="category">
+            <div class="mb-4">
+                <label class="block" for="category">お問い合わせ種別</label>
+                <select class="mt-1 block w-full rounded border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-800" id="category" name="category">
                     {% for value, label in form.category.choices %}
                     <option value="{{ value }}"{% if form.category.data == value %} selected{% endif %}>{{ label }}</option>
                     {% endfor %}
                 </select>
             </div>
-
-            <div class="field">
-                <label for="message">メッセージ（必須・10文字以上）</label>
-                <textarea id="message" name="message" rows="6" required minlength="10" maxlength="1000">{{ form.message.data or '' }}</textarea>
-                <p class="char-count"><span id="message-count">{{ (form.message.data or '')|length }}</span> / 1000文字</p>
-                <p class="error" id="message-error">{{ form.message.errors[0] if form.message.errors else '' }}</p>
+            <div class="mb-4">
+                <label class="block" for="message">メッセージ（必須・10文字以上）</label>
+                <textarea class="mt-1 block w-full rounded border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-800" id="message" name="message" rows="6" required minlength="10" maxlength="1000">{{ form.message.data or '' }}</textarea>
+                <p class="mt-1 text-right text-sm text-gray-600 dark:text-gray-400"><span id="message-count">{{ (form.message.data or '')|length }}</span> / 1000文字</p>
+                <p class="mt-1 text-sm text-red-600" id="message-error">{{ form.message.errors[0] if form.message.errors else '' }}</p>
             </div>
-
-            <button type="submit" class="button">送信する</button>
+            <button type="submit" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">送信する</button>
         </form>
     </main>
-
 {% endblock %}
 
 {% block scripts %}

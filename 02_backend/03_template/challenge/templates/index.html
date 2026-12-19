@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
 {% block content %}
-<main class="container">
-    <h1>山田 太郎</h1>
-    <p class="lead">Webアプリを作れるようになるために、勉強中です。</p>
-    <a href="{{ url_for('works') }}" class="button">制作実績を見る</a>
+<main class="mx-auto max-w-3xl px-4 py-6">
+    <h1 class="mb-4 text-2xl font-bold">山田 太郎</h1>
+    <p class="my-3 text-lg text-gray-600">Webアプリを作れるようになるために、勉強中です。</p>
+    <a href="{{ url_for('works') }}" class="inline-block rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">制作実績を見る</a>
 </main>
 {% endblock %}

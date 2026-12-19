@@ -2,23 +2,23 @@
 
 {% block content %}
 {# Flask-WTF 版。form を受け取る。csrf_token を忘れると、送信が拒否される #}
-<form class="contact-form" method="post" novalidate>
+<form class="max-w-md" method="post" novalidate>
     {{ form.csrf_token }}
-    <div class="field">
-        {{ form.name.label }}
-        {{ form.name }}
-        {% for error in form.name.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    <div class="mb-4">
+        {{ form.name.label(class="block text-sm") }}
+        {{ form.name(class="mt-1 block w-full rounded border border-gray-300 px-3 py-2") }}
+        {% for error in form.name.errors %}<p class="mt-1 text-sm text-red-600">{{ error }}</p>{% endfor %}
     </div>
-    <div class="field">
-        {{ form.email.label }}
-        {{ form.email }}
-        {% for error in form.email.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    <div class="mb-4">
+        {{ form.email.label(class="block text-sm") }}
+        {{ form.email(class="mt-1 block w-full rounded border border-gray-300 px-3 py-2") }}
+        {% for error in form.email.errors %}<p class="mt-1 text-sm text-red-600">{{ error }}</p>{% endfor %}
     </div>
-    <div class="field">
-        {{ form.message.label }}
-        {{ form.message(rows=6) }}
-        {% for error in form.message.errors %}<p class="error">{{ error }}</p>{% endfor %}
+    <div class="mb-4">
+        {{ form.message.label(class="block text-sm") }}
+        {{ form.message(rows=6, class="mt-1 block w-full rounded border border-gray-300 px-3 py-2") }}
+        {% for error in form.message.errors %}<p class="mt-1 text-sm text-red-600">{{ error }}</p>{% endfor %}
     </div>
-    <button type="submit" class="button">送信する</button>
+    <button type="submit" class="inline-block rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">送信する</button>
 </form>
 {% endblock %}

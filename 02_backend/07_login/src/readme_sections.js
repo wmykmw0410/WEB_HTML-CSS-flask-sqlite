@@ -1,4 +1,4 @@
-/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
+/* この章のページの文章データ。Tailwind版のドラフト。このファイルを直接編集する */
 const README_TITLE = "07 ログイン";
 const README_NAV = "バックエンド編 ／ 前の章：<a href=\"../../06_flask_sqlalchemy/src/index.html\">06_flask_sqlalchemy</a> ／ 次の章：<a href=\"../../../00_docs/api/src/index.html\">api</a>";
 const README_LEAD = "<p>前の章で作った管理画面は、<b>URLを知っていれば、誰でも</b>使えます。この章では、<b>サイトの持ち主（管理者）だけ</b>が、作品・お知らせ・お問い合わせを管理できるように、ログインの機能を作ります。</p>";

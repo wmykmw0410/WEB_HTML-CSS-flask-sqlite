@@ -1,4 +1,4 @@
-/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
+/* この章のページの文章データ。Tailwind版のドラフト。このファイルを直接編集する */
 const README_TITLE = "04 フォーム";
 const README_NAV = "バックエンド編 ／ 前の章：<a href=\"../../03_template/src/index.html\">03_template</a> ／ 次の章：<a href=\"../../05_sql/src/index.html\">05_sql</a>";
 const README_LEAD = "<p>ブラウザからサーバーへデータを送る一番基本の方法が、<b>フォーム</b>です。この章では、フォームの内容をFlaskで受け取り、<b>サーバー側で入力をチェック</b>して、結果を返す流れを学びます。</p>\n<p><a href=\"../../../01_frontend/13_homepage/src/index.html\">13_homepage</a>のお問い合わせフォームは、JavaScriptでチェックして、送信先がありませんでした。この章で、<b>送信先</b>を作ります。</p>";

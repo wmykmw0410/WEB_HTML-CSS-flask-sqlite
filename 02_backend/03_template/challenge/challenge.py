@@ -1,8 +1,7 @@
 """03_template の練習問題。README の「7. 練習問題」を見ながら、templates/ にファイルを足していく"""
 from flask import Flask, abort, render_template
 
-# CSS・画像は、00_my_app の static を共有して使う
-app = Flask(__name__, static_folder='../../00_my_app/app/static')
+app = Flask(__name__)
 
 WORKS = [
     {'id': 1, 'title': 'メモ帳アプリ', 'date': '2026年9月', 'tags': ['JavaScript', 'Python'],

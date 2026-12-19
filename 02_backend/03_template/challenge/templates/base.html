@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}山田 太郎{% endblock %}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="{{ url_for('index') }}" class="site-name">Taro Yamada</a>
+    <header class="border-b bg-gray-100">
+        <div class="mx-auto flex max-w-3xl items-center justify-between px-4 py-2">
+            <a href="{{ url_for('index') }}" class="text-lg font-bold">Taro Yamada</a>
             <nav>
-                <ul class="nav-links open">
-                    {# 練習4：今いるページのリンクに class="current" を付ける #}
-                    <li><a href="{{ url_for('index') }}">ホーム</a></li>
-                    <li><a href="{{ url_for('works') }}">制作実績</a></li>
+                <ul class="flex gap-1">
+                    {# 練習4：今いるページのリンクに、強調のクラス（font-bold text-blue-600）を付ける #}
+                    <li><a class="rounded px-3 py-2 hover:bg-gray-100" href="{{ url_for('index') }}">ホーム</a></li>
+                    <li><a class="rounded px-3 py-2 hover:bg-gray-100" href="{{ url_for('works') }}">制作実績</a></li>
                 </ul>
             </nav>
         </div>
@@ -22,8 +22,8 @@
 
     {% block content %}{% endblock %}
 
-    <footer class="site-footer">
-        <div class="container"><small>&copy; 2026 Taro Yamada</small></div>
+    <footer class="mt-12 border-t py-4 text-center text-sm text-gray-600">
+        <small>&copy; 2026 Taro Yamada</small>
     </footer>
 </body>
 </html>

@@ -4,7 +4,7 @@ from flask_wtf import FlaskForm
 from wtforms import StringField, TextAreaField
 from wtforms.validators import DataRequired, Email, Length
 
-app = Flask(__name__, static_folder='../../../00_my_app/app/static')   # CSS は 00_my_app の static を共有して使う
+app = Flask(__name__)
 app.config['SECRET_KEY'] = 'dev-secret-key'
 
 

@@ -1,83 +1,60 @@
 /*
 common.js：全ページ共通の動き
 
-    1. 表示設定（テーマ）       … ポップアップ（11_js_ui 2節）＋ localStorage（12_js_data 4節）
-    2. ハンバーガーメニュー     … 07_js_events 1節・10_js_render の制作課題ステップ3
-    3. ツールチップ             … ホバーとフォーカス（07_js_events 3節）
-    4. スクロールに応じた表示   … scroll イベント（11_js_ui 5節）
-    5. ふわっと表示             … IntersectionObserver（11_js_ui 5節）
+    1. 表示設定（テーマ）       … ポップアップ（11_js_ui）＋ localStorage（12_js_data）
+    2. ハンバーガーメニュー     … hidden の付け外し
+    3. スクロールに応じた表示   … ヘッダーの影・読んだ量のバー・トップへ戻るボタン
+    4. ふわっと表示             … IntersectionObserver
 
-ページによっては対象の要素が無いので、if (要素) で存在を確認してから使う。
+    ツールチップは、CSSだけ（group-hover:block）で作っているので、JavaScriptは書かない。
+    ページによっては対象の要素が無いので、if (要素) で存在を確認してから使う。
 */
 
 // ============================================================
 // 1. 表示設定（テーマ）：選んだテーマを localStorage に保存し、<html data-theme="..."> に反映する
-//    CSS では :root[data-theme="dark"] のときだけ色の変数を差し替えている
+//    Tailwindの dark: クラスは、data-theme が dark のときだけ効く（各ページの head で設定）
 // ============================================================
 const THEME_KEY = 'portfolio.theme';
+const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
 const applyTheme = (theme) => {
-    if (theme === 'auto') {
-        document.documentElement.removeAttribute('data-theme');   // OSの設定（prefers-color-scheme）に任せる
-    } else {
-        document.documentElement.setAttribute('data-theme', theme);
-    }
+    const dark = theme === 'dark' || (theme === 'auto' && darkQuery.matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
 };
 
 const savedTheme = localStorage.getItem(THEME_KEY) ?? 'auto';
 applyTheme(savedTheme);
+darkQuery.addEventListener('change', () => applyTheme(localStorage.getItem(THEME_KEY) ?? 'auto'));
 
 const settings = document.getElementById('settings');
 if (settings) {
-    // 保存されている値のラジオボタンにチェックを付ける
     const current = settings.querySelector(`input[value="${savedTheme}"]`);
     if (current) {
         current.checked = true;
     }
-
     // ラジオボタンが変わったら、保存して反映する（親の settings に1回だけ登録）
     settings.addEventListener('change', (event) => {
-        const theme = event.target.value;
-        localStorage.setItem(THEME_KEY, theme);
-        applyTheme(theme);
+        localStorage.setItem(THEME_KEY, event.target.value);
+        applyTheme(event.target.value);
     });
 }
 
 
 // ============================================================
-// 2. ハンバーガーメニュー
+// 2. ハンバーガーメニュー（md 未満の幅だけで使う。md 以上は、CSSが常に表示する）
 // ============================================================
 const navToggle = document.getElementById('nav-toggle');
 if (navToggle) {
     const navLinks = document.getElementById('nav-links');
 
     navToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('open');
+        navLinks.classList.toggle('hidden');
     });
 }
 
 
 // ============================================================
-// 3. ツールチップ：data-tip を持つ要素に、マウスを乗せる・フォーカスすると説明を出す
-// ============================================================
-document.querySelectorAll('[data-tip]').forEach((el) => {
-    const tip = document.createElement('span');
-    tip.className = 'tooltip';
-    tip.textContent = el.dataset.tip;
-    tip.hidden = true;
-    el.append(tip);
-
-    const show = () => { tip.hidden = false; };
-    const hide = () => { tip.hidden = true; };
-    el.addEventListener('mouseenter', show);
-    el.addEventListener('mouseleave', hide);
-    el.addEventListener('focus', show);
-    el.addEventListener('blur', hide);
-});
-
-
-// ============================================================
-// 4. スクロールに応じた表示：ヘッダーの影・読んだ量のバー・トップへ戻るボタン
+// 3. スクロールに応じた表示
 // ============================================================
 const header = document.getElementById('site-header');
 const progress = document.getElementById('progress');
@@ -85,7 +62,7 @@ const toTop = document.getElementById('to-top');
 
 const onScroll = () => {
     const y = window.scrollY;
-    header.classList.toggle('scrolled', y > 10);
+    header.classList.toggle('shadow', y > 10);
     toTop.hidden = y < 300;
 
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -101,20 +78,30 @@ toTop.addEventListener('click', () => {
 
 
 // ============================================================
-// 5. ふわっと表示：.fade-in の要素が画面に入ったら visible クラスを付ける
-//    ページごとのファイル（works.js など）で後から作った要素も対象にできるよう、関数にしておく
+// 4. ふわっと表示：data-fade の要素が画面に入ったら、透明・ずれのクラスを外す
+//    後から作った要素も対象にできるよう、関数にしておく
 // ============================================================
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const showFade = (el) => el.classList.remove('opacity-0', 'translate-y-3');
+
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
         if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
+            showFade(entry.target);
             fadeObserver.unobserve(entry.target);
         }
     });
 }, { threshold: 0.15 });
 
 const observeFadeIn = (root = document) => {
-    root.querySelectorAll('.fade-in:not(.visible)').forEach((el) => fadeObserver.observe(el));
+    root.querySelectorAll('[data-fade]').forEach((el) => {
+        if (reduceMotion) {
+            showFade(el);
+        } else {
+            fadeObserver.observe(el);
+        }
+    });
 };
 
 observeFadeIn();

@@ -4,14 +4,14 @@
 {% block title %}ログイン | 山田 太郎{% endblock %}
 
 {% block content %}
-<main class="container narrow">
-    <h1>管理者ログイン</h1>
-    <p>作品・お知らせ・お問い合わせを管理する、サイトの持ち主用のページです。</p>
-    <form method="post" class="contact-form">
+<main class="mx-auto max-w-md px-4">
+    <h1 class="my-6 text-2xl font-bold">管理者ログイン</h1>
+    <p class="mb-4">作品・お知らせ・お問い合わせを管理する、サイトの持ち主用のページです。</p>
+    <form method="post">
         {{ form.csrf_token }}
         {{ field(form.username, autocomplete="username") }}
         {{ field(form.password, autocomplete="current-password") }}
-        <button type="submit" class="button">ログイン</button>
+        <button type="submit" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">ログイン</button>
     </form>
 </main>
 {% endblock %}

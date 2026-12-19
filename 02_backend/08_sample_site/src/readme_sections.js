@@ -1,4 +1,4 @@
-/* この章のページの文章データ。以前は README.md から自動生成していたが、README.md は削除したので、このファイルを直接編集する（_shared/build_chapter_page.py の注意を参照） */
+/* この章のページの文章データ。Tailwind版のドラフト。このファイルを直接編集する */
 const README_TITLE = "08_sample_site：自分で更新できるポートフォリオサイト（完成例）";
 const README_NAV = "<b>お問い合わせは、サイトのデータベースに保存されるだけです。</b> メールなどでの通知はありません。管理者が管理画面（<code>/admin/contacts</code>）を開いて、確認します。";
 const README_LEAD = "<p><a href=\"../../../01_frontend/13_homepage/src/index.html\">01_frontend/13_homepage</a>で作った山田 太郎のポートフォリオを、Flask で動かして、<b>自分で更新できるようにした</b>サイトです。</p>\n<table><tr><th>機能</th><th>13_homepage（フロントエンドだけ）</th><th>08_sample_site（サーバーあり）</th></tr><tr><td>制作実績</td><td><code>data/works.json</code> を <code>fetch</code> して表示</td><td>DB に入れ、管理画面で追加・編集・削除。<code>/api/works</code> を <code>fetch</code> して表示</td></tr><tr><td>お知らせ</td><td><code>index.html</code> に直接書く</td><td>DB に入れ、管理画面で投稿。トップに表示</td></tr><tr><td>お問い合わせ</td><td>JavaScript のチェックだけで、送信先が無い</td><td>サーバーで受け取って DB に保存。管理画面で既読・削除</td></tr></table>";

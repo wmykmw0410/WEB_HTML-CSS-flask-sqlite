@@ -3,27 +3,27 @@
 {% block title %}お問い合わせ | 山田 太郎{% endblock %}
 
 {% block content %}
-<main class="container">
-    <h1>お問い合わせ</h1>
-    <p class="toolbar"><a href="{{ url_for('admin.index') }}">管理画面へ戻る</a></p>
+<main class="mx-auto max-w-4xl px-4">
+    <h1 class="my-6 text-2xl font-bold">お問い合わせ</h1>
+    <p class="mb-4"><a class="text-blue-600 hover:underline" href="{{ url_for('admin.index') }}">管理画面へ戻る</a></p>
     {% set kinds = {'work': 'お仕事のご相談', 'feedback': '作品へのご感想', 'other': 'その他'} %}
-    <ul class="contact-list">
+    <ul class="space-y-3">
         {% for item in items %}
-        <li class="contact-item{% if not item.is_read %} unread{% endif %}">
-            <p class="contact-head">
-                {% if not item.is_read %}<span class="badge">未読</span>{% endif %}
+        <li class="rounded-lg border border-gray-200 dark:border-gray-700 p-4{% if not item.is_read %} border-l-4 border-l-blue-600{% endif %}">
+            <p class="mb-2">
+                {% if not item.is_read %}<span class="mr-1 rounded bg-blue-600 px-2 py-0.5 text-xs text-white">未読</span>{% endif %}
                 <strong>{{ item.name }}</strong>（{{ item.email }}）
-                <span class="muted">{{ kinds.get(item.category, item.category) }} ／ {{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+                <span class="text-sm text-gray-600 dark:text-gray-400">{{ kinds.get(item.category, item.category) }} ／ {{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
             </p>
-            <p class="contact-message">{{ item.message }}</p>
-            <div class="actions">
+            <p class="mb-3 whitespace-pre-wrap">{{ item.message }}</p>
+            <div class="flex gap-2">
                 <form method="post" action="{{ url_for('admin.contact_read', contact_id=item.id) }}">
                     {{ action_form.csrf_token }}
-                    <button type="submit" class="button-secondary">{{ '未読に戻す' if item.is_read else '既読にする' }}</button>
+                    <button type="submit" class="rounded border border-gray-400 px-3 py-1 text-sm hover:bg-gray-100 dark:hover:bg-gray-800">{{ '未読に戻す' if item.is_read else '既読にする' }}</button>
                 </form>
                 <form method="post" action="{{ url_for('admin.contact_delete', contact_id=item.id) }}" onsubmit="return confirm('削除しますか？')">
                     {{ action_form.csrf_token }}
-                    <button type="submit" class="button-danger">削除</button>
+                    <button type="submit" class="rounded bg-red-600 px-3 py-1 text-sm text-white hover:bg-red-700">削除</button>
                 </form>
             </div>
         </li>

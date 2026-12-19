@@ -50,7 +50,7 @@ const README_SECTIONS = [
  {
   "title": "静的ファイル",
   "label": "6. ",
-  "html": "<a class=\"anchor\" id=\"6-静的ファイル\"></a><p>CSS・JavaScript・画像のように、<b>中身が変わらないファイル</b>は、<code>static</code>フォルダに置きます。Flaskは、<code>static</code>の中身を、<code>/static/...</code>というURLで自動的に配信します。</p>\n<pre class=\"snippet\">app.py\nstatic/\n├── css/style.css      → http://127.0.0.1:5000/static/css/style.css\n├── js/common.js       → http://127.0.0.1:5000/static/js/common.js\n└── img/avatar.png     → http://127.0.0.1:5000/static/img/avatar.png</pre>\n<p><a href=\"../../../01_frontend/13_homepage/src/index.html\">13_homepage</a>で作ったCSS・JavaScript・画像は、そのまま<code>static</code>に入れられます。HTMLのほうは、次の章で、テンプレートにして使います。</p>",
+  "html": "<a class=\"anchor\" id=\"6-静的ファイル\"></a><p>CSS・JavaScript・画像のように、<b>中身が変わらないファイル</b>は、<code>static</code>フォルダに置きます。Flaskは、<code>static</code>の中身を、<code>/static/...</code>というURLで自動的に配信します。</p>\n<pre class=\"snippet\">app.py\nstatic/\n├── css/style.css      → http://127.0.0.1:5000/static/css/style.css\n├── js/common.js       → http://127.0.0.1:5000/static/js/common.js\n└── img/avatar.png     → http://127.0.0.1:5000/static/img/avatar.png</pre>\n<p><a href=\"../../../01_frontend/13_homepage/src/index.html\">13_homepage</a>で作ったJavaScript・画像・データは、そのまま<code>static</code>に入れられます。HTMLのほうは、次の章で、テンプレートにして使います。</p>",
   "subs": []
  },
  {

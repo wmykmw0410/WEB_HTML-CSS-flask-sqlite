@@ -3,16 +3,16 @@
 {% block title %}制作実績 | 山田 太郎{% endblock %}
 
 {% block content %}
-<main class="container">
-    <h1>制作実績</h1>
-    <ul class="works-grid">
+<main class="mx-auto max-w-3xl px-4 py-6">
+    <h1 class="mb-4 text-2xl font-bold">制作実績</h1>
+    <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
         {% for work in works %}
-        <li class="work-card">
-            <h2><a href="{{ url_for('work_detail', work_id=work.id) }}">{{ work.title }}</a></h2>
-            <p class="work-date">{{ work.date }}</p>
-            <p>{{ work.description }}</p>
-            <ul class="tag-list">
-                {% for tag in work.tags %}<li>{{ tag }}</li>{% endfor %}
+        <li class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+            <h2 class="mb-1 text-lg font-bold"><a class="text-blue-600 hover:underline" href="{{ url_for('work_detail', work_id=work.id) }}">{{ work.title }}</a></h2>
+            <p class="mb-2 text-sm text-gray-600">{{ work.date }}</p>
+            <p class="mb-2">{{ work.description }}</p>
+            <ul class="mb-2 flex gap-1">
+                {% for tag in work.tags %}<li class="rounded bg-gray-600 px-2 py-0.5 text-xs text-white">{{ tag }}</li>{% endfor %}
             </ul>
         </li>
         {% endfor %}

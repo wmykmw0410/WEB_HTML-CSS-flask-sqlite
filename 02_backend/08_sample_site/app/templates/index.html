@@ -3,54 +3,45 @@
 {% block title %}ホーム | 山田 太郎{% endblock %}
 
 {% block content %}
-<main class="container">
-        <section class="hero fade-in">
-            <img src="{{ url_for('static', filename='img/avatar.png') }}" alt="山田太郎のアイコン" class="avatar" width="160" height="160">
+<main class="mx-auto max-w-4xl px-4">
+        <section data-fade class="translate-y-3 opacity-0 transition duration-700 flex flex-col items-center gap-6 py-10 md:flex-row">
+            <img src="{{ url_for('static', filename='img/avatar.png') }}" alt="山田太郎のアイコン" class="rounded-full" width="160" height="160">
             <div>
-                <h1>山田 太郎</h1>
-                <p class="lead">Webアプリを作れるようになるために、HTML・CSS・JavaScript・Pythonを勉強中です。</p>
-                <p>学んだことを作品にして、このサイトで公開しています。</p>
-                <a href="{{ url_for('main.works') }}" class="button">制作実績を見る</a>
+                <h1 class="text-4xl font-bold">山田 太郎</h1>
+                <p class="my-3 text-lg text-gray-600 dark:text-gray-400">Webアプリを作れるようになるために、HTML・CSS・JavaScript・Pythonを勉強中です。</p>
+                <p class="mb-4">学んだことを作品にして、このサイトで公開しています。</p>
+                <a href="{{ url_for('main.works') }}" class="inline-block rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">制作実績を見る</a>
             </div>
         </section>
 
-        <section>
-            <h2>作品のピックアップ</h2>
+        <section class="mb-10">
+            <h2 class="mb-3 text-xl font-bold">作品のピックアップ</h2>
             <!-- スライドショー：中身は data/works.json から JavaScript で作る -->
-            <div class="slideshow fade-in" id="slideshow">
-                <div class="slides" id="slides"></div>
-                <button type="button" class="slide-nav prev">‹</button>
-                <button type="button" class="slide-nav next">›</button>
+            <div class="relative" id="slideshow">
+                <div id="slides"></div>
+                <button type="button" class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/40 px-3 py-1 text-xl text-white hover:bg-black/60" id="prev" aria-label="前へ">‹</button>
+                <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/40 px-3 py-1 text-xl text-white hover:bg-black/60" id="next" aria-label="次へ">›</button>
             </div>
-            <div class="dots" id="dots"></div>
-            <p class="status" id="slides-status">読み込み中…</p>
+            <div class="mt-2 flex justify-center gap-2" id="dots"></div>
+            <p class="mt-2 text-gray-600 dark:text-gray-400" id="slides-status">読み込み中…</p>
         </section>
 
-        <section>
-            <h2>できること</h2>
-            <ul class="skill-cards">
-                <li class="skill-card fade-in">
-                    <h3>HTML / CSS</h3>
-                    <p>意味の正しいHTMLと、スマホにも対応したレイアウトが書けます。</p>
-                </li>
-                <li class="skill-card fade-in">
-                    <h3>JavaScript</h3>
-                    <p>タブ・モーダル・スライドショーなどの動きを付けたり、データから画面を作ったりできます。</p>
-                </li>
-                <li class="skill-card fade-in">
-                    <h3>Python / Flask</h3>
-                    <p>現在学習中。データベースを使ったWebアプリに挑戦しています。</p>
-                </li>
-            </ul>
+        <section class="mb-10">
+            <h2 class="mb-3 text-xl font-bold">できること</h2>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div data-fade class="translate-y-3 opacity-0 transition duration-700 rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800"><h3 class="mb-1 font-bold">HTML / CSS</h3><p>意味の正しいHTMLと、スマホにも対応したレイアウトが書けます。</p></div>
+                <div data-fade class="translate-y-3 opacity-0 transition duration-700 rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800"><h3 class="mb-1 font-bold">JavaScript</h3><p>タブ・モーダル・スライドショーなどの動きを付けたり、データから画面を作ったりできます。</p></div>
+                <div data-fade class="translate-y-3 opacity-0 transition duration-700 rounded-lg border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-800"><h3 class="mb-1 font-bold">Python / Flask</h3><p>現在学習中。データベースを使ったWebアプリに挑戦しています。</p></div>
+            </div>
         </section>
 
-        <section class="fade-in">
-            <h2>お知らせ</h2>
-            <ul class="news">
+        <section data-fade class="translate-y-3 opacity-0 transition duration-700">
+            <h2 class="mb-3 text-xl font-bold">お知らせ</h2>
+            <ul class="divide-y rounded-lg border border-gray-200 dark:border-gray-700 divide-gray-200 dark:divide-gray-700">
                 {% for item in news %}
-                <li><time datetime="{{ item.date.isoformat() }}">{{ item.date|jpdate }}</time> {{ item.text }}</li>
+                <li class="p-3"><time datetime="{{ item.date.isoformat() }}" class="mr-2 text-gray-600 dark:text-gray-400">{{ item.date|jpdate }}</time> {{ item.text }}</li>
                 {% else %}
-                <li>お知らせはまだありません。</li>
+                <li class="p-3">お知らせはまだありません。</li>
                 {% endfor %}
             </ul>
         </section>

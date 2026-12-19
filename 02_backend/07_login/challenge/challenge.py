@@ -10,7 +10,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from wtforms import PasswordField, StringField
 from wtforms.validators import DataRequired, Length
 
-app = Flask(__name__, static_folder='../../00_my_app/app/static')   # CSS は 00_my_app の static を共有して使う
+app = Flask(__name__)
 app.config['SECRET_KEY'] = 'dev-secret-key'
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///challenge07.sqlite'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False

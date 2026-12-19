@@ -1,7 +1,8 @@
 /*
 home.js：ホーム（index.html）の動き
 
-    作品のスライドショー … API（/api/works）を fetch して（12_js_data 2節）、スライドを作る（11_js_ui 4節）
+    作品のスライドショー … API（/api/works）を fetch して、スライドを作る。
+    表示するスライド以外は、hidden で隠す。
 */
 
 const slideshow = document.getElementById('slideshow');
@@ -14,12 +15,17 @@ let dots = [];
 let current = 0;
 let timerId = null;
 
+const DOT_ON = 'bg-blue-600';
+const DOT_OFF = 'bg-gray-300';
 
 // n 枚目を表示する（範囲外の番号は回り込ませる）
 const show = (n) => {
     current = (n + slides.length) % slides.length;
-    slides.forEach((slide, index) => slide.classList.toggle('active', index === current));
-    dots.forEach((dot, index) => dot.classList.toggle('current', index === current));
+    slides.forEach((slide, index) => { slide.hidden = index !== current; });
+    dots.forEach((dot, index) => {
+        dot.classList.toggle(DOT_ON, index === current);
+        dot.classList.toggle(DOT_OFF, index !== current);
+    });
 };
 
 // 自動再生（5秒ごと）
@@ -35,15 +41,16 @@ const stopAuto = () => {
     timerId = null;
 };
 
-
 // 作品1件分のスライドを作る
 const createSlide = (work, index) => {
     const slide = document.createElement('a');
-    slide.className = 'slide';
+    slide.className = 'block rounded-lg px-12 py-10 text-white';
     slide.href = 'works.html';
-    slide.style.setProperty('--slide-hue', `${(index * 70 + 160) % 360}`);   // 作品ごとに色を変える
+    slide.style.background = `hsl(${(index * 70 + 160) % 360} 55% 35%)`;   // 作品ごとに色を変える
+    slide.hidden = true;
 
     const title = document.createElement('strong');
+    title.className = 'mb-2 block text-xl';
     title.textContent = work.title;
 
     const description = document.createElement('span');
@@ -52,7 +59,6 @@ const createSlide = (work, index) => {
     slide.append(title, description);
     return slide;
 };
-
 
 const loadSlides = async () => {
     try {
@@ -68,6 +74,8 @@ const loadSlides = async () => {
 
             const dot = document.createElement('button');
             dot.type = 'button';
+            dot.className = 'h-3 w-3 rounded-full';
+            dot.setAttribute('aria-label', `${index + 1}枚目`);
             dot.addEventListener('click', () => show(index));
             dotsArea.append(dot);
         });
@@ -79,15 +87,14 @@ const loadSlides = async () => {
         startAuto();
     } catch (error) {
         slidesStatus.textContent = '作品の読み込みに失敗しました。';
-        slidesStatus.classList.add('error');
+        slidesStatus.classList.add('text-red-600');
         console.error(error);
     }
 };
 
-
 if (slideshow) {
-    slideshow.querySelector('.prev').addEventListener('click', () => show(current - 1));
-    slideshow.querySelector('.next').addEventListener('click', () => show(current + 1));
+    document.getElementById('prev').addEventListener('click', () => show(current - 1));
+    document.getElementById('next').addEventListener('click', () => show(current + 1));
 
     // マウスを乗せている間・フォーカスがある間は止める
     slideshow.addEventListener('mouseenter', stopAuto);

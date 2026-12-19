@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <title>お知らせ</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
-    <main class="container">
-        {% for message in get_flashed_messages() %}<p class="success">{{ message }}</p>{% endfor %}
-        <h1>お知らせ</h1>
+    <main class="mx-auto max-w-3xl px-4 py-6">
+        {% for message in get_flashed_messages() %}<p class="mb-3 rounded bg-green-100 p-3 text-green-800">{{ message }}</p>{% endfor %}
+        <h1 class="mb-4 text-2xl font-bold">お知らせ</h1>
         <p>
             {% if current_user.is_authenticated %}
-            {{ current_user.username }} さん　<a class="button" href="{{ url_for('news_new') }}">追加</a>　<a href="{{ url_for('logout') }}">ログアウト</a>
+            {{ current_user.username }} さん　<a class="inline-block rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700" href="{{ url_for('news_new') }}">追加</a>　<a href="{{ url_for('logout') }}">ログアウト</a>
             {% else %}
             <a href="{{ url_for('login') }}">管理者ログイン</a>
             {% endif %}
         </p>
-        <ul class="news">
+        <ul class="my-4 space-y-2">
             {% for item in items %}
             <li>
                 <time>{{ item.date }}</time> {{ item.text }}

@@ -4,12 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>お問い合わせ | 山田 太郎</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
-    <main class="container">
-        {% for message in get_flashed_messages() %}<p class="success">{{ message }}</p>{% endfor %}
-        <h1>お問い合わせ</h1>
+    <main class="mx-auto max-w-3xl px-4 py-6">
+        {% for message in get_flashed_messages() %}<p class="mb-3 rounded bg-green-100 p-3 text-green-800">{{ message }}</p>{% endfor %}
+        <h1 class="mb-4 text-2xl font-bold">お問い合わせ</h1>
         {% block content %}{% endblock %}
     </main>
 </body>

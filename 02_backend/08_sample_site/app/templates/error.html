@@ -3,9 +3,9 @@
 {% block title %}{{ code }} | 山田 太郎{% endblock %}
 
 {% block content %}
-<main class="container">
-    <h1>{{ code }}</h1>
-    <p>{{ message }}</p>
-    <p><a href="{{ url_for('main.index') }}">ホームへ戻る</a></p>
+<main class="mx-auto max-w-4xl px-4">
+    <h1 class="my-6 text-2xl font-bold">{{ code }}</h1>
+    <p class="mb-4">{{ message }}</p>
+    <p><a class="text-blue-600 hover:underline" href="{{ url_for('main.index') }}">ホームへ戻る</a></p>
 </main>
 {% endblock %}
