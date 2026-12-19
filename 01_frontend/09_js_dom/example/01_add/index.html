@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>要素を作って、追加する</title>
+</head>
+<body>
+    <ul id="list">
+        <li>りんご</li>
+        <li>みかん</li>
+    </ul>
+    <script>
+        const list = document.querySelector("#list");
+        const li = document.createElement("li");
+        li.textContent = "ぶどう";
+        list.append(li);
+    </script>
+</body>
+</html>

@@ -2,12 +2,21 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>1. 配列メソッド</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>配列メソッド</title>
 </head>
 <body>
-    <h1>配列メソッド</h1>
-    <p>結果はブラウザの開発者ツール（コンソール）を開いて確認してください。</p>
-
-    <script src="script.js"></script>
+    <p>F12 → Console で、出力を確かめます。</p>
+    <script>
+        const works = [
+            { title: "電卓アプリ", tag: "JS", year: 2025 },
+            { title: "ToDoリスト", tag: "JS", year: 2026 },
+            { title: "自己紹介ページ", tag: "HTML", year: 2024 }
+        ];
+        console.log(works.filter((w) => w.tag === "JS"));
+        console.log(works.map((w) => w.title));
+        console.log(works.find((w) => w.year === 2026));
+        console.log([...works].sort((a, b) => b.year - a.year).map((w) => w.title));
+    </script>
 </body>
 </html>

@@ -2,12 +2,17 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <title>1. JSON</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JSON</title>
 </head>
 <body>
-    <h1>JSON</h1>
-    <p>結果はブラウザの開発者ツール（コンソール）を開いて確認してください。このページはサーバー無しで（ファイルを直接開いて）動きます。</p>
-
-    <script src="script.js"></script>
+    <p>F12 → Console で、出力を確かめます。</p>
+    <script>
+        const work = { title: "電卓アプリ", tag: "JS" };
+        const text = JSON.stringify(work);
+        console.log(text, typeof text);
+        const back = JSON.parse(text);
+        console.log(back.title, typeof back);
+    </script>
 </body>
 </html>

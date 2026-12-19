@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>問題2：モーダルをJavaScriptから開く</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="mx-auto max-w-2xl px-4 py-4">
+        <ul class="max-w-xs divide-y rounded border">
+            <li class="flex items-center justify-between p-2">りんご <button class="rounded bg-red-600 px-2 py-1 text-sm text-white" data-name="りんご">削除</button></li>
+            <li class="flex items-center justify-between p-2">みかん <button class="rounded bg-red-600 px-2 py-1 text-sm text-white" data-name="みかん">削除</button></li>
+        </ul>
+    </div>
+    <dialog id="m" class="m-auto w-72 rounded-lg p-5 backdrop:bg-black/50">
+        <p id="body" class="mb-4"></p>
+        <form method="dialog"><button class="rounded border px-3 py-1">閉じる</button></form>
+    </dialog>
+    <script>
+        const modal = document.querySelector("#m");
+
+        document.querySelectorAll("button[data-name]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                // TODO 1：#body の文字を、「（data-name）を削除しますか？」にする（btn.dataset.name）
+                // TODO 2：モーダルを開く（modal.showModal()）
+            });
+        });
+    </script>
+</body>
+</html>

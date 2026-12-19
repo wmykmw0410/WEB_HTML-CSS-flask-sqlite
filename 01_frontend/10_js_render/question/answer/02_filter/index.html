@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>解答2：タグで絞り込む</title>
+</head>
+<body>
+    <button data-tag="">すべて</button>
+    <button data-tag="JS">JS</button>
+    <ul id="list"></ul>
+    <script>
+        const works = [
+            { title: "電卓アプリ", tag: "JS" },
+            { title: "ToDoリスト", tag: "JS" },
+            { title: "自己紹介ページ", tag: "HTML" }
+        ];
+
+        function render(items) {
+            document.querySelector("#list").innerHTML = items.map((w) => `<li>${w.title}</li>`).join("");
+        }
+        render(works);
+
+        document.querySelectorAll("button[data-tag]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const tag = btn.dataset.tag;
+                render(tag === "" ? works : works.filter((w) => w.tag === tag));
+            });
+        });
+    </script>
+</body>
+</html>

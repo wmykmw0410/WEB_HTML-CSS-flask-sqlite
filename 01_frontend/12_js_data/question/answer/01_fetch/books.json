@@ -1,0 +1,14 @@
+[
+  {
+    "title": "JavaScript入門",
+    "price": 2200
+  },
+  {
+    "title": "HTMLの本",
+    "price": 1800
+  },
+  {
+    "title": "CSSの本",
+    "price": 2000
+  }
+]

@@ -41,12 +41,16 @@ const PROGRESS = [
         "path": "example/01_structure/index.html"
        },
        {
-        "name": "02_text",
-        "path": "example/02_text/index.html"
+        "name": "02_tree",
+        "path": "example/02_tree/index.html"
        },
        {
-        "name": "03_table",
-        "path": "example/03_table/index.html"
+        "name": "03_tags",
+        "path": "example/03_tags/index.html"
+       },
+       {
+        "name": "04_table",
+        "path": "example/04_table/index.html"
        }
       ]
      },
@@ -55,24 +59,20 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_profile_page",
-        "path": "question/01_profile_page/index.html"
+        "name": "01_profile",
+        "path": "question/01_profile/index.html"
        },
        {
-        "name": "02_recipe_page",
-        "path": "question/02_recipe_page/index.html"
-       },
-       {
-        "name": "03_memo_table",
-        "path": "question/03_memo_table/index.html"
+        "name": "02_score_table",
+        "path": "question/02_score_table/index.html"
        }
       ]
      }
     ]
    },
    {
-    "id": "02_html_semantic_form",
-    "dir": "01_frontend/02_html_semantic_form",
+    "id": "02_html_form",
+    "dir": "01_frontend/02_html_form",
     "title": "セマンティックHTMLとフォーム",
     "page": true,
     "groups": [
@@ -95,8 +95,8 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_semantic_blog",
-        "path": "question/01_semantic_blog/index.html"
+        "name": "01_semantic",
+        "path": "question/01_semantic/index.html"
        },
        {
         "name": "02_register_form",
@@ -127,24 +127,20 @@ const PROGRESS = [
       "label": "サンプル（example）",
       "items": [
        {
-        "name": "01_css_basics",
-        "path": "example/01_css_basics/index.html"
+        "name": "01_rule",
+        "path": "example/01_rule/index.html"
        },
        {
-        "name": "02_typography",
-        "path": "example/02_typography/index.html"
+        "name": "02_selector",
+        "path": "example/02_selector/index.html"
        },
        {
-        "name": "03_selectors",
-        "path": "example/03_selectors/index.html"
+        "name": "03_properties",
+        "path": "example/03_properties/index.html"
        },
        {
-        "name": "04_class_id",
-        "path": "example/04_class_id/index.html"
-       },
-       {
-        "name": "05_decoration",
-        "path": "example/05_decoration/index.html"
+        "name": "04_state_class",
+        "path": "example/04_state_class/index.html"
        }
       ]
      },
@@ -153,29 +149,21 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_units",
-        "path": "question/01_units/index.html"
+        "name": "01_selectors",
+        "path": "question/01_selectors/index.html"
        },
        {
-        "name": "02_basic_selectors",
-        "path": "question/02_basic_selectors/index.html"
-       },
-       {
-        "name": "03_selectors",
-        "path": "question/03_selectors/index.html"
-       },
-       {
-        "name": "04_article_style",
-        "path": "question/04_article_style/index.html"
+        "name": "02_state_class",
+        "path": "question/02_state_class/index.html"
        }
       ]
      }
     ]
    },
    {
-    "id": "04_css_layout",
-    "dir": "01_frontend/04_css_layout",
-    "title": "ボックスモデルとレイアウト",
+    "id": "04_css_tailwind",
+    "dir": "01_frontend/04_css_tailwind",
+    "title": "レイアウトとTailwind CSS",
     "page": true,
     "groups": [
      {
@@ -183,24 +171,24 @@ const PROGRESS = [
       "label": "サンプル（example）",
       "items": [
        {
-        "name": "01_box_model",
-        "path": "example/01_box_model/index.html"
+        "name": "01_box_spacing",
+        "path": "example/01_box_spacing/index.html"
        },
        {
-        "name": "02_flexbox",
-        "path": "example/02_flexbox/index.html"
+        "name": "02_display",
+        "path": "example/02_display/index.html"
        },
        {
-        "name": "03_grid",
-        "path": "example/03_grid/index.html"
+        "name": "03_flex",
+        "path": "example/03_flex/index.html"
        },
        {
-        "name": "04_responsive",
-        "path": "example/04_responsive/index.html"
+        "name": "04_grid",
+        "path": "example/04_grid/index.html"
        },
        {
-        "name": "05_variables",
-        "path": "example/05_variables/index.html"
+        "name": "05_components",
+        "path": "example/05_components/index.html"
        }
       ]
      },
@@ -209,16 +197,12 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_box_model",
-        "path": "question/01_box_model/index.html"
+        "name": "01_grid",
+        "path": "question/01_grid/index.html"
        },
        {
-        "name": "02_flexbox",
-        "path": "question/02_flexbox/index.html"
-       },
-       {
-        "name": "03_form_style",
-        "path": "question/03_form_style/index.html"
+        "name": "02_display",
+        "path": "question/02_display/index.html"
        }
       ]
      },
@@ -237,7 +221,7 @@ const PROGRESS = [
    {
     "id": "05_js_basics",
     "dir": "01_frontend/05_js_basics",
-    "title": "JavaScriptの基本文法",
+    "title": "JavaScriptの基礎",
     "page": true,
     "groups": [
      {
@@ -245,24 +229,28 @@ const PROGRESS = [
       "label": "サンプル（example）",
       "items": [
        {
-        "name": "00_first_click",
-        "path": "example/00_first_click/index.html"
+        "name": "01_console",
+        "path": "example/01_console/index.html"
        },
        {
-        "name": "01_variables",
-        "path": "example/01_variables/index.html"
+        "name": "02_variables",
+        "path": "example/02_variables/index.html"
        },
        {
-        "name": "02_functions",
-        "path": "example/02_functions/index.html"
+        "name": "03_functions",
+        "path": "example/03_functions/index.html"
        },
        {
-        "name": "03_control_flow",
-        "path": "example/03_control_flow/index.html"
+        "name": "04_control",
+        "path": "example/04_control/index.html"
        },
        {
-        "name": "04_callbacks",
-        "path": "example/04_callbacks/index.html"
+        "name": "05_arrays",
+        "path": "example/05_arrays/index.html"
+       },
+       {
+        "name": "06_callbacks",
+        "path": "example/06_callbacks/index.html"
        }
       ]
      },
@@ -271,28 +259,12 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_variables",
-        "path": "question/01_variables/index.html"
+        "name": "01_function",
+        "path": "question/01_function/index.html"
        },
        {
-        "name": "02_functions",
-        "path": "question/02_functions/index.html"
-       },
-       {
-        "name": "03_control_flow",
-        "path": "question/03_control_flow/index.html"
-       },
-       {
-        "name": "04_basic_functions",
-        "path": "question/04_basic_functions/index.html"
-       },
-       {
-        "name": "05_callbacks",
-        "path": "question/05_callbacks/index.html"
-       },
-       {
-        "name": "06_output_quiz",
-        "path": "question/06_output_quiz/index.html"
+        "name": "02_array",
+        "path": "question/02_array/index.html"
        }
       ]
      }
@@ -301,7 +273,7 @@ const PROGRESS = [
    {
     "id": "06_js_dom_basics",
     "dir": "01_frontend/06_js_dom_basics",
-    "title": "DOMの最小限：要素を取得して、書き換える",
+    "title": "DOMの基礎：探して、書き換える",
     "page": true,
     "groups": [
      {
@@ -309,16 +281,20 @@ const PROGRESS = [
       "label": "サンプル（example）",
       "items": [
        {
-        "name": "01_dom_basics",
-        "path": "example/01_dom_basics/index.html"
+        "name": "01_basics",
+        "path": "example/01_basics/index.html"
        },
        {
-        "name": "02_select_elements",
-        "path": "example/02_select_elements/index.html"
+        "name": "02_select",
+        "path": "example/02_select/index.html"
        },
        {
-        "name": "03_text_content",
-        "path": "example/03_text_content/index.html"
+        "name": "03_class",
+        "path": "example/03_class/index.html"
+       },
+       {
+        "name": "04_attributes",
+        "path": "example/04_attributes/index.html"
        }
       ]
      },
@@ -327,40 +303,12 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_get_and_set",
-        "path": "question/01_get_and_set/index.html"
+        "name": "01_text",
+        "path": "question/01_text/index.html"
        },
        {
-        "name": "02_template",
-        "path": "question/02_template/index.html"
-       },
-       {
-        "name": "03_query_selector",
-        "path": "question/03_query_selector/index.html"
-       },
-       {
-        "name": "04_get_all",
-        "path": "question/04_get_all/index.html"
-       },
-       {
-        "name": "05_query_selector_all",
-        "path": "question/05_query_selector_all/index.html"
-       },
-       {
-        "name": "06_read_number",
-        "path": "question/06_read_number/index.html"
-       },
-       {
-        "name": "07_append_clear",
-        "path": "question/07_append_clear/index.html"
-       },
-       {
-        "name": "08_select_elements",
-        "path": "question/08_select_elements/index.html"
-       },
-       {
-        "name": "09_debug_dom",
-        "path": "question/09_debug_dom/index.html"
+        "name": "02_class",
+        "path": "question/02_class/index.html"
        }
       ]
      }
@@ -369,7 +317,7 @@ const PROGRESS = [
    {
     "id": "07_js_events",
     "dir": "01_frontend/07_js_events",
-    "title": "イベント：クリック・入力に反応する",
+    "title": "イベント：クリックや入力に反応する",
     "page": true,
     "groups": [
      {
@@ -395,36 +343,12 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_click_text",
-        "path": "question/01_click_text/index.html"
+        "name": "01_counter",
+        "path": "question/01_counter/index.html"
        },
        {
-        "name": "02_click_count",
-        "path": "question/02_click_count/index.html"
-       },
-       {
-        "name": "03_click_toggle",
-        "path": "question/03_click_toggle/index.html"
-       },
-       {
-        "name": "04_input_text",
-        "path": "question/04_input_text/index.html"
-       },
-       {
-        "name": "05_input_counter",
-        "path": "question/05_input_counter/index.html"
-       },
-       {
-        "name": "06_debug_counter",
-        "path": "question/06_debug_counter/index.html"
-       },
-       {
-        "name": "07_event_object",
-        "path": "question/07_event_object/index.html"
-       },
-       {
-        "name": "08_hover_focus",
-        "path": "question/08_hover_focus/index.html"
+        "name": "02_counter_input",
+        "path": "question/02_counter_input/index.html"
        }
       ]
      }
@@ -441,16 +365,16 @@ const PROGRESS = [
       "label": "サンプル（example）",
       "items": [
        {
-        "name": "01_submit",
-        "path": "example/01_submit/index.html"
+        "name": "01_values",
+        "path": "example/01_values/index.html"
        },
        {
-        "name": "02_validation",
-        "path": "example/02_validation/index.html"
+        "name": "02_submit",
+        "path": "example/02_submit/index.html"
        },
        {
-        "name": "03_advanced",
-        "path": "example/03_advanced/index.html"
+        "name": "03_validation",
+        "path": "example/03_validation/index.html"
        }
       ]
      },
@@ -459,28 +383,12 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_submit_stop",
-        "path": "question/01_submit_stop/index.html"
+        "name": "01_submit",
+        "path": "question/01_submit/index.html"
        },
        {
-        "name": "02_submit_result",
-        "path": "question/02_submit_result/index.html"
-       },
-       {
-        "name": "03_trim",
-        "path": "question/03_trim/index.html"
-       },
-       {
-        "name": "04_title_check",
-        "path": "question/04_title_check/index.html"
-       },
-       {
-        "name": "05_show_error",
-        "path": "question/05_show_error/index.html"
-       },
-       {
-        "name": "06_form_validation",
-        "path": "question/06_form_validation/index.html"
+        "name": "02_validation",
+        "path": "question/02_validation/index.html"
        }
       ]
      }
@@ -489,7 +397,7 @@ const PROGRESS = [
    {
     "id": "09_js_dom",
     "dir": "01_frontend/09_js_dom",
-    "title": "DOM操作",
+    "title": "DOM操作：要素を作って、追加・削除する",
     "page": true,
     "groups": [
      {
@@ -497,8 +405,16 @@ const PROGRESS = [
       "label": "サンプル（example）",
       "items": [
        {
-        "name": "01_dom",
-        "path": "example/01_dom/index.html"
+        "name": "01_add",
+        "path": "example/01_add/index.html"
+       },
+       {
+        "name": "02_remove",
+        "path": "example/02_remove/index.html"
+       },
+       {
+        "name": "03_delegation",
+        "path": "example/03_delegation/index.html"
        }
       ]
      },
@@ -507,28 +423,8 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_attributes",
-        "path": "question/01_attributes/index.html"
-       },
-       {
-        "name": "02_create_element",
-        "path": "question/02_create_element/index.html"
-       },
-       {
-        "name": "03_build_list",
-        "path": "question/03_build_list/index.html"
-       },
-       {
-        "name": "04_remove",
-        "path": "question/04_remove/index.html"
-       },
-       {
-        "name": "05_delegation",
-        "path": "question/05_delegation/index.html"
-       },
-       {
-        "name": "06_safe_text",
-        "path": "question/06_safe_text/index.html"
+        "name": "01_todo",
+        "path": "question/01_todo/index.html"
        }
       ]
      }
@@ -537,7 +433,7 @@ const PROGRESS = [
    {
     "id": "10_js_render",
     "dir": "01_frontend/10_js_render",
-    "title": "配列メソッドと一覧の画面",
+    "title": "データから画面を作る",
     "page": true,
     "groups": [
      {
@@ -553,8 +449,8 @@ const PROGRESS = [
         "path": "example/02_render/index.html"
        },
        {
-        "name": "03_client_filter",
-        "path": "example/03_client_filter/index.html"
+        "name": "03_filter",
+        "path": "example/03_filter/index.html"
        }
       ]
      },
@@ -563,26 +459,12 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_array_methods",
-        "path": "question/01_array_methods/index.html"
+        "name": "01_render",
+        "path": "question/01_render/index.html"
        },
        {
-        "name": "02_memo_cards",
-        "path": "question/02_memo_cards/index.html"
-       },
-       {
-        "name": "03_tag_filter",
-        "path": "question/03_tag_filter/index.html"
-       }
-      ]
-     },
-     {
-      "kind": "challenge",
-      "label": "演習（challenge）",
-      "items": [
-       {
-        "name": "challenge",
-        "path": "challenge/index.html"
+        "name": "02_filter",
+        "path": "question/02_filter/index.html"
        }
       ]
      }
@@ -591,7 +473,7 @@ const PROGRESS = [
    {
     "id": "11_js_ui",
     "dir": "01_frontend/11_js_ui",
-    "title": "JavaScriptでよく使うUIを作る",
+    "title": "UI部品：タブ・ドロップダウン・モーダル",
     "page": true,
     "groups": [
      {
@@ -617,16 +499,12 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_two_tabs",
-        "path": "question/01_two_tabs/index.html"
+        "name": "01_tabs",
+        "path": "question/01_tabs/index.html"
        },
        {
-        "name": "02_menu_toast",
-        "path": "question/02_menu_toast/index.html"
-       },
-       {
-        "name": "03_gallery",
-        "path": "question/03_gallery/index.html"
+        "name": "02_modal",
+        "path": "question/02_modal/index.html"
        }
       ]
      }
@@ -635,7 +513,7 @@ const PROGRESS = [
    {
     "id": "12_js_data",
     "dir": "01_frontend/12_js_data",
-    "title": "JavaScriptでデータを扱う",
+    "title": "データの扱い：JSON・fetch・localStorage",
     "page": true,
     "groups": [
      {
@@ -651,12 +529,8 @@ const PROGRESS = [
         "path": "example/02_fetch/index.html"
        },
        {
-        "name": "03_local_storage",
-        "path": "example/03_local_storage/index.html"
-       },
-       {
-        "name": "04_render",
-        "path": "example/04_render/index.html"
+        "name": "03_storage",
+        "path": "example/03_storage/index.html"
        }
       ]
      },
@@ -665,34 +539,12 @@ const PROGRESS = [
       "label": "確認問題（question）",
       "items": [
        {
-        "name": "01_json",
-        "path": "question/01_json/index.html"
+        "name": "01_fetch",
+        "path": "question/01_fetch/index.html"
        },
        {
-        "name": "02_book_table",
-        "path": "question/02_book_table/index.html"
-       },
-       {
-        "name": "03_dark_mode",
-        "path": "question/03_dark_mode/index.html"
-       },
-       {
-        "name": "04_reading_list",
-        "path": "question/04_reading_list/index.html"
-       },
-       {
-        "name": "05_post_board",
-        "path": "question/05_post_board/index.html"
-       }
-      ]
-     },
-     {
-      "kind": "challenge",
-      "label": "演習（challenge）",
-      "items": [
-       {
-        "name": "challenge",
-        "path": "challenge/index.html"
+        "name": "02_storage",
+        "path": "question/02_storage/index.html"
        }
       ]
      }
@@ -701,7 +553,7 @@ const PROGRESS = [
    {
     "id": "13_homepage",
     "dir": "01_frontend/13_homepage",
-    "title": "オリジナルHPを仕上げる",
+    "title": "オリジナルHPの仕上げ",
     "page": true,
     "groups": [
      {
@@ -1338,6 +1190,453 @@ const PROGRESS = [
        {
         "name": "ページ",
         "path": "src/index.html"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "name": "データ分析編",
+  "chapters": [
+   {
+    "id": "01_flow",
+    "dir": "03_data_analysis/01_flow",
+    "title": "データ分析の流れと環境",
+    "page": true,
+    "groups": [
+     {
+      "kind": "example",
+      "label": "サンプル（example）",
+      "items": [
+       {
+        "name": "ex01_versions",
+        "path": "example/ex01_versions.py"
+       },
+       {
+        "name": "ex02_data_types",
+        "path": "example/ex02_data_types.py"
+       },
+       {
+        "name": "ex03_read_csv",
+        "path": "example/ex03_read_csv.py"
+       }
+      ]
+     },
+     {
+      "kind": "question",
+      "label": "確認問題（question）",
+      "items": [
+       {
+        "name": "01_versions",
+        "path": "question/01_versions/solution.py"
+       },
+       {
+        "name": "02_kinds",
+        "path": "question/02_kinds/solution.py"
+       },
+       {
+        "name": "03_read_csv",
+        "path": "question/03_read_csv/solution.py"
+       }
+      ]
+     },
+     {
+      "kind": "challenge",
+      "label": "演習（challenge）",
+      "items": [
+       {
+        "name": "challenge",
+        "path": "challenge/challenge.py"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "02_pandas_basic",
+    "dir": "03_data_analysis/02_pandas_basic",
+    "title": "pandas の基礎",
+    "page": true,
+    "groups": [
+     {
+      "kind": "example",
+      "label": "サンプル（example）",
+      "items": [
+       {
+        "name": "ex01_select",
+        "path": "example/ex01_select.py"
+       },
+       {
+        "name": "ex02_filter",
+        "path": "example/ex02_filter.py"
+       },
+       {
+        "name": "ex03_sort_newcol",
+        "path": "example/ex03_sort_newcol.py"
+       },
+       {
+        "name": "ex04_value_counts",
+        "path": "example/ex04_value_counts.py"
+       }
+      ]
+     },
+     {
+      "kind": "question",
+      "label": "確認問題（question）",
+      "items": [
+       {
+        "name": "01_select_cols",
+        "path": "question/01_select_cols/solution.py"
+       },
+       {
+        "name": "02_filter",
+        "path": "question/02_filter/solution.py"
+       },
+       {
+        "name": "03_sort",
+        "path": "question/03_sort/solution.py"
+       },
+       {
+        "name": "04_new_column",
+        "path": "question/04_new_column/solution.py"
+       }
+      ]
+     },
+     {
+      "kind": "challenge",
+      "label": "演習（challenge）",
+      "items": [
+       {
+        "name": "challenge",
+        "path": "challenge/challenge.py"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "03_pandas_clean",
+    "dir": "03_data_analysis/03_pandas_clean",
+    "title": "データの整形と集計",
+    "page": true,
+    "groups": [
+     {
+      "kind": "example",
+      "label": "サンプル（example）",
+      "items": [
+       {
+        "name": "ex01_missing",
+        "path": "example/ex01_missing.py"
+       },
+       {
+        "name": "ex02_clean",
+        "path": "example/ex02_clean.py"
+       },
+       {
+        "name": "ex03_groupby",
+        "path": "example/ex03_groupby.py"
+       },
+       {
+        "name": "ex04_merge",
+        "path": "example/ex04_merge.py"
+       },
+       {
+        "name": "ex05_crosstab",
+        "path": "example/ex05_crosstab.py"
+       }
+      ]
+     },
+     {
+      "kind": "question",
+      "label": "確認問題（question）",
+      "items": [
+       {
+        "name": "01_fillna",
+        "path": "question/01_fillna/solution.py"
+       },
+       {
+        "name": "02_dedup",
+        "path": "question/02_dedup/solution.py"
+       },
+       {
+        "name": "03_groupby",
+        "path": "question/03_groupby/solution.py"
+       },
+       {
+        "name": "04_merge",
+        "path": "question/04_merge/solution.py"
+       }
+      ]
+     },
+     {
+      "kind": "challenge",
+      "label": "演習（challenge）",
+      "items": [
+       {
+        "name": "challenge",
+        "path": "challenge/challenge.py"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "04_visualize",
+    "dir": "03_data_analysis/04_visualize",
+    "title": "可視化",
+    "page": true,
+    "groups": [
+     {
+      "kind": "example",
+      "label": "サンプル（example）",
+      "items": [
+       {
+        "name": "ex01_bar",
+        "path": "example/ex01_bar.py"
+       },
+       {
+        "name": "ex02_line",
+        "path": "example/ex02_line.py"
+       },
+       {
+        "name": "ex03_hist_box",
+        "path": "example/ex03_hist_box.py"
+       },
+       {
+        "name": "ex04_scatter",
+        "path": "example/ex04_scatter.py"
+       },
+       {
+        "name": "ex05_seaborn",
+        "path": "example/ex05_seaborn.py"
+       }
+      ]
+     },
+     {
+      "kind": "question",
+      "label": "確認問題（question）",
+      "items": [
+       {
+        "name": "01_bar",
+        "path": "question/01_bar/solution.py"
+       },
+       {
+        "name": "02_hist",
+        "path": "question/02_hist/solution.py"
+       },
+       {
+        "name": "03_scatter",
+        "path": "question/03_scatter/solution.py"
+       },
+       {
+        "name": "04_boxplot",
+        "path": "question/04_boxplot/solution.py"
+       }
+      ]
+     },
+     {
+      "kind": "challenge",
+      "label": "演習（challenge）",
+      "items": [
+       {
+        "name": "challenge",
+        "path": "challenge/challenge.py"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "05_statistics",
+    "dir": "03_data_analysis/05_statistics",
+    "title": "統計の基礎（情報Ⅰ・データの活用）",
+    "page": true,
+    "groups": [
+     {
+      "kind": "example",
+      "label": "サンプル（example）",
+      "items": [
+       {
+        "name": "ex01_summary",
+        "path": "example/ex01_summary.py"
+       },
+       {
+        "name": "ex02_quartile",
+        "path": "example/ex02_quartile.py"
+       },
+       {
+        "name": "ex03_std",
+        "path": "example/ex03_std.py"
+       },
+       {
+        "name": "ex04_corr",
+        "path": "example/ex04_corr.py"
+       },
+       {
+        "name": "ex05_regression",
+        "path": "example/ex05_regression.py"
+       },
+       {
+        "name": "ex06_rolling",
+        "path": "example/ex06_rolling.py"
+       },
+       {
+        "name": "ex07_ttest",
+        "path": "example/ex07_ttest.py"
+       }
+      ]
+     },
+     {
+      "kind": "question",
+      "label": "確認問題（question）",
+      "items": [
+       {
+        "name": "01_mean_median",
+        "path": "question/01_mean_median/solution.py"
+       },
+       {
+        "name": "02_std",
+        "path": "question/02_std/solution.py"
+       },
+       {
+        "name": "03_corr",
+        "path": "question/03_corr/solution.py"
+       },
+       {
+        "name": "04_linregress",
+        "path": "question/04_linregress/solution.py"
+       },
+       {
+        "name": "05_ttest",
+        "path": "question/05_ttest/solution.py"
+       }
+      ]
+     },
+     {
+      "kind": "challenge",
+      "label": "演習（challenge）",
+      "items": [
+       {
+        "name": "challenge",
+        "path": "challenge/challenge.py"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "06_analysis_practice",
+    "dir": "03_data_analysis/06_analysis_practice",
+    "title": "データベースと公開データの分析",
+    "page": true,
+    "groups": [
+     {
+      "kind": "example",
+      "label": "サンプル（example）",
+      "items": [
+       {
+        "name": "ex01_make_db",
+        "path": "example/ex01_make_db.py"
+       },
+       {
+        "name": "ex02_read_sql",
+        "path": "example/ex02_read_sql.py"
+       },
+       {
+        "name": "ex03_encoding",
+        "path": "example/ex03_encoding.py"
+       },
+       {
+        "name": "ex04_titanic",
+        "path": "example/ex04_titanic.py"
+       }
+      ]
+     },
+     {
+      "kind": "question",
+      "label": "確認問題（question）",
+      "items": [
+       {
+        "name": "01_read_sql",
+        "path": "question/01_read_sql/solution.py"
+       },
+       {
+        "name": "02_sql_vs_pandas",
+        "path": "question/02_sql_vs_pandas/solution.py"
+       },
+       {
+        "name": "03_encoding",
+        "path": "question/03_encoding/solution.py"
+       }
+      ]
+     },
+     {
+      "kind": "challenge",
+      "label": "演習（challenge）",
+      "items": [
+       {
+        "name": "challenge",
+        "path": "challenge/challenge.py"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "07_machine_learning",
+    "dir": "03_data_analysis/07_machine_learning",
+    "title": "機械学習入門",
+    "page": true,
+    "groups": [
+     {
+      "kind": "example",
+      "label": "サンプル（example）",
+      "items": [
+       {
+        "name": "ex01_regression",
+        "path": "example/ex01_regression.py"
+       },
+       {
+        "name": "ex02_classification",
+        "path": "example/ex02_classification.py"
+       },
+       {
+        "name": "ex03_overfit",
+        "path": "example/ex03_overfit.py"
+       },
+       {
+        "name": "ex04_titanic",
+        "path": "example/ex04_titanic.py"
+       }
+      ]
+     },
+     {
+      "kind": "question",
+      "label": "確認問題（question）",
+      "items": [
+       {
+        "name": "01_split",
+        "path": "question/01_split/solution.py"
+       },
+       {
+        "name": "02_regression",
+        "path": "question/02_regression/solution.py"
+       },
+       {
+        "name": "03_classify",
+        "path": "question/03_classify/solution.py"
+       }
+      ]
+     },
+     {
+      "kind": "challenge",
+      "label": "演習（challenge）",
+      "items": [
+       {
+        "name": "challenge",
+        "path": "challenge/challenge.py"
        }
       ]
      }

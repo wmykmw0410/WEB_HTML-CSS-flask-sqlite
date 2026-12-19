@@ -7,78 +7,73 @@
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:title" content="制作実績 | 山田 太郎">
-    <meta property="og:description" content="山田太郎がこれまでに作った作品の一覧です。">
+    <meta property="og:description" content="山田太郎の制作実績の一覧です。">
     <meta property="og:image" content="img/avatar.png">
-    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- ダークテーマ：<html data-theme="dark"> のとき、dark: の付いたクラスが効く（JavaScriptが data-theme を付け外しする） -->
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+    </style>
 </head>
-<body>
-    <!-- ヘッダー（全ページ共通）：上に固定し、スクロールすると影が付く。下端に読んだ量のバー -->
-    <header class="site-header" id="site-header">
-        <div class="container header-inner">
-            <a href="index.html" class="site-name">Taro Yamada</a>
+<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+    <!-- ヘッダー（全ページ共通）：sticky top-0 で上に固定。スマホ幅では、ボタンでメニューを開閉する（JavaScript） -->
+    <header class="sticky top-0 z-40 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900" id="site-header">
+        <div class="mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-2">
+            <a class="mr-auto text-lg font-bold" href="index.html">Taro Yamada</a>
             <!-- 表示設定のポップアップを開くボタン（popover） -->
-            <button type="button" class="icon-button settings-button" popovertarget="settings" data-tip="表示設定">⚙</button>
-            <!-- 狭い画面でメニューを開閉するボタン -->
-            <button type="button" class="nav-toggle" id="nav-toggle">☰</button>
-            <nav>
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="index.html">ホーム</a></li>
-                    <li><a href="about.html">プロフィール</a></li>
-                    <li><a href="works.html" class="current">制作実績</a></li>
-                    <li><a href="contact.html">お問い合わせ</a></li>
+            <button type="button" class="rounded border border-gray-300 px-2 py-1 md:order-last dark:border-gray-600" popovertarget="settings" aria-label="表示設定">⚙</button>
+            <button type="button" class="rounded border border-gray-300 px-2 py-1 md:hidden dark:border-gray-600" id="nav-toggle" aria-label="メニュー">☰</button>
+            <nav class="order-last hidden w-full md:order-none md:block md:w-auto" id="nav-links">
+                <ul class="md:flex md:gap-1">
+                <li><a class="block rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800" href="index.html">ホーム</a></li>
+                <li><a class="block rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800" href="about.html">プロフィール</a></li>
+                <li><a class="block rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 font-bold text-blue-600 dark:text-blue-400" href="works.html" aria-current="page">制作実績</a></li>
+                <li><a class="block rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800" href="contact.html">お問い合わせ</a></li>
                 </ul>
             </nav>
         </div>
-        <div class="progress" id="progress"></div>
+        <div class="h-[3px] w-0 bg-blue-600" id="progress"></div>
     </header>
 
     <!-- 表示設定（ポップアップ）：選んだテーマは localStorage に保存する -->
-    <div id="settings" class="settings-popup" popover>
-        <p class="settings-title">表示設定</p>
-        <label><input type="radio" name="theme" value="auto"> OSの設定に合わせる</label>
-        <label><input type="radio" name="theme" value="light"> ライト</label>
-        <label><input type="radio" name="theme" value="dark"> ダーク</label>
+    <div id="settings" popover class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white p-4 text-gray-900 shadow-lg dark:bg-gray-800 dark:text-gray-100" style="inset:auto; top:60px; right:12px; margin:0">
+        <p class="mb-2 font-bold">表示設定</p>
+        <label class="block"><input type="radio" name="theme" value="auto"> OSの設定に合わせる</label>
+        <label class="block"><input type="radio" name="theme" value="light"> ライト</label>
+        <label class="block"><input type="radio" name="theme" value="dark"> ダーク</label>
     </div>
 
-    <main class="container">
-        <h1>制作実績</h1>
-        <p>これまでに作った作品です。カードを押すと、詳しい説明が表示されます。</p>
+    <main class="mx-auto max-w-4xl px-4">
+        <h1 class="my-6 text-2xl font-bold">制作実績</h1>
+        <p class="mb-4">これまでに作った作品です。カードを押すと、詳しい説明が表示されます。</p>
 
-        <section>
-            <div class="filters" id="filters">
-                <button type="button" data-tag="all" class="active">すべて</button>
-                <button type="button" data-tag="HTML/CSS">HTML/CSS</button>
-                <button type="button" data-tag="JavaScript">JavaScript</button>
-                <button type="button" data-tag="Python">Python</button>
-            </div>
-            <!-- カードは data/works.json を読み込んで JavaScript で作る -->
-            <p class="status" id="works-status">読み込み中…</p>
-            <ul class="works-grid" id="works-list"></ul>
-        </section>
+        <div class="mb-6 flex flex-wrap gap-2" id="filters">
+            <button type="button" data-tag="all" class="rounded border border-blue-600 px-3 py-1 text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-gray-800 bg-blue-600! text-white!">すべて</button>
+            <button type="button" data-tag="HTML/CSS" class="rounded border border-blue-600 px-3 py-1 text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-gray-800">HTML/CSS</button>
+            <button type="button" data-tag="JavaScript" class="rounded border border-blue-600 px-3 py-1 text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-gray-800">JavaScript</button>
+            <button type="button" data-tag="Python" class="rounded border border-blue-600 px-3 py-1 text-blue-600 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-gray-800">Python</button>
+        </div>
+        <!-- カードは data/works.json を読み込んで JavaScript で作る -->
+        <p class="text-gray-600 dark:text-gray-400" id="works-status">読み込み中…</p>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2" id="works-list"></div>
     </main>
 
-    <!-- 作品の詳細（モーダルウィンドウ） -->
-    <dialog class="work-dialog" id="work-dialog">
-        <div class="dialog-body">
-            <p class="work-date" id="dialog-date"></p>
-            <h2 id="dialog-title"></h2>
-            <ul class="tag-list" id="dialog-tags"></ul>
-            <p id="dialog-detail"></p>
-            <h3>工夫した点</h3>
-            <ul id="dialog-points"></ul>
-            <div class="dialog-actions">
-                <button type="button" class="button" id="dialog-close">閉じる</button>
-            </div>
-        </div>
+    <!-- 作品の詳細（モーダル）：HTML標準の dialog 要素 -->
+    <dialog class="m-auto w-[min(32rem,92vw)] rounded-lg bg-white p-6 text-gray-900 backdrop:bg-black/50 dark:bg-gray-800 dark:text-gray-100" id="work-dialog">
+        <p class="text-sm text-gray-600 dark:text-gray-400" id="dialog-date"></p>
+        <h2 class="mb-2 text-xl font-bold" id="dialog-title"></h2>
+        <div class="mb-3 flex flex-wrap gap-1" id="dialog-tags"></div>
+        <p class="mb-3" id="dialog-detail"></p>
+        <h3 class="mb-1 font-bold">工夫した点</h3>
+        <ul class="mb-4 list-disc pl-5" id="dialog-points"></ul>
+        <div class="text-right"><button type="button" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700" id="dialog-close">閉じる</button></div>
     </dialog>
 
     <!-- トップへ戻るボタン：300px スクロールしたら表示する -->
-    <button type="button" class="to-top" id="to-top" hidden>↑</button>
+    <button type="button" class="fixed bottom-4 right-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700" id="to-top" hidden>↑</button>
 
-    <footer class="site-footer">
-        <div class="container">
-            <small>&copy; 2026 Taro Yamada</small>
-        </div>
+    <footer class="mt-12 border-t border-gray-200 dark:border-gray-700 py-4 text-center text-sm text-gray-600 dark:text-gray-400">
+        <small>&copy; 2026 Taro Yamada</small>
     </footer>
 
     <!-- common.js：全ページ共通の動き ／ ページごとのファイル：そのページだけの動き -->

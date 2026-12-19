@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>classで見た目を切り替える</title>
+</head>
+<body>
+    <style>
+        .box { padding: 10px; border: 2px solid #74c0fc; border-radius: 8px; margin: 6px 0; }
+        .active { background: #ffd8a8; font-weight: bold; }
+        .hidden { display: none; }
+    </style>
+    <div class="box" id="a">箱A</div>
+    <div class="box hidden" id="b">箱B（最初は隠れている）</div>
+    <div class="box" id="c">箱C</div>
+    <script>
+        document.querySelector("#a").classList.add("active");
+        document.querySelector("#b").classList.remove("hidden");
+        console.log(document.querySelector("#a").classList.contains("active"));
+    </script>
+</body>
+</html>

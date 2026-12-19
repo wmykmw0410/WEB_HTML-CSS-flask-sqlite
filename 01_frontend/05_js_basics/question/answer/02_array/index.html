@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>解答2：配列を処理する</title>
+</head>
+<body>
+    <h1>解答2：配列を処理する</h1>
+    <p>F12 → Console で、出力を確かめます。</p>
+    <script>
+
+        const fruits = ["りんご", "みかん", "ぶどう"];
+        const prices = [100, 200, 300];
+
+        // TODO 1：for...of で、fruits の各要素を、1行ずつ出力する（期待：りんご / みかん / ぶどう）
+        for (const f of fruits) {
+            console.log(f);
+        }
+
+        // TODO 2：map で、prices の各値を1.1倍して整数に丸めた配列を作り、出力する（期待：[110,220,330]）
+        const taxed = prices.map((p) => Math.round(p * 1.1));
+        console.log(JSON.stringify(taxed));
+
+    </script>
+</body>
+</html>

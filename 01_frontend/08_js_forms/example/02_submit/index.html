@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>送信を止める</title>
+</head>
+<body>
+    <form id="f">
+        <label>お名前 <input type="text" name="name"></label>
+        <button type="submit">送信</button>
+    </form>
+    <p id="result"></p>
+    <script>
+        const form = document.querySelector("#f");
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();           // ページの切り替えを止める
+            const name = form.name.value;
+            document.querySelector("#result").textContent = `こんにちは、${name}さん`;
+        });
+    </script>
+</body>
+</html>

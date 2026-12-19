@@ -3,73 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>1. タブ切り替え</title>
-    <style>
-        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #262b33; }
-
-        /* タブのボタンを横に並べる */
-        .tab-list {
-            display: flex;
-            border-bottom: 2px solid #e1e5eb;
-        }
-
-        .tab-list button {
-            padding: 10px 18px;
-            border: none;
-            background: none;
-            font: inherit;
-            color: #6b7280;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-            margin-bottom: -2px;   /* 下線を .tab-list の線に重ねる */
-        }
-
-        .tab-list button:hover {
-            color: #262b33;
-        }
-
-        /* 選択中のタブ：active クラスで見た目を変える */
-        .tab-list button.active {
-            color: #3f6fd1;
-            font-weight: bold;
-            border-bottom-color: #3f6fd1;
-        }
-
-        .tab-panel {
-            padding: 16px 4px;
-        }
-    </style>
+    <title>タブ切り替え</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
-    <h1>タブ切り替え</h1>
-    <p>タブをクリックすると、下の内容が切り替わります。タブにフォーカスがある状態で ← → キーでも切り替えられます。</p>
-
-    <div class="tabs" id="profile-tabs">
-        <!-- role="tablist" / "tab" / "tabpanel"：読み上げソフトに「これはタブだ」と伝える -->
-        <div class="tab-list" role="tablist">
-            <button type="button" role="tab" id="tab-skills" data-panel="panel-skills" class="active">スキル</button>
-            <button type="button" role="tab" id="tab-history" data-panel="panel-history" tabindex="-1">経歴</button>
-            <button type="button" role="tab" id="tab-hobby" data-panel="panel-hobby" tabindex="-1">趣味</button>
+    <div class="mx-auto max-w-2xl px-4 py-4">
+        <div class="flex gap-1">
+            <button class="rounded-t border bg-blue-600 px-4 py-2 text-white" data-p="p1">概要</button>
+            <button class="rounded-t border px-4 py-2" data-p="p2">使い方</button>
         </div>
-
-        <!-- 選ばれていないパネルには hidden 属性を付けて隠す -->
-        <div class="tab-panel" role="tabpanel" id="panel-skills">
-            <ul>
-                <li>HTML / CSS：ひとりでページを作れる</li>
-                <li>JavaScript：DOM操作・イベント処理ができる</li>
-            </ul>
-        </div>
-        <div class="tab-panel" role="tabpanel" id="panel-history" hidden>
-            <ol>
-                <li>2026年3月：学習を始める</li>
-                <li>2026年8月：ポートフォリオサイトを公開</li>
-            </ol>
-        </div>
-        <div class="tab-panel" role="tabpanel" id="panel-hobby" hidden>
-            <p>読書・散歩・カフェめぐり</p>
-        </div>
+        <div class="panel border p-3" id="p1">概要の内容です。</div>
+        <div class="panel hidden border p-3" id="p2">使い方の内容です。</div>
     </div>
-
-    <script src="script.js"></script>
+    <script>
+        const tabs = document.querySelectorAll("[data-p]");
+        const panels = document.querySelectorAll(".panel");
+        
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            tabs.forEach((t) => t.classList.remove("bg-blue-600", "text-white"));  // ② すべて外す
+            panels.forEach((p) => p.classList.add("hidden"));
+            tab.classList.add("bg-blue-600", "text-white");                         // ③ 押されたものだけ付ける
+            document.querySelector("#" + tab.dataset.p).classList.remove("hidden");
+          });
+        });
+    </script>
 </body>
 </html>

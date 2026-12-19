@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>フォームの値を読む</title>
+</head>
+<body>
+    <form id="f">
+        <label>お名前 <input type="text" name="name"></label><br>
+        <label><input type="checkbox" name="agree"> 同意する</label><br>
+        <label><input type="radio" name="size" value="S" checked> S</label>
+        <label><input type="radio" name="size" value="L"> L</label><br>
+        <button type="submit">送信</button>
+    </form>
+    <script>
+        const form = document.querySelector("#f");
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const data = new FormData(form);
+            console.log("名前：", data.get("name"));
+            console.log("同意：", form.agree.checked);
+            console.log("サイズ：", data.get("size"));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>オリジナルの作品一覧</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="mx-auto max-w-5xl px-4 py-4">
+        <!-- TODO 1：ロゴを左・ボタンを右に並べる（flex justify-between）。縦位置も中央に（items-center） -->
+        <header class="mb-6">
+            <h1 class="m-0 text-xl font-bold">My Works</h1>
+            <button class="rounded border border-gray-400 px-3 py-1 text-sm hover:bg-gray-100">お問い合わせ</button>
+        </header>
+
+        <!-- TODO 2：スマホ1列・タブレット2列・PC3列（grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3）。すき間は gap-4 -->
+        <main class="">
+            <!-- TODO 3：各カードを、枠線・余白・角丸のあるカードの見た目にする（rounded-lg border bg-white p-4 shadow-sm など） -->
+            <div class="">
+                <h2 class="text-lg font-bold">電卓アプリ</h2>
+                <p class="desc mt-1 text-gray-700">四則演算ができる電卓。</p>
+            </div>
+            <div class="">
+                <h2 class="text-lg font-bold">ToDoリスト</h2>
+                <p class="desc mt-1 text-gray-700">タスクの追加と完了ができる。</p>
+            </div>
+            <div class="">
+                <h2 class="text-lg font-bold">天気カード</h2>
+                <p class="desc mt-1 text-gray-700">都市ごとの天気を表示する。</p>
+            </div>
+            <div class="">
+                <h2 class="text-lg font-bold">クイズ</h2>
+                <p class="desc mt-1 text-gray-700">選択式のクイズ。</p>
+            </div>
+            <div class="">
+                <h2 class="text-lg font-bold">タイマー</h2>
+                <p class="desc mt-1 text-gray-700">カウントダウンタイマー。</p>
+            </div>
+            <div class="">
+                <h2 class="text-lg font-bold">メモ帳</h2>
+                <p class="desc mt-1 text-gray-700">ブラウザに保存されるメモ。</p>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>解答1：タブを作る</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="mx-auto max-w-2xl px-4 py-4">
+        <div class="flex gap-1">
+            <button class="rounded-t border bg-blue-600 px-4 py-2 text-white" data-p="p1">概要</button>
+            <button class="rounded-t border px-4 py-2" data-p="p2">使い方</button>
+        </div>
+        <div class="panel border p-3" id="p1">概要の内容です。</div>
+        <div class="panel hidden border p-3" id="p2">使い方の内容です。</div>
+    </div>
+    <script>
+        const tabs = document.querySelectorAll("[data-p]");
+        const panels = document.querySelectorAll(".panel");
+
+        tabs.forEach((tab) => {
+            tab.addEventListener("click", () => {
+                panels.forEach((p) => p.classList.add("hidden"));
+                tabs.forEach((t) => t.classList.remove("bg-blue-600", "text-white"));
+                tab.classList.add("bg-blue-600", "text-white");
+                document.querySelector("#" + tab.dataset.p).classList.remove("hidden");
+            });
+        });
+    </script>
+</body>
+</html>

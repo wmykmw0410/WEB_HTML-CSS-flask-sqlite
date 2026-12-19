@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>要素を削除する</title>
+</head>
+<body>
+    <ul id="list">
+        <li>りんご</li>
+        <li>みかん</li>
+    </ul>
+    <script>
+        const items = document.querySelectorAll("#list li");
+        items[0].remove();
+        console.log(document.querySelectorAll("#list li").length);
+    </script>
+</body>
+</html>

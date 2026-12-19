@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>問題2：画面の幅で出し分ける</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="mx-auto max-w-2xl space-y-4 px-4 py-6">
+        <!-- TODO 1：スマホ（767px以下）では隠して、タブレット以上（768px以上）で表示する（hidden と md:block） -->
+        <div class="rounded bg-blue-100 p-3 text-blue-800">タブレット以上の画面でだけ見えるメッセージ</div>
+
+        <!-- TODO 2：逆に、スマホでだけ表示して、タブレット以上では隠す（block と md:hidden） -->
+        <div class="rounded bg-yellow-100 p-3 text-yellow-800">スマホの画面でだけ見えるメッセージ</div>
+    </div>
+</body>
+</html>

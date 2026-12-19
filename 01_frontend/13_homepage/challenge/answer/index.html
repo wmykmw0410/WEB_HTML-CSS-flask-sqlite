@@ -3,77 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ホーム | 山田 太郎</title>
-    <!-- 13_homepage で追加：ブラウザのタブに表示するアイコン -->
-    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-    <!-- 13_homepage で追加：SNSでURLが共有されたときに表示される情報（OGP） -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="ホーム | 山田 太郎">
-    <meta property="og:description" content="Web開発を学習中の山田太郎のポートフォリオサイトです。">
-    <meta property="og:image" content="img/avatar.png">
-    <link rel="stylesheet" href="css/style.css">
+    <title>山田 太郎のポートフォリオ</title>
+    <meta name="description" content="Webの勉強で作った作品を、まとめています。">
+    <meta property="og:title" content="山田 太郎のポートフォリオ">
+    <meta property="og:description" content="Webの勉強で作った作品を、まとめています。">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%2374c0fc'/%3E%3C/svg%3E">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="index.html" class="site-name">Taro Yamada</a>
-            <!-- 10_js_render で追加：狭い画面でメニューを開閉するボタン -->
-            <button type="button" class="nav-toggle" id="nav-toggle">☰</button>
-            <nav>
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="index.html" class="current">ホーム</a></li>
-                    <li><a href="about.html">プロフィール</a></li>
-                    <li><a href="works.html">制作実績</a></li>
-                    <li><a href="contact.html">お問い合わせ</a></li>
-                </ul>
-            </nav>
+    <header class="mb-6 border-b bg-gray-100">
+        <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+            <h1 class="m-0 text-xl font-bold">山田 太郎の作品</h1>
+            <nav class="flex gap-4"><a class="text-blue-600 hover:underline" href="#list">作品</a><a class="text-blue-600 hover:underline" href="#contact">お問い合わせ</a></nav>
         </div>
     </header>
-
-    <main class="container">
-        <section class="hero">
-            <img src="img/avatar.png" alt="山田太郎のアイコン" class="avatar" width="160" height="160">
-            <div>
-                <h1>山田 太郎</h1>
-                <p class="lead">Webアプリを作れるようになるために、HTML・CSS・JavaScript・Pythonを勉強中です。</p>
-                <p>学んだことを作品にして、このサイトで公開しています。</p>
-                <a href="works.html" class="button">制作実績を見る</a>
-            </div>
-        </section>
-
-        <section>
-            <h2>できること</h2>
-            <ul class="skill-cards">
-                <li class="skill-card">
-                    <h3>HTML / CSS</h3>
-                    <p>意味の正しいHTMLと、スマホにも対応したレイアウトが書けます。</p>
-                </li>
-                <li class="skill-card">
-                    <h3>JavaScript</h3>
-                    <p>クリックや入力に反応する動きを付けたり、データから画面を作ったりできます。</p>
-                </li>
-                <li class="skill-card">
-                    <h3>Python / Flask</h3>
-                    <p>現在学習中。データベースを使ったWebアプリに挑戦しています。</p>
-                </li>
-            </ul>
-        </section>
-
-        <section>
-            <h2>お知らせ</h2>
-            <ul class="news">
-                <li><time datetime="2026-09-20">2026年9月20日</time> 制作実績に「メモ帳アプリ」を追加しました。</li>
-                <li><time datetime="2026-08-31">2026年8月31日</time> このサイトを公開しました。</li>
-            </ul>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <small>&copy; 2026 Taro Yamada</small>
+    <main class="mx-auto max-w-5xl px-4">
+        <div class="mb-4 flex gap-2">
+            <button class="rounded border border-blue-600 px-2 py-1 text-sm text-blue-600 hover:bg-blue-50" data-tag="">すべて</button>
+            <button class="rounded border border-blue-600 px-2 py-1 text-sm text-blue-600 hover:bg-blue-50" data-tag="JS">JS</button>
+            <button class="rounded border border-blue-600 px-2 py-1 text-sm text-blue-600 hover:bg-blue-50" data-tag="HTML">HTML</button>
         </div>
-    </footer>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" id="list"></div>
 
-    <script src="js/script.js"></script>
+        <h2 class="mt-10 mb-3 text-lg font-bold">お問い合わせ</h2>
+        <form id="contact" class="mb-10 max-w-md">
+            <label class="mb-3 block text-sm">お名前
+                <input class="mt-1 block w-full rounded border border-gray-300 px-3 py-2" type="text" name="name">
+            </label>
+            <label class="mb-3 block text-sm">メッセージ
+                <textarea class="mt-1 block w-full rounded border border-gray-300 px-3 py-2" name="message" rows="3"></textarea>
+            </label>
+            <p id="error" class="text-red-600"></p>
+            <button class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700" type="submit">送信</button>
+            <p id="result" class="mt-2 text-green-600"></p>
+        </form>
+    </main>
+    <script>
+        const works = [
+            { title: "電卓アプリ", tag: "JS", text: "四則演算ができる電卓。" },
+            { title: "ToDoリスト", tag: "JS", text: "タスクの追加と削除ができる。" },
+            { title: "自己紹介ページ", tag: "HTML", text: "HTMLとCSSだけで作ったページ。" },
+            { title: "天気カード", tag: "JS", text: "都市ごとの天気を表示する。" }
+        ];
+
+        function render(items) {
+            document.querySelector("#list").innerHTML = items.map((w) => `
+                <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                        <h3 class="font-bold">${w.title}</h3>
+                        <p class="my-2 text-gray-700">${w.text}</p>
+                        <span class="inline-block rounded bg-gray-600 px-2 py-0.5 text-xs text-white">${w.tag}</span>
+                    </div>`).join("");
+        }
+        render(works);
+
+        document.querySelectorAll("button[data-tag]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const tag = btn.dataset.tag;
+                render(tag === "" ? works : works.filter((w) => w.tag === tag));
+            });
+        });
+
+        const form = document.querySelector("#contact");
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const error = document.querySelector("#error");
+            const result = document.querySelector("#result");
+            result.textContent = "";
+            if (form.name.value.trim() === "") {
+                error.textContent = "お名前を入力してください";
+                return;
+            }
+            if (form.message.value.length < 10) {
+                error.textContent = "メッセージは10文字以上で入力してください";
+                return;
+            }
+            error.textContent = "";
+            result.textContent = "送信しました";
+        });
+    </script>
 </body>
 </html>

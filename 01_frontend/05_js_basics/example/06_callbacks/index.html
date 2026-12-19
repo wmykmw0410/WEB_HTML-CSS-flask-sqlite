@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>コールバック関数</title>
+</head>
+<body>
+    <h1>コールバック関数</h1>
+    <p>F12 → Console で、出力を確かめます。</p>
+    <script>
+        const nums = [1, 2, 3];
+        nums.forEach((n) => console.log(n * 2));
+        console.log(nums.map((n) => n * 2));
+        setTimeout(() => console.log("1秒後です"), 1000);
+    </script>
+</body>
+</html>

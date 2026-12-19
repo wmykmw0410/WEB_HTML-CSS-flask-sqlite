@@ -9,84 +9,81 @@
     <meta property="og:title" content="お問い合わせ | 山田 太郎">
     <meta property="og:description" content="山田太郎へのお問い合わせフォームです。">
     <meta property="og:image" content="img/avatar.png">
-    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- ダークテーマ：<html data-theme="dark"> のとき、dark: の付いたクラスが効く（JavaScriptが data-theme を付け外しする） -->
+    <style type="text/tailwindcss">
+        @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+    </style>
 </head>
-<body>
-    <!-- ヘッダー（全ページ共通）：上に固定し、スクロールすると影が付く。下端に読んだ量のバー -->
-    <header class="site-header" id="site-header">
-        <div class="container header-inner">
-            <a href="index.html" class="site-name">Taro Yamada</a>
+<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+    <!-- ヘッダー（全ページ共通）：sticky top-0 で上に固定。スマホ幅では、ボタンでメニューを開閉する（JavaScript） -->
+    <header class="sticky top-0 z-40 border-b border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900" id="site-header">
+        <div class="mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-2">
+            <a class="mr-auto text-lg font-bold" href="index.html">Taro Yamada</a>
             <!-- 表示設定のポップアップを開くボタン（popover） -->
-            <button type="button" class="icon-button settings-button" popovertarget="settings" data-tip="表示設定">⚙</button>
-            <!-- 狭い画面でメニューを開閉するボタン -->
-            <button type="button" class="nav-toggle" id="nav-toggle">☰</button>
-            <nav>
-                <ul class="nav-links" id="nav-links">
-                    <li><a href="index.html">ホーム</a></li>
-                    <li><a href="about.html">プロフィール</a></li>
-                    <li><a href="works.html">制作実績</a></li>
-                    <li><a href="contact.html" class="current">お問い合わせ</a></li>
+            <button type="button" class="rounded border border-gray-300 px-2 py-1 md:order-last dark:border-gray-600" popovertarget="settings" aria-label="表示設定">⚙</button>
+            <button type="button" class="rounded border border-gray-300 px-2 py-1 md:hidden dark:border-gray-600" id="nav-toggle" aria-label="メニュー">☰</button>
+            <nav class="order-last hidden w-full md:order-none md:block md:w-auto" id="nav-links">
+                <ul class="md:flex md:gap-1">
+                <li><a class="block rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800" href="index.html">ホーム</a></li>
+                <li><a class="block rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800" href="about.html">プロフィール</a></li>
+                <li><a class="block rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800" href="works.html">制作実績</a></li>
+                <li><a class="block rounded px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 font-bold text-blue-600 dark:text-blue-400" href="contact.html" aria-current="page">お問い合わせ</a></li>
                 </ul>
             </nav>
         </div>
-        <div class="progress" id="progress"></div>
+        <div class="h-[3px] w-0 bg-blue-600" id="progress"></div>
     </header>
 
     <!-- 表示設定（ポップアップ）：選んだテーマは localStorage に保存する -->
-    <div id="settings" class="settings-popup" popover>
-        <p class="settings-title">表示設定</p>
-        <label><input type="radio" name="theme" value="auto"> OSの設定に合わせる</label>
-        <label><input type="radio" name="theme" value="light"> ライト</label>
-        <label><input type="radio" name="theme" value="dark"> ダーク</label>
+    <div id="settings" popover class="rounded-lg border border-gray-200 dark:border-gray-700 bg-white p-4 text-gray-900 shadow-lg dark:bg-gray-800 dark:text-gray-100" style="inset:auto; top:60px; right:12px; margin:0">
+        <p class="mb-2 font-bold">表示設定</p>
+        <label class="block"><input type="radio" name="theme" value="auto"> OSの設定に合わせる</label>
+        <label class="block"><input type="radio" name="theme" value="light"> ライト</label>
+        <label class="block"><input type="radio" name="theme" value="dark"> ダーク</label>
     </div>
 
-    <main class="container">
-        <h1>お問い合わせ</h1>
-        <p>お仕事のご相談や作品へのご感想は、こちらからお送りください。</p>
+    <main class="mx-auto max-w-4xl px-4">
+        <h1 class="my-6 text-2xl font-bold">お問い合わせ</h1>
+        <p class="mb-4">お仕事のご相談や作品へのご感想は、こちらからお送りください。</p>
 
-        <form class="contact-form fade-in" id="contact-form" action="#" method="post" novalidate>
-            <div class="field">
-                <label for="name">お名前（必須）</label>
-                <input id="name" type="text" name="name" required maxlength="50" autocomplete="name">
-                <p class="error" id="name-error"></p>
+        <form data-fade class="translate-y-3 opacity-0 transition duration-700 max-w-xl" id="contact-form" action="#" method="post" novalidate>
+            <div class="mb-4">
+                <label class="block" for="name">お名前（必須）</label>
+                <input class="mt-1 block w-full rounded border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-800" id="name" type="text" name="name" required maxlength="50" autocomplete="name">
+                <p class="mt-1 text-sm text-red-600" id="name-error"></p>
             </div>
-
-            <div class="field">
-                <label for="email">メールアドレス（必須）</label>
-                <input id="email" type="email" name="email" required autocomplete="email">
-                <p class="error" id="email-error"></p>
+            <div class="mb-4">
+                <label class="block" for="email">メールアドレス（必須）</label>
+                <input class="mt-1 block w-full rounded border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-800" id="email" type="email" name="email" required autocomplete="email">
+                <p class="mt-1 text-sm text-red-600" id="email-error"></p>
             </div>
-
-            <div class="field">
-                <label for="category">お問い合わせ種別</label>
-                <select id="category" name="category">
+            <div class="mb-4">
+                <label class="block" for="category">お問い合わせ種別</label>
+                <select class="mt-1 block w-full rounded border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-800" id="category" name="category">
                     <option value="work">お仕事のご相談</option>
                     <option value="feedback">作品へのご感想</option>
                     <option value="other">その他</option>
                 </select>
             </div>
-
-            <div class="field">
-                <label for="message">メッセージ（必須・10文字以上）</label>
-                <textarea id="message" name="message" rows="6" required minlength="10" maxlength="1000"></textarea>
-                <p class="char-count"><span id="message-count">0</span> / 1000文字</p>
-                <p class="error" id="message-error"></p>
+            <div class="mb-4">
+                <label class="block" for="message">メッセージ（必須・10文字以上）</label>
+                <textarea class="mt-1 block w-full rounded border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-gray-800" id="message" name="message" rows="6" required minlength="10" maxlength="1000"></textarea>
+                <p class="mt-1 text-right text-sm text-gray-600 dark:text-gray-400"><span id="message-count">0</span> / 1000文字</p>
+                <p class="mt-1 text-sm text-red-600" id="message-error"></p>
             </div>
-
-            <button type="submit" class="button">送信する</button>
+            <button type="submit" class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">送信する</button>
         </form>
     </main>
 
     <!-- 送信後の通知（ポップアップ）：3秒で自動的に消える -->
-    <div class="toast" id="toast" popover="manual" role="status"></div>
+    <div id="toast" popover="manual" role="status" class="rounded-lg bg-green-600 px-4 py-3 text-white shadow-lg" style="inset:auto; bottom:24px; left:50%; transform:translateX(-50%); margin:0"></div>
 
     <!-- トップへ戻るボタン：300px スクロールしたら表示する -->
-    <button type="button" class="to-top" id="to-top" hidden>↑</button>
+    <button type="button" class="fixed bottom-4 right-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700" id="to-top" hidden>↑</button>
 
-    <footer class="site-footer">
-        <div class="container">
-            <small>&copy; 2026 Taro Yamada</small>
-        </div>
+    <footer class="mt-12 border-t border-gray-200 dark:border-gray-700 py-4 text-center text-sm text-gray-600 dark:text-gray-400">
+        <small>&copy; 2026 Taro Yamada</small>
     </footer>
 
     <!-- common.js：全ページ共通の動き ／ ページごとのファイル：そのページだけの動き -->

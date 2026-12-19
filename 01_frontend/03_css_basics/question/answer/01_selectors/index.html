@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>解答1：classで通知の見た目を作る</title>
+    <style>
+        body { font-family: sans-serif; margin: 24px; }
+
+        .notice {
+            background: #fff3bf;
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        #title {
+            color: crimson;
+        }
+
+        /* 子孫セレクタ：.notice の中の p だけに当たる */
+        .notice p {
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="notice">
+        <h2 id="title">お知らせ</h2>
+        <p>メンテナンスのため、日曜の夜は停止します。</p>
+    </div>
+</body>
+</html>

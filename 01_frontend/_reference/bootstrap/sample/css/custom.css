@@ -1,0 +1,9 @@
+/* Bootstrapに無いものだけを、自分で書く */
+
+/* ふわっと表示：画面に入ったら、JavaScriptが visible を付ける */
+.fade-in { opacity: 0; transform: translateY(12px); transition: opacity 0.6s, transform 0.6s; }
+.fade-in.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .fade-in { opacity: 1; transform: none; transition: none; } }
+
+/* ヘッダーの下端の、読んだ量のバー（幅は JavaScript が変える） */
+.read-progress { height: 3px; width: 0; background: var(--bs-primary); }

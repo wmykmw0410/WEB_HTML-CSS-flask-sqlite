@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>要素を探す方法</title>
+</head>
+<body>
+    <ul>
+        <li class="item">りんご</li>
+        <li class="item">みかん</li>
+        <li class="item">ぶどう</li>
+    </ul>
+    <script>
+        const first = document.querySelector(".item");        // 最初の1つ
+        const all = document.querySelectorAll(".item");        // すべて
+        const byId = document.getElementById("nothing");       // 無いので null
+        console.log(first.textContent, all.length, byId);
+        all.forEach((li) => { li.textContent += " ✔"; });
+    </script>
+</body>
+</html>

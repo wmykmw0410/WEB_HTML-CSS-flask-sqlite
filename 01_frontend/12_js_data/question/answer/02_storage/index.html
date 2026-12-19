@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>解答2：メモを保存して、復元する</title>
+</head>
+<body>
+    <textarea id="memo" rows="4" cols="30" placeholder="メモ"></textarea>
+    <p>ページを再読み込みしても、残ります。</p>
+    <script>
+        const memo = document.querySelector("#memo");
+
+        memo.value = localStorage.getItem("memo") || "";
+
+        memo.addEventListener("input", () => {
+            localStorage.setItem("memo", memo.value);
+        });
+    </script>
+</body>
+</html>

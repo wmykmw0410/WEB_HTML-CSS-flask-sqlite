@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>表示と非表示</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="mx-auto max-w-2xl px-4 py-6">
+        <span class="mb-1 block border">block：横幅いっぱい</span>
+        <span class="mr-1 inline-block border">inline-block</span>
+        <span class="mr-1 inline-block border">横に並ぶ</span>
+        <span class="hidden">hidden：見えない</span>
+        <div class="mt-4 hidden border md:block">画面が768px以上のときだけ表示される</div>
+    </div>
+</body>
+</html>

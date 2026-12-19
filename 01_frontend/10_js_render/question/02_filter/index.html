@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>問題2：タグで絞り込む</title>
+</head>
+<body>
+    <button data-tag="">すべて</button>
+    <button data-tag="JS">JS</button>
+    <ul id="list"></ul>
+    <script>
+        const works = [
+            { title: "電卓アプリ", tag: "JS" },
+            { title: "ToDoリスト", tag: "JS" },
+            { title: "自己紹介ページ", tag: "HTML" }
+        ];
+
+        // TODO 1：render(items)：渡された配列から <li>タイトル</li> を作り、#list に入れる
+        function render(items) {
+        }
+        render(works);
+
+        // TODO 2：「JS」ボタンで、tag が "JS" のものだけを render する
+        // TODO 3：「すべて」ボタンで、全件を render する
+        //        ヒント：ボタンの data-tag を、btn.dataset.tag で読む
+
+    </script>
+</body>
+</html>

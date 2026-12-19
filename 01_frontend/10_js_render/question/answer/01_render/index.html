@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>解答1：データから一覧を作る</title>
+</head>
+<body>
+    <ul id="list"></ul>
+    <script>
+        const books = [
+            { title: "JavaScript入門", price: 2200 },
+            { title: "HTMLの本", price: 1800 },
+            { title: "CSSの本", price: 2000 }
+        ];
+
+        const html = books.map((b) => `<li>${b.title}（${b.price}円）</li>`).join("");
+        document.querySelector("#list").innerHTML = html;
+    </script>
+</body>
+</html>

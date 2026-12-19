@@ -1,28 +1,39 @@
-/* 06_js_dom_basics：HTML → DOM ツリー → 画面。getElementById / querySelector は、ツリーから探す */
+/* 06_js_dom_basics：書き換えて画面が変わる部品 */
 (function () {
-  const { h, $, put } = WB;
-  const tree = [
-    ["html", [["head", [["title", []]]], ["body", [["h1#title", []], ["p.lead", []], ["ul#list", [["li.item", []], ["li.item", []], ["li.item", []]]]]]]]
-  ];
-  const draw = (nodes) => `<ul class="${nodes === tree ? "dt-tree" : ""}">${nodes.map(([n, kids]) => `<li><span class="dt-node" data-n="${n}">${n.replace(/^(\w+)(#.*|\..*)?$/, (m, tag, rest) => `&lt;${tag}${rest ? (rest[0] === "#" ? ` id="${rest.slice(1)}"` : ` class="${rest.slice(1)}"`) : ""}&gt;`)}</span>${kids.length ? draw(kids) : ""}</li>`).join("")}</ul>`;
-  const queries = [
-    { q: "document.getElementById('title')", sel: "h1#title", ret: "要素が <b>1つ</b>（<code>&lt;h1&gt;</code>）" },
-    { q: "document.querySelector('.lead')", sel: "p.lead", ret: "要素が <b>1つ</b>（<code>&lt;p&gt;</code>）" },
-    { q: "document.querySelector('li')", sel: "li.item:first", ret: "<b>最初の1つだけ</b>（<code>&lt;li&gt;</code>）" },
-    { q: "document.querySelectorAll('.item')", sel: "li.item", ret: "要素が <b>3つ</b>（NodeList）。<code>forEach</code> で1つずつ使う" },
-    { q: "document.getElementById('nothing')", sel: "", ret: "見つからない → <b>null</b>（このあと <code>.textContent</code> を書くとエラーになる）" }
-  ];
-  const el = h(`<div class="wb"><div class="wb-title">🌳 図で見る：ブラウザは、HTMLを「DOMツリー」にして持っている</div>
-    <div class="dt-pipe"><span class="step">📄 HTML ファイル</span><span class="arrow">→ ブラウザが読む →</span><span class="step">🌳 DOM ツリー</span><span class="arrow">→ CSS を当てて配置 →</span><span class="step">🖼️ 画面</span><span class="arrow">／ JavaScript は、<b>DOMツリーを書き換えて</b>画面を変える</span></div>
-    <div class="wb-pg"><div class="wb-pg-ctl"><b style="font-size:14px">▼ 要素を探してみよう</b>${queries.map((q, i) => `<button class="dt-q" data-i="${i}" style="text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;padding:4px 8px;border:2px solid #adb5bd;border-radius:8px;background:#fff;cursor:pointer">${q.q}</button>`).join("")}</div>
-      <div class="wb-pg-out">${draw(tree)}<div class="dt-ret wb-note">👆 ボタンを押すと、ツリーのどの要素が見つかるかが光ります</div></div></div></div>`);
-  el.querySelectorAll(".dt-q").forEach((b) => (b.onclick = () => {
-    const q = queries[+b.dataset.i];
-    el.querySelectorAll(".dt-node").forEach((n) => n.classList.remove("hit"));
-    const first = q.sel.endsWith(":first"), sel = q.sel.replace(":first", "");
-    const hits = [...el.querySelectorAll(".dt-node")].filter((n) => sel && n.dataset.n === sel);
-    (first ? hits.slice(0, 1) : hits).forEach((n) => n.classList.add("hit"));
-    el.querySelector(".dt-ret").innerHTML = `<code>${q.q}</code> の結果：${q.ret}`;
-  }));
-  put(1, el, "top");
+  const { put, playground, stepper, explorer } = WB;
+
+  WB.tryits({
+ "t1": {
+  "title": "✏️ 探して、書き換えてみよう",
+  "html": "<h1 id=\"title\">もとの見出し</h1>\n<p class=\"lead\">もとの文章です。</p>",
+  "js": "const title = document.querySelector(\"#title\");\ntitle.textContent = \"新しい見出し\";\n\nconst lead = document.querySelector(\".lead\");\nlead.textContent = \"文章も書き換えました。\";",
+  "height": 100,
+  "note": "文字を変えて、「▶ 実行」を押します。セレクタを間違えると、Consoleにエラーが出ます。"
+ },
+ "t2": {
+  "title": "✏️ 1つ探す・まとめて探す",
+  "html": "<ul>\n  <li class=\"item\">りんご</li>\n  <li class=\"item\">みかん</li>\n  <li class=\"item\">ぶどう</li>\n</ul>",
+  "js": "const first = document.querySelector(\".item\");\nfirst.textContent = \"【最初】\" + first.textContent;\n\nconst all = document.querySelectorAll(\".item\");\nconsole.log(all.length);\nall.forEach((li) => {\n  li.textContent = li.textContent + \" ✔\";\n});",
+  "height": 130
+ },
+ "t3": {
+  "title": "✏️ class を付け外ししてみよう",
+  "html": "<style>.box{padding:10px;border:2px solid #74c0fc;border-radius:8px;margin:6px 0}.active{background:#ffd8a8;font-weight:bold}.hidden{display:none}</style>\n<div class=\"box\" id=\"a\">箱A</div>\n<div class=\"box hidden\" id=\"b\">箱B（最初は隠れている）</div>\n<div class=\"box\" id=\"c\">箱C</div>",
+  "js": "const a = document.querySelector(\"#a\");\nconst b = document.querySelector(\"#b\");\n\na.classList.add(\"active\");        // 目立たせる\nb.classList.remove(\"hidden\");     // 現す\nconsole.log(a.classList.contains(\"active\"));",
+  "height": 170
+ },
+ "t4": {
+  "title": "✏️ 文字と属性を書き換える",
+  "html": "<a id=\"link\" href=\"https://example.com\">リンク</a>\n<p><img id=\"pic\" alt=\"青い四角\" width=\"60\" height=\"40\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Crect width='60' height='40' fill='%2374c0fc'/%3E%3C/svg%3E\"></p>",
+  "js": "const link = document.querySelector(\"#link\");\nlink.textContent = \"MDNを開く\";\nlink.href = \"https://developer.mozilla.org/ja/\";\n\nconst pic = document.querySelector(\"#pic\");\npic.alt = \"書き換えた説明\";\nconsole.log(pic.getAttribute(\"alt\"));",
+  "height": 110
+ },
+ "t5": {
+  "title": "✏️ わざとエラーを出して、メッセージを読もう",
+  "html": "<p id=\"msg\">メッセージ</p>",
+  "js": "const el = document.querySelector(\"#massage\");   // 綴りが違う（msg が正しい）\nconsole.log(el);                                   // null と出る\nel.textContent = \"書き換え\";                       // ここでエラーになる",
+  "height": 60,
+  "note": "Consoleに出るエラーを読んで、<code>#massage</code>を<code>#msg</code>に直して、もう一度実行します。"
+ }
+});
 })();

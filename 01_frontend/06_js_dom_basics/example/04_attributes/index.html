@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>文字と属性を書き換える</title>
+</head>
+<body>
+    <a id="link" href="https://example.com">リンク</a>
+    <script>
+        const link = document.querySelector("#link");
+        link.textContent = "MDNを開く";
+        link.href = "https://developer.mozilla.org/ja/";
+        console.log(link.getAttribute("href"));
+    </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ホーム | 山田 太郎</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ホーム | 山田 太郎">
+    <meta property="og:description" content="Web開発を学習中の山田太郎のポートフォリオサイトです。">
+    <meta property="og:image" content="img/avatar.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自分で書くCSSは、この1枚だけ（Bootstrapにないもの：ふわっと表示・読んだ量のバー） -->
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <!-- ヘッダー（全ページ共通）：sticky-top で上に固定。スマホ幅では、ボタンでメニューが開閉する（JavaScript不要） -->
+    <header class="sticky-top bg-body border-bottom" id="site-header">
+        <nav class="navbar navbar-expand-md">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Taro Yamada</a>
+                <div class="d-flex gap-2 ms-auto order-md-last">
+                    <!-- 表示設定のポップアップを開くボタン（popover） -->
+                    <button type="button" class="btn btn-outline-secondary btn-sm" popovertarget="settings" aria-label="表示設定">⚙</button>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-links" aria-label="メニュー"><span class="navbar-toggler-icon"></span></button>
+                </div>
+                <div class="collapse navbar-collapse" id="nav-links">
+                    <ul class="navbar-nav ms-md-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">プロフィール</a></li>
+                    <li class="nav-item"><a class="nav-link" href="works.html">制作実績</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">お問い合わせ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="read-progress" id="progress"></div>
+    </header>
+
+    <!-- 表示設定（ポップアップ）：選んだテーマは localStorage に保存する -->
+    <div id="settings" popover class="border rounded p-3 shadow bg-body text-body" style="inset:auto; top:60px; right:12px; margin:0">
+        <p class="fw-bold mb-2">表示設定</p>
+        <div class="form-check"><label class="form-check-label"><input class="form-check-input" type="radio" name="theme" value="auto"> OSの設定に合わせる</label></div>
+        <div class="form-check"><label class="form-check-label"><input class="form-check-input" type="radio" name="theme" value="light"> ライト</label></div>
+        <div class="form-check"><label class="form-check-label"><input class="form-check-input" type="radio" name="theme" value="dark"> ダーク</label></div>
+    </div>
+
+    <main class="container">
+        <section class="row align-items-center g-4 py-5 fade-in">
+            <div class="col-auto">
+                <img src="img/avatar.png" alt="山田太郎のアイコン" class="rounded-circle" width="160" height="160">
+            </div>
+            <div class="col-md">
+                <h1 class="display-5 fw-bold">山田 太郎</h1>
+                <p class="lead">Webアプリを作れるようになるために、HTML・CSS・JavaScript・Pythonを勉強中です。</p>
+                <p>学んだことを作品にして、このサイトで公開しています。</p>
+                <a href="works.html" class="btn btn-primary">制作実績を見る</a>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="h4 mb-3">作品のピックアップ</h2>
+            <!-- スライドショー：Bootstrapの carousel。中身は data/works.json から JavaScript で作る -->
+            <div id="slideshow" class="carousel slide fade-in">
+                <div class="carousel-indicators" id="dots"></div>
+                <div class="carousel-inner rounded" id="slides"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#slideshow" data-bs-slide="prev" aria-label="前へ"><span class="carousel-control-prev-icon"></span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#slideshow" data-bs-slide="next" aria-label="次へ"><span class="carousel-control-next-icon"></span></button>
+            </div>
+            <p class="text-body-secondary mt-2" id="slides-status">読み込み中…</p>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="h4 mb-3">できること</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-3">
+                <div class="col fade-in"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">HTML / CSS</h3><p class="card-text">意味の正しいHTMLと、スマホにも対応したレイアウトが書けます。</p></div></div></div>
+                <div class="col fade-in"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">JavaScript</h3><p class="card-text">タブ・モーダル・スライドショーなどの動きを付けたり、データから画面を作ったりできます。</p></div></div></div>
+                <div class="col fade-in"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">Python / Flask</h3><p class="card-text">現在学習中。データベースを使ったWebアプリに挑戦しています。</p></div></div></div>
+            </div>
+        </section>
+
+        <section class="fade-in">
+            <h2 class="h4 mb-3">お知らせ</h2>
+            <ul class="list-group">
+                <li class="list-group-item"><time datetime="2026-10-01" class="text-body-secondary me-2">2026年10月1日</time> サイトにタブ・モーダル・スライドショーを追加しました。</li>
+                <li class="list-group-item"><time datetime="2026-09-20" class="text-body-secondary me-2">2026年9月20日</time> 制作実績に「メモ帳アプリ」を追加しました。</li>
+                <li class="list-group-item"><time datetime="2026-08-31" class="text-body-secondary me-2">2026年8月31日</time> このサイトを公開しました。</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- トップへ戻るボタン：300px スクロールしたら表示する -->
+    <button type="button" class="btn btn-primary position-fixed bottom-0 end-0 m-3" id="to-top" hidden>↑</button>
+
+    <footer class="border-top py-3 mt-5 text-center text-body-secondary">
+        <small>&copy; 2026 Taro Yamada</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- common.js：全ページ共通の動き ／ ページごとのファイル：そのページだけの動き -->
+    <script src="js/common.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>解答1：探して、書き換える</title>
+</head>
+<body>
+    <h1 id="title">もとの見出し</h1>
+    <p class="lead">もとの文章です。</p>
+    <ul>
+        <li class="item">りんご</li>
+        <li class="item">みかん</li>
+        <li class="item">ぶどう</li>
+    </ul>
+    <script>
+        document.querySelector("#title").textContent = "こんにちは";
+
+        document.querySelector(".lead").textContent = "JSで書き換えました";
+
+        document.querySelectorAll(".item").forEach((li) => {
+            li.textContent = li.textContent + " ✔";
+        });
+    </script>
+</body>
+</html>

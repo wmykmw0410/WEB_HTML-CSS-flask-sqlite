@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>探して、書き換える</title>
+</head>
+<body>
+    <h1 id="title">もとの見出し</h1>
+    <p class="lead">もとの文章です。</p>
+    <script>
+        const title = document.querySelector("#title");
+        title.textContent = "新しい見出し";
+        document.querySelector(".lead").textContent = "文章も書き換えました。";
+    </script>
+</body>
+</html>

@@ -1,9 +1,9 @@
 /*
 contact.js：お問い合わせ（contact.html）の動き
 
-    1. 文字数カウンター … 07_js_events 2節
-    2. 入力チェック     … submit・preventDefault（08_js_forms 1・2節）
-    3. 送信後の通知     … ポップアップ（popover="manual"）と setTimeout（11_js_ui 2節）
+    1. 文字数カウンター … input イベント
+    2. 入力チェック     … submit・preventDefault。エラーは、赤い文字と赤い枠で見せる
+    3. 送信後の通知     … ポップアップ（popover="manual"）と setTimeout
 */
 
 const contactForm = document.getElementById('contact-form');
@@ -30,7 +30,8 @@ if (contactForm) {
     // ============================================================
     const showError = (input, text) => {
         document.getElementById(`${input.id}-error`).textContent = text;
-        input.classList.toggle('invalid', text !== '');
+        input.classList.toggle('border-red-500', text !== '');
+        input.classList.toggle('invalid', text !== '');   // 「エラーのある欄」を探すための目印
     };
 
     // ============================================================

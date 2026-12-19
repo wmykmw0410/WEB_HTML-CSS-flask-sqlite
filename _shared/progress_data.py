@@ -20,6 +20,7 @@ SECTIONS = [
     ("フロントエンド編", chapter_dirs("01_frontend", "[01][0-9]_*") + [ROOT / "01_frontend/00_my_homepage"]),
     # api・deploy は、00_docs/ に移動した（バックエンド編の続きとして、ここに並べる）
     ("バックエンド編", [ROOT / "02_backend/08_sample_site"] + chapter_dirs("02_backend", "0[1-7]_*") + [ROOT / "00_docs/api", ROOT / "00_docs/deploy", ROOT / "02_backend/00_my_app"]),
+    ("データ分析編", chapter_dirs("03_data_analysis", "0[1-7]_*")),
 ]
 
 
@@ -86,7 +87,6 @@ def main():
     for name, dirs in SECTIONS:
         chapters = [{"id": d.name, "dir": str(d.relative_to(ROOT)), "title": title_of(d), "page": (d / "src/index.html").exists(), "groups": groups_of(d)} for d in dirs if d.is_dir()]
         data.append({"name": name, "chapters": chapters})
-    (ROOT / "readme").mkdir(exist_ok=True)
     (ROOT / "roadmap/progress.js").write_text("/* 各章のフォルダから自動生成（_shared/progress_data.py）。直接は編集しない */\nconst PROGRESS = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     n = sum(len(g["items"]) for s in data for c in s["chapters"] for g in c["groups"])
     print("roadmap/progress.js:", sum(len(s["chapters"]) for s in data), "章,", n, "項目")

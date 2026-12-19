@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>解答1：JSONを読み込んで、一覧を作る</title>
+</head>
+<body>
+    <p>※ サーバー経由で開きます（Live Server など）。</p>
+    <ul id="list"></ul>
+    <script>
+        async function load() {
+            const response = await fetch("books.json");
+            const books = await response.json();
+            document.querySelector("#list").innerHTML = books.map((b) => `<li>${b.title}（${b.price}円）</li>`).join("");
+        }
+        load();
+    </script>
+</body>
+</html>

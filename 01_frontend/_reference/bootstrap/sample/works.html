@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>制作実績 | 山田 太郎</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="制作実績 | 山田 太郎">
+    <meta property="og:description" content="山田太郎の制作実績の一覧です。">
+    <meta property="og:image" content="img/avatar.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自分で書くCSSは、この1枚だけ（Bootstrapにないもの：ふわっと表示・読んだ量のバー） -->
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <!-- ヘッダー（全ページ共通）：sticky-top で上に固定。スマホ幅では、ボタンでメニューが開閉する（JavaScript不要） -->
+    <header class="sticky-top bg-body border-bottom" id="site-header">
+        <nav class="navbar navbar-expand-md">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Taro Yamada</a>
+                <div class="d-flex gap-2 ms-auto order-md-last">
+                    <!-- 表示設定のポップアップを開くボタン（popover） -->
+                    <button type="button" class="btn btn-outline-secondary btn-sm" popovertarget="settings" aria-label="表示設定">⚙</button>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-links" aria-label="メニュー"><span class="navbar-toggler-icon"></span></button>
+                </div>
+                <div class="collapse navbar-collapse" id="nav-links">
+                    <ul class="navbar-nav ms-md-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">プロフィール</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="works.html" aria-current="page">制作実績</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">お問い合わせ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="read-progress" id="progress"></div>
+    </header>
+
+    <!-- 表示設定（ポップアップ）：選んだテーマは localStorage に保存する -->
+    <div id="settings" popover class="border rounded p-3 shadow bg-body text-body" style="inset:auto; top:60px; right:12px; margin:0">
+        <p class="fw-bold mb-2">表示設定</p>
+        <div class="form-check"><label class="form-check-label"><input class="form-check-input" type="radio" name="theme" value="auto"> OSの設定に合わせる</label></div>
+        <div class="form-check"><label class="form-check-label"><input class="form-check-input" type="radio" name="theme" value="light"> ライト</label></div>
+        <div class="form-check"><label class="form-check-label"><input class="form-check-input" type="radio" name="theme" value="dark"> ダーク</label></div>
+    </div>
+
+    <main class="container">
+        <h1 class="h2 my-4">制作実績</h1>
+        <p>これまでに作った作品です。カードを押すと、詳しい説明が表示されます。</p>
+
+        <div class="btn-group mb-4" id="filters" role="group" aria-label="絞り込み">
+            <button type="button" class="btn btn-outline-primary active" data-tag="all">すべて</button>
+            <button type="button" class="btn btn-outline-primary" data-tag="HTML/CSS">HTML/CSS</button>
+            <button type="button" class="btn btn-outline-primary" data-tag="JavaScript">JavaScript</button>
+            <button type="button" class="btn btn-outline-primary" data-tag="Python">Python</button>
+        </div>
+        <!-- カードは data/works.json を読み込んで JavaScript で作る -->
+        <p class="text-body-secondary" id="works-status">読み込み中…</p>
+        <div class="row row-cols-1 row-cols-md-2 g-3" id="works-list"></div>
+    </main>
+
+    <!-- 作品の詳細（Bootstrapのモーダル） -->
+    <div class="modal fade" id="work-dialog" tabindex="-1" aria-labelledby="dialog-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <p class="text-body-secondary small mb-0" id="dialog-date"></p>
+                        <h2 class="modal-title h5" id="dialog-title"></h2>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-2" id="dialog-tags"></div>
+                    <p id="dialog-detail"></p>
+                    <h3 class="h6">工夫した点</h3>
+                    <ul id="dialog-points"></ul>
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-primary" data-bs-dismiss="modal">閉じる</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- トップへ戻るボタン：300px スクロールしたら表示する -->
+    <button type="button" class="btn btn-primary position-fixed bottom-0 end-0 m-3" id="to-top" hidden>↑</button>
+
+    <footer class="border-top py-3 mt-5 text-center text-body-secondary">
+        <small>&copy; 2026 Taro Yamada</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- common.js：全ページ共通の動き ／ ページごとのファイル：そのページだけの動き -->
+    <script src="js/common.js"></script>
+    <script src="js/works.js"></script>
+</body>
+</html>

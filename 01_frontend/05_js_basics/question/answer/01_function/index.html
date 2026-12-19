@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>解答1：関数を作る</title>
+</head>
+<body>
+    <h1>解答1：関数を作る</h1>
+    <p>F12 → Console で、出力を確かめます。</p>
+    <script>
+
+        // TODO 1：n を2倍にして返す関数 double
+        function double(n) {
+            return n * 2;
+        }
+
+        // TODO 2：「こんにちは、○○さん」を返す関数 greet（テンプレートリテラルで）
+        const greet = (name) => `こんにちは、${name}さん`;
+
+        // ---- 確認（変更しません）----
+        console.log(double(4));        // 期待：8
+        console.log(greet("田中"));    // 期待：こんにちは、田中さん
+    </script>
+</body>
+</html>

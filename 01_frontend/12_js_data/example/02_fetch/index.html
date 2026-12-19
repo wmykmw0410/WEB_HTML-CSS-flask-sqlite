@@ -3,33 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>2. fetch()でJSONを読み込む</title>
-    <style>
-        body { font-family: sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #262b33; }
-        .buttons button { margin-right: 8px; padding: 6px 14px; }
-        .status { color: #6b7280; }
-        .status.error { color: #d14343; font-weight: bold; }
-        .memo { border: 1px solid #e1e5eb; border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
-        .memo h2 { font-size: 1rem; margin: 0 0 4px; }
-        .memo p { margin: 0; color: #6b7280; font-size: 0.9rem; }
-        .tag { font-size: 0.75rem; color: #3f6fd1; }
-    </style>
+    <title>fetchで読み込む</title>
 </head>
 <body>
-    <h1>fetch()でJSONを読み込む</h1>
-    <p>
-        このページは <code>python -m http.server</code> で起動したサーバー経由で開いてください
-        （ファイルを直接開くと、ブラウザの制限で <code>fetch()</code> が失敗します）。
-    </p>
-
-    <div class="buttons">
-        <button type="button" id="load">data/memos.json を読み込む</button>
-        <button type="button" id="load-missing">存在しないファイルを読み込む</button>
-    </div>
-
-    <p class="status" id="status"></p>
-    <div id="memo-list"></div>
-
-    <script src="script.js"></script>
+    <p>※ サーバー経由で開きます（Live Server など）。</p>
+    <ul id="list"></ul>
+    <p id="error" style="color: crimson"></p>
+    <script>
+        async function load() {
+            try {
+                const response = await fetch("works.json");
+                if (!response.ok) {
+                    throw new Error("読み込みに失敗しました");
+                }
+                const works = await response.json();
+                document.querySelector("#list").innerHTML = works.map((w) => `<li>${w.title}（${w.tag}）</li>`).join("");
+            } catch (error) {
+                document.querySelector("#error").textContent = "エラー：" + error.message;
+            }
+        }
+        load();
+    </script>
 </body>
 </html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>セレクタ</title>
+    <style>
+        p       { color: #333; }                 /* 要素名 */
+        .note   { background: #fff3bf; }         /* class */
+        #title  { color: crimson; }              /* id */
+        .card p { font-weight: bold; }           /* 子孫 */
+    </style>
+</head>
+<body>
+    <h2 id="title">idを付けた見出し</h2>
+    <p>ふつうの段落</p>
+    <p class="note">classを付けた段落</p>
+    <p class="note warning">classを2つ付けた段落</p>
+    <div class="card"><p>.card の中の段落</p></div>
+</body>
+</html>

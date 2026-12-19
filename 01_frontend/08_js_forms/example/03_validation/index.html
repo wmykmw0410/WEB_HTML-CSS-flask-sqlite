@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>入力をチェックする</title>
+</head>
+<body>
+    <form id="f">
+        <div><label>お名前 <input type="text" name="name"></label></div>
+        <div><label>メッセージ <textarea name="message" rows="3"></textarea></label></div>
+        <button type="submit">送信</button>
+    </form>
+    <p id="error" style="color: crimson"></p>
+    <p id="result"></p>
+    <script>
+        const form = document.querySelector("#f");
+        const error = document.querySelector("#error");
+        const result = document.querySelector("#result");
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            result.textContent = "";
+            if (form.name.value.trim() === "") {
+                error.textContent = "お名前を入力してください";
+                return;
+            }
+            if (form.message.value.length < 10) {
+                error.textContent = "メッセージは10文字以上で入力してください";
+                return;
+            }
+            error.textContent = "";
+            result.textContent = "送信しました";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>プロフィール | 山田 太郎</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="プロフィール | 山田 太郎">
+    <meta property="og:description" content="山田太郎のプロフィールです。">
+    <meta property="og:image" content="img/avatar.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 自分で書くCSSは、この1枚だけ（Bootstrapにないもの：ふわっと表示・読んだ量のバー） -->
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body>
+    <!-- ヘッダー（全ページ共通）：sticky-top で上に固定。スマホ幅では、ボタンでメニューが開閉する（JavaScript不要） -->
+    <header class="sticky-top bg-body border-bottom" id="site-header">
+        <nav class="navbar navbar-expand-md">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">Taro Yamada</a>
+                <div class="d-flex gap-2 ms-auto order-md-last">
+                    <!-- 表示設定のポップアップを開くボタン（popover） -->
+                    <button type="button" class="btn btn-outline-secondary btn-sm" popovertarget="settings" aria-label="表示設定">⚙</button>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-links" aria-label="メニュー"><span class="navbar-toggler-icon"></span></button>
+                </div>
+                <div class="collapse navbar-collapse" id="nav-links">
+                    <ul class="navbar-nav ms-md-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">ホーム</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="about.html" aria-current="page">プロフィール</a></li>
+                    <li class="nav-item"><a class="nav-link" href="works.html">制作実績</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">お問い合わせ</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="read-progress" id="progress"></div>
+    </header>
+
+    <!-- 表示設定（ポップアップ）：選んだテーマは localStorage に保存する -->
+    <div id="settings" popover class="border rounded p-3 shadow bg-body text-body" style="inset:auto; top:60px; right:12px; margin:0">
+        <p class="fw-bold mb-2">表示設定</p>
+        <div class="form-check"><label class="form-check-label"><input class="form-check-input" type="radio" name="theme" value="auto"> OSの設定に合わせる</label></div>
+        <div class="form-check"><label class="form-check-label"><input class="form-check-input" type="radio" name="theme" value="light"> ライト</label></div>
+        <div class="form-check"><label class="form-check-label"><input class="form-check-input" type="radio" name="theme" value="dark"> ダーク</label></div>
+    </div>
+
+    <main class="container">
+        <h1 class="h2 my-4">プロフィール</h1>
+
+        <!-- タブ切り替え：Bootstrapの nav-tabs。data-bs- の属性だけで動く（JavaScript不要） -->
+        <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#panel-basic" type="button" role="tab">基本情報</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#panel-skills" type="button" role="tab">スキル</button></li>
+            <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#panel-history" type="button" role="tab">経歴</button></li>
+        </ul>
+        <div class="tab-content border border-top-0 rounded-bottom p-4">
+            <section class="tab-pane fade show active" id="panel-basic" role="tabpanel">
+                <h2 class="h4">基本情報</h2>
+                <dl class="row">
+                    <dt class="col-sm-3">名前</dt><dd class="col-sm-9">山田 太郎（やまだ たろう）</dd>
+                    <dt class="col-sm-3">住まい</dt><dd class="col-sm-9">東京都</dd>
+                    <dt class="col-sm-3">趣味</dt><dd class="col-sm-9">読書・散歩・カフェめぐり</dd>
+                </dl>
+            </section>
+
+            <section class="tab-pane fade" id="panel-skills" role="tabpanel">
+                <h2 class="h4">スキル</h2>
+                <p class="text-body-secondary">技術名にマウスを乗せる（またはTabキーで選ぶ）と、説明が表示されます。</p>
+                <table class="table table-striped">
+                    <caption>使える技術と学習期間</caption>
+                    <thead><tr><th scope="col">技術</th><th scope="col">レベル</th><th scope="col">学習期間</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row"><button type="button" class="btn btn-link p-0" data-bs-toggle="tooltip" data-bs-title="ページの構造と見た目を作る言語">HTML / CSS</button></th><td>ひとりでページを作れる</td><td>6か月</td></tr>
+                        <tr><th scope="row"><button type="button" class="btn btn-link p-0" data-bs-toggle="tooltip" data-bs-title="ブラウザの中でページに動きを付ける言語">JavaScript</button></th><td>DOM操作・イベント処理・fetch() ができる</td><td>4か月</td></tr>
+                        <tr><th scope="row"><button type="button" class="btn btn-link p-0" data-bs-toggle="tooltip" data-bs-title="サーバー側のプログラムに使う言語。Flaskで使う">Python</button></th><td>基本文法・Flaskの基礎</td><td>2か月</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="tab-pane fade" id="panel-history" role="tabpanel">
+                <h2 class="h4">経歴</h2>
+                <ol class="list-group list-group-numbered">
+                    <li class="list-group-item"><time datetime="2026-03" class="text-body-secondary me-2">2026年3月</time> プログラミングの学習を始める</li>
+                    <li class="list-group-item"><time datetime="2026-06" class="text-body-secondary me-2">2026年6月</time> 初めての作品（タイピング練習ゲーム）を完成</li>
+                    <li class="list-group-item"><time datetime="2026-08" class="text-body-secondary me-2">2026年8月</time> このポートフォリオサイトを公開</li>
+                    <li class="list-group-item"><time datetime="2026-10" class="text-body-secondary me-2">2026年10月</time> サイトにタブ・モーダル・スライドショーを追加</li>
+                </ol>
+            </section>
+        </div>
+    </main>
+
+    <!-- トップへ戻るボタン：300px スクロールしたら表示する -->
+    <button type="button" class="btn btn-primary position-fixed bottom-0 end-0 m-3" id="to-top" hidden>↑</button>
+
+    <footer class="border-top py-3 mt-5 text-center text-body-secondary">
+        <small>&copy; 2026 Taro Yamada</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- common.js：全ページ共通の動き ／ ページごとのファイル：そのページだけの動き -->
+    <script src="js/common.js"></script>
+</body>
+</html>
